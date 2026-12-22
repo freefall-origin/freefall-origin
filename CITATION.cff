@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "FreeFall Origin: PG-PAN Minimal Prototype"
+version: 0.1.0
+date-released: 2026-12-22
+license: Apache-2.0
+type: software
+authors:
+  - name: "FreeFall Origin contributors"
+repository-artifact: "Planned public repository; not yet published."
+keywords:
+  - sparse event-driven computation
+  - predictive coding
+  - local learning
+  - associative memory
+  - surprise-gated plasticity
+abstract: "Minimal reproducible prototype for precision-gated predictive associative computation on synthetic sparse-event prediction tasks."

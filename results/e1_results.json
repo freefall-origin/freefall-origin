@@ -1,0 +1,907 @@
+{
+  "experiment": "E1_sparse_event_transition_prediction",
+  "config": {
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "K": 24,
+    "D": 128,
+    "active_bits": 8,
+    "p_drop": 0.16,
+    "p_add": 0.024,
+    "p_jump": 0.15,
+    "n_train": 25000,
+    "n_test": 5000,
+    "eta": 0.05,
+    "thetas": [
+      0.0,
+      0.03,
+      0.05,
+      0.08,
+      0.1
+    ],
+    "baseline_epochs": 20,
+    "hyperparameter_note": "eta/theta grid selected in pilot runs on development seeds; these five seeds were not used for selection."
+  },
+  "records": [
+    {
+      "seed": 101,
+      "local": {
+        "0.0": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 240041,
+            "forward_macs": 30725248,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 3200000,
+            "edge_updates": 30725248,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 3200000,
+            "wall_seconds": 6.82622430002084,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8639999999995,
+            "precision": 0.864,
+            "recall": 0.864,
+            "pattern_acc": 0.8238,
+            "bce": 0.07660948485136032,
+            "wall_seconds": 0.1945623999927193,
+            "n_samples": 5000,
+            "active_bits_mean": 9.574000358581543,
+            "forward_macs": 6127360,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.03": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 240041,
+            "forward_macs": 30725248,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 936931,
+            "edge_updates": 8544747,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 936931,
+            "wall_seconds": 5.377285099995788,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8640249999995,
+            "precision": 0.864025,
+            "recall": 0.864025,
+            "pattern_acc": 0.8242,
+            "bce": 0.08160606026649475,
+            "wall_seconds": 0.18003119999775663,
+            "n_samples": 5000,
+            "active_bits_mean": 9.574000358581543,
+            "forward_macs": 6127360,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.05": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 240041,
+            "forward_macs": 30725248,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 716942,
+            "edge_updates": 6561441,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 716942,
+            "wall_seconds": 6.116330599994399,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8639249999995,
+            "precision": 0.863925,
+            "recall": 0.863925,
+            "pattern_acc": 0.8232,
+            "bce": 0.08725585788488388,
+            "wall_seconds": 0.15053880005143583,
+            "n_samples": 5000,
+            "active_bits_mean": 9.574000358581543,
+            "forward_macs": 6127360,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.08": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 240041,
+            "forward_macs": 30725248,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 557466,
+            "edge_updates": 5128352,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 557466,
+            "wall_seconds": 4.358727100014221,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8637499999995,
+            "precision": 0.86375,
+            "recall": 0.86375,
+            "pattern_acc": 0.8224,
+            "bce": 0.09773906320333481,
+            "wall_seconds": 0.25946620001923293,
+            "n_samples": 5000,
+            "active_bits_mean": 9.574000358581543,
+            "forward_macs": 6127360,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.1": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 240041,
+            "forward_macs": 30725248,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 493560,
+            "edge_updates": 4552901,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 493560,
+            "wall_seconds": 5.96517630002927,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8635749999994999,
+            "precision": 0.863575,
+            "recall": 0.863575,
+            "pattern_acc": 0.8214,
+            "bce": 0.10590364038944244,
+            "wall_seconds": 0.1562831000192091,
+            "n_samples": 5000,
+            "active_bits_mean": 9.574000358581543,
+            "forward_macs": 6127360,
+            "dense_forward_macs_eq": 81920000
+          }
+        }
+      },
+      "baselines": {
+        "linear_adam": {
+          "f1": 0.8650499999994999,
+          "precision": 0.86505,
+          "recall": 0.86505,
+          "pattern_acc": 0.8318,
+          "bce": 0.07799011468887329,
+          "wall_seconds": 7.037069000012707,
+          "epochs": 20,
+          "params": 16512,
+          "name": "dense_linear_adam",
+          "samples_seen": 500000,
+          "wall_seconds_including_eval": 7.0948368000099435
+        },
+        "mlp64_adam": {
+          "f1": 0.8666749999994999,
+          "precision": 0.866675,
+          "recall": 0.866675,
+          "pattern_acc": 0.842,
+          "bce": 0.07389093935489655,
+          "wall_seconds": 7.449601600004826,
+          "epochs": 20,
+          "params": 16576,
+          "name": "dense_mlp64_adam",
+          "samples_seen": 500000,
+          "wall_seconds_including_eval": 7.522123500006273
+        }
+      },
+      "bayes": {
+        "f1": 0.8705749999994999,
+        "precision": 0.870575,
+        "recall": 0.870575,
+        "pattern_acc": 0.8602,
+        "next_state_accuracy": 0.8602
+      }
+    },
+    {
+      "seed": 102,
+      "local": {
+        "0.0": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 239721,
+            "forward_macs": 30684288,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 3200000,
+            "edge_updates": 30684288,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 3200000,
+            "wall_seconds": 4.4147610000218265,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8644499999995,
+            "precision": 0.86445,
+            "recall": 0.86445,
+            "pattern_acc": 0.8252,
+            "bce": 0.07658927142620087,
+            "wall_seconds": 0.12903760001063347,
+            "n_samples": 5000,
+            "active_bits_mean": 9.640999794006348,
+            "forward_macs": 6170240,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.03": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 239721,
+            "forward_macs": 30684288,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 970437,
+            "edge_updates": 8809777,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 970437,
+            "wall_seconds": 4.21647549996851,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8651249999995,
+            "precision": 0.865125,
+            "recall": 0.865125,
+            "pattern_acc": 0.8272,
+            "bce": 0.08165424317121506,
+            "wall_seconds": 0.1679848000057973,
+            "n_samples": 5000,
+            "active_bits_mean": 9.640999794006348,
+            "forward_macs": 6170240,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.05": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 239721,
+            "forward_macs": 30684288,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 738833,
+            "edge_updates": 6736028,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 738833,
+            "wall_seconds": 5.223635999951512,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8652249999995,
+            "precision": 0.865225,
+            "recall": 0.865225,
+            "pattern_acc": 0.828,
+            "bce": 0.08761652559041977,
+            "wall_seconds": 0.1871444999706,
+            "n_samples": 5000,
+            "active_bits_mean": 9.640999794006348,
+            "forward_macs": 6170240,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.08": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 239721,
+            "forward_macs": 30684288,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 571664,
+            "edge_updates": 5240979,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 571664,
+            "wall_seconds": 3.067645800008904,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8653249999995,
+            "precision": 0.865325,
+            "recall": 0.865325,
+            "pattern_acc": 0.8278,
+            "bce": 0.0986950546503067,
+            "wall_seconds": 0.21174519998021424,
+            "n_samples": 5000,
+            "active_bits_mean": 9.640999794006348,
+            "forward_macs": 6170240,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.1": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 239721,
+            "forward_macs": 30684288,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 505307,
+            "edge_updates": 4645736,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 505307,
+            "wall_seconds": 5.133253600040916,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8651749999995,
+            "precision": 0.865175,
+            "recall": 0.865175,
+            "pattern_acc": 0.8272,
+            "bce": 0.10724464058876038,
+            "wall_seconds": 0.2677212000126019,
+            "n_samples": 5000,
+            "active_bits_mean": 9.640999794006348,
+            "forward_macs": 6170240,
+            "dense_forward_macs_eq": 81920000
+          }
+        }
+      },
+      "baselines": {
+        "linear_adam": {
+          "f1": 0.8667499999995,
+          "precision": 0.86675,
+          "recall": 0.86675,
+          "pattern_acc": 0.8374,
+          "bce": 0.07768922299146652,
+          "wall_seconds": 6.607358800014481,
+          "epochs": 20,
+          "params": 16512,
+          "name": "dense_linear_adam",
+          "samples_seen": 500000,
+          "wall_seconds_including_eval": 6.680012499971781
+        },
+        "mlp64_adam": {
+          "f1": 0.8666249999994999,
+          "precision": 0.866625,
+          "recall": 0.866625,
+          "pattern_acc": 0.8404,
+          "bce": 0.07384344190359116,
+          "wall_seconds": 8.6720573999919,
+          "epochs": 20,
+          "params": 16576,
+          "name": "dense_mlp64_adam",
+          "samples_seen": 500000,
+          "wall_seconds_including_eval": 8.73409309994895
+        }
+      },
+      "bayes": {
+        "f1": 0.8705999999995,
+        "precision": 0.8706,
+        "recall": 0.8706,
+        "pattern_acc": 0.861,
+        "next_state_accuracy": 0.861
+      }
+    },
+    {
+      "seed": 103,
+      "local": {
+        "0.0": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 239712,
+            "forward_macs": 30683136,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 3200000,
+            "edge_updates": 30683136,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 3200000,
+            "wall_seconds": 5.399250900023617,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8534249999995,
+            "precision": 0.853425,
+            "recall": 0.853425,
+            "pattern_acc": 0.8246,
+            "bce": 0.08206573873758316,
+            "wall_seconds": 0.2775169999804348,
+            "n_samples": 5000,
+            "active_bits_mean": 9.584400177001953,
+            "forward_macs": 6134016,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.03": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 239712,
+            "forward_macs": 30683136,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 940194,
+            "edge_updates": 8526646,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 940194,
+            "wall_seconds": 7.522977799992077,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8540749999995,
+            "precision": 0.854075,
+            "recall": 0.854075,
+            "pattern_acc": 0.8278,
+            "bce": 0.08632688224315643,
+            "wall_seconds": 0.23663640004815534,
+            "n_samples": 5000,
+            "active_bits_mean": 9.584400177001953,
+            "forward_macs": 6134016,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.05": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 239712,
+            "forward_macs": 30683136,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 712381,
+            "edge_updates": 6487665,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 712381,
+            "wall_seconds": 6.25521029997617,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8539749999995,
+            "precision": 0.853975,
+            "recall": 0.853975,
+            "pattern_acc": 0.8276,
+            "bce": 0.09191731363534927,
+            "wall_seconds": 0.3044602000154555,
+            "n_samples": 5000,
+            "active_bits_mean": 9.584400177001953,
+            "forward_macs": 6134016,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.08": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 239712,
+            "forward_macs": 30683136,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 549277,
+            "edge_updates": 5031139,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 549277,
+            "wall_seconds": 6.03868539998075,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8540249999995,
+            "precision": 0.854025,
+            "recall": 0.854025,
+            "pattern_acc": 0.8282,
+            "bce": 0.10257287323474884,
+            "wall_seconds": 0.18894880003063008,
+            "n_samples": 5000,
+            "active_bits_mean": 9.584400177001953,
+            "forward_macs": 6134016,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.1": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 239712,
+            "forward_macs": 30683136,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 484510,
+            "edge_updates": 4450479,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 484510,
+            "wall_seconds": 5.132166899973527,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8538499999995,
+            "precision": 0.85385,
+            "recall": 0.85385,
+            "pattern_acc": 0.827,
+            "bce": 0.11082490533590317,
+            "wall_seconds": 0.20008689997484908,
+            "n_samples": 5000,
+            "active_bits_mean": 9.584400177001953,
+            "forward_macs": 6134016,
+            "dense_forward_macs_eq": 81920000
+          }
+        }
+      },
+      "baselines": {
+        "linear_adam": {
+          "f1": 0.8547249999994999,
+          "precision": 0.854725,
+          "recall": 0.854725,
+          "pattern_acc": 0.8328,
+          "bce": 0.08323101699352264,
+          "wall_seconds": 6.713306999998167,
+          "epochs": 20,
+          "params": 16512,
+          "name": "dense_linear_adam",
+          "samples_seen": 500000,
+          "wall_seconds_including_eval": 6.773503499978688
+        },
+        "mlp64_adam": {
+          "f1": 0.8551999999994999,
+          "precision": 0.8552,
+          "recall": 0.8552,
+          "pattern_acc": 0.8352,
+          "bce": 0.07973998039960861,
+          "wall_seconds": 9.357363999995869,
+          "epochs": 20,
+          "params": 16576,
+          "name": "dense_mlp64_adam",
+          "samples_seen": 500000,
+          "wall_seconds_including_eval": 9.437638700008392
+        }
+      },
+      "bayes": {
+        "f1": 0.8571249999995,
+        "precision": 0.857125,
+        "recall": 0.857125,
+        "pattern_acc": 0.8482,
+        "next_state_accuracy": 0.8482
+      }
+    },
+    {
+      "seed": 104,
+      "local": {
+        "0.0": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 240083,
+            "forward_macs": 30730624,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 3200000,
+            "edge_updates": 30730624,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 3200000,
+            "wall_seconds": 3.457609999983106,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8573749999995,
+            "precision": 0.857375,
+            "recall": 0.857375,
+            "pattern_acc": 0.8224,
+            "bce": 0.08066853135824203,
+            "wall_seconds": 0.21940629999153316,
+            "n_samples": 5000,
+            "active_bits_mean": 9.564599990844727,
+            "forward_macs": 6121344,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.03": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 240083,
+            "forward_macs": 30730624,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 961373,
+            "edge_updates": 8761440,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 961373,
+            "wall_seconds": 4.379841399961151,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8579999999994999,
+            "precision": 0.858,
+            "recall": 0.858,
+            "pattern_acc": 0.8248,
+            "bce": 0.08528672158718109,
+            "wall_seconds": 0.484853399975691,
+            "n_samples": 5000,
+            "active_bits_mean": 9.564599990844727,
+            "forward_macs": 6121344,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.05": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 240083,
+            "forward_macs": 30730624,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 732720,
+            "edge_updates": 6702438,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 732720,
+            "wall_seconds": 3.8399122999981046,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8578749999995,
+            "precision": 0.857875,
+            "recall": 0.857875,
+            "pattern_acc": 0.8246,
+            "bce": 0.09103294461965561,
+            "wall_seconds": 0.17818899999838322,
+            "n_samples": 5000,
+            "active_bits_mean": 9.564599990844727,
+            "forward_macs": 6121344,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.08": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 240083,
+            "forward_macs": 30730624,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 567576,
+            "edge_updates": 5218031,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 567576,
+            "wall_seconds": 3.707856699998956,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8576999999995,
+            "precision": 0.8577,
+            "recall": 0.8577,
+            "pattern_acc": 0.8236,
+            "bce": 0.10186021029949188,
+            "wall_seconds": 0.1345209000282921,
+            "n_samples": 5000,
+            "active_bits_mean": 9.564599990844727,
+            "forward_macs": 6121344,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.1": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 240083,
+            "forward_macs": 30730624,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 501881,
+            "edge_updates": 4626886,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 501881,
+            "wall_seconds": 4.256638300023042,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8577499999995,
+            "precision": 0.85775,
+            "recall": 0.85775,
+            "pattern_acc": 0.8238,
+            "bce": 0.11012448370456696,
+            "wall_seconds": 0.1326944999746047,
+            "n_samples": 5000,
+            "active_bits_mean": 9.564599990844727,
+            "forward_macs": 6121344,
+            "dense_forward_macs_eq": 81920000
+          }
+        }
+      },
+      "baselines": {
+        "linear_adam": {
+          "f1": 0.8586249999994999,
+          "precision": 0.858625,
+          "recall": 0.858625,
+          "pattern_acc": 0.8312,
+          "bce": 0.08119560778141022,
+          "wall_seconds": 5.476463999948464,
+          "epochs": 20,
+          "params": 16512,
+          "name": "dense_linear_adam",
+          "samples_seen": 500000,
+          "wall_seconds_including_eval": 5.565621199959423
+        },
+        "mlp64_adam": {
+          "f1": 0.8592499999994999,
+          "precision": 0.85925,
+          "recall": 0.85925,
+          "pattern_acc": 0.8344,
+          "bce": 0.0773315280675888,
+          "wall_seconds": 7.053309199982323,
+          "epochs": 20,
+          "params": 16576,
+          "name": "dense_mlp64_adam",
+          "samples_seen": 500000,
+          "wall_seconds_including_eval": 7.120112899981905
+        }
+      },
+      "bayes": {
+        "f1": 0.8620999999994999,
+        "precision": 0.8621,
+        "recall": 0.8621,
+        "pattern_acc": 0.8522,
+        "next_state_accuracy": 0.8522
+      }
+    },
+    {
+      "seed": 105,
+      "local": {
+        "0.0": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 240196,
+            "forward_macs": 30745088,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 3200000,
+            "edge_updates": 30745088,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 3200000,
+            "wall_seconds": 4.711712800024543,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8564999999995,
+            "precision": 0.8565,
+            "recall": 0.8565,
+            "pattern_acc": 0.8376,
+            "bce": 0.08064964413642883,
+            "wall_seconds": 0.1545613000052981,
+            "n_samples": 5000,
+            "active_bits_mean": 9.586400032043457,
+            "forward_macs": 6135296,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.03": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 240196,
+            "forward_macs": 30745088,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 974445,
+            "edge_updates": 8855461,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 974445,
+            "wall_seconds": 4.142506300006062,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8566999999995,
+            "precision": 0.8567,
+            "recall": 0.8567,
+            "pattern_acc": 0.839,
+            "bce": 0.08503315597772598,
+            "wall_seconds": 0.32721609994769096,
+            "n_samples": 5000,
+            "active_bits_mean": 9.586400032043457,
+            "forward_macs": 6135296,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.05": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 240196,
+            "forward_macs": 30745088,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 737565,
+            "edge_updates": 6732388,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 737565,
+            "wall_seconds": 3.7673133999924175,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8565999999995,
+            "precision": 0.8566,
+            "recall": 0.8566,
+            "pattern_acc": 0.8388,
+            "bce": 0.09073860943317413,
+            "wall_seconds": 0.15825640002731234,
+            "n_samples": 5000,
+            "active_bits_mean": 9.586400032043457,
+            "forward_macs": 6135296,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.08": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 240196,
+            "forward_macs": 30745088,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 568159,
+            "edge_updates": 5218048,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 568159,
+            "wall_seconds": 4.164626100042369,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8566499999995,
+            "precision": 0.85665,
+            "recall": 0.85665,
+            "pattern_acc": 0.839,
+            "bce": 0.10143488645553589,
+            "wall_seconds": 0.14200330001767725,
+            "n_samples": 5000,
+            "active_bits_mean": 9.586400032043457,
+            "forward_macs": 6135296,
+            "dense_forward_macs_eq": 81920000
+          }
+        },
+        "0.1": {
+          "train": {
+            "samples": 25000,
+            "active_bits": 240196,
+            "forward_macs": 30745088,
+            "dense_forward_macs_eq": 409600000,
+            "output_evals": 3200000,
+            "error_rows": 501102,
+            "edge_updates": 4616415,
+            "dense_edge_updates_eq": 409600000,
+            "gate_updates": 501102,
+            "wall_seconds": 3.1308990999823436,
+            "params": 16512
+          },
+          "test": {
+            "f1": 0.8566499999995,
+            "precision": 0.85665,
+            "recall": 0.85665,
+            "pattern_acc": 0.8382,
+            "bce": 0.10977019369602203,
+            "wall_seconds": 0.14299189997836947,
+            "n_samples": 5000,
+            "active_bits_mean": 9.586400032043457,
+            "forward_macs": 6135296,
+            "dense_forward_macs_eq": 81920000
+          }
+        }
+      },
+      "baselines": {
+        "linear_adam": {
+          "f1": 0.8571499999994998,
+          "precision": 0.85715,
+          "recall": 0.85715,
+          "pattern_acc": 0.841,
+          "bce": 0.08183012902736664,
+          "wall_seconds": 5.240163299953565,
+          "epochs": 20,
+          "params": 16512,
+          "name": "dense_linear_adam",
+          "samples_seen": 500000,
+          "wall_seconds_including_eval": 5.292475099966396
+        },
+        "mlp64_adam": {
+          "f1": 0.8572999999994999,
+          "precision": 0.8573,
+          "recall": 0.8573,
+          "pattern_acc": 0.8418,
+          "bce": 0.0785512700676918,
+          "wall_seconds": 6.439544999971986,
+          "epochs": 20,
+          "params": 16576,
+          "name": "dense_mlp64_adam",
+          "samples_seen": 500000,
+          "wall_seconds_including_eval": 6.529590599995572
+        }
+      },
+      "bayes": {
+        "f1": 0.8589749999995,
+        "precision": 0.858975,
+        "recall": 0.858975,
+        "pattern_acc": 0.8508,
+        "next_state_accuracy": 0.8508
+      }
+    }
+  ]
+}

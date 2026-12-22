@@ -1,0 +1,35 @@
+# Result Tables (generated from JSON; do not edit by hand)
+
+All values are mean ± sample standard deviation over n=5 held-out seeds.
+
+## E1 — Sparse event-transition prediction (25k train, 5k test)
+
+| Model | Test F1 | Test pattern acc. | Test BCE | Weight-edge updates (train) | Write reduction vs ungated | Train wall s |
+|---|---|---|---|---|---|---|
+| PG-PAN local, theta=0.0 | 0.8591 ± 0.0049 | 0.8267 ± 0.0062 | 0.0793 ± 0.0025 | 30.71M | 1.00x | 4.96 |
+| PG-PAN local, theta=0.03 | 0.8596 ± 0.0048 | 0.8286 ± 0.0060 | 0.0840 ± 0.0022 | 8.70M | 3.53x | 5.13 |
+| PG-PAN local, theta=0.05 | 0.8595 ± 0.0048 | 0.8284 ± 0.0061 | 0.0897 ± 0.0021 | 6.64M | 4.62x | 5.04 |
+| PG-PAN local, theta=0.08 | 0.8595 ± 0.0048 | 0.8282 ± 0.0065 | 0.1005 ± 0.0021 | 5.17M | 5.95x | 4.27 |
+| PG-PAN local, theta=0.1 | 0.8594 ± 0.0048 | 0.8275 ± 0.0064 | 0.1088 ± 0.0021 | 4.58M | 6.71x | 4.72 |
+| linear_adam (dense, backprop) | 0.8605 ± 0.0052 | 0.8348 ± 0.0042 | 0.0804 ± 0.0024 | dense | dense | 6.21 |
+| mlp64_adam (dense, backprop) | 0.8610 ± 0.0053 | 0.8388 ± 0.0037 | 0.0767 ± 0.0027 | dense | dense | 7.79 |
+| Bayes reference (known model) | 0.8639 ± 0.0064 | 0.8545 ± 0.0058 | — | — | — | — |
+
+## E2 — Rule switch at step 15,000 (500-step blocks)
+
+| Gate theta | Pre-switch F1 | Post-switch steady F1 | Steps to 90% pre F1 | Write reduction pre / post vs ungated | Peak mean |error| / pre |
+|---|---|---|---|---|---|
+| 0.0 | 0.8551 ± 0.0017 | 0.8589 ± 0.0032 | 1500 | 1.00x / 1.00x | 2.19x |
+| 0.05 | 0.8554 ± 0.0018 | 0.8593 ± 0.0032 | 1000 | 4.31x / 5.05x | 1.76x |
+| 0.1 | 0.8556 ± 0.0018 | 0.8591 ± 0.0032 | 1000 | 6.30x / 7.24x | 1.49x |
+
+## E3 — Corruption generalization
+
+| Corruption multiplier | F1 theta=0 | F1 theta=0.05 | Pattern acc theta=0 | Pattern acc theta=0.05 | Pattern acc theta=0.10 | Bayes pattern acc |
+|---|---|---|---|---|---|---|
+| 0.0 | 0.8687 | 0.8687 | 0.8594 | 0.8594 | 0.8594 | 0.8594 |
+| 0.5 | 0.8677 | 0.8677 | 0.8576 | 0.8577 | 0.8577 | 0.8593 |
+| 1.0 | 0.8651 | 0.8654 | 0.8313 | 0.8322 | 0.8313 | 0.8611 |
+| 1.5 | 0.8394 | 0.8413 | 0.7405 | 0.7449 | 0.7427 | 0.8527 |
+| 2.0 | 0.7939 | 0.7988 | 0.5885 | 0.5963 | 0.5945 | 0.8421 |
+| 2.5 | 0.7079 | 0.7189 | 0.4012 | 0.4131 | 0.4101 | 0.7973 |

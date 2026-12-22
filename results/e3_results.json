@@ -1,0 +1,1531 @@
+{
+  "experiment": "E3_noise_generalization",
+  "config": {
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "K": 24,
+    "D": 128,
+    "active_bits": 8,
+    "base_p_drop": 0.16,
+    "base_p_add": 0.024,
+    "p_jump": 0.15,
+    "n_train": 25000,
+    "n_test": 3000,
+    "eta": 0.05,
+    "multipliers": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5
+    ],
+    "thetas": [
+      0.0,
+      0.05,
+      0.1
+    ]
+  },
+  "records": [
+    {
+      "seed": 101,
+      "conditions": {
+        "0.0": {
+          "p_drop": 0.0,
+          "p_add": 0.0,
+          "models": {
+            "0.0": {
+              "f1": 0.8574166666661667,
+              "precision": 0.8574166666666667,
+              "recall": 0.8574166666666667,
+              "pattern_acc": 0.8456666666666667,
+              "bce": 0.0793534442782402,
+              "wall_seconds": 0.12855490000220016,
+              "n_samples": 3000,
+              "active_bits_mean": 8.0,
+              "forward_macs": 3072000,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8574166666661667,
+              "precision": 0.8574166666666667,
+              "recall": 0.8574166666666667,
+              "pattern_acc": 0.8456666666666667,
+              "bce": 0.0860176682472229,
+              "wall_seconds": 0.12700839998433366,
+              "n_samples": 3000,
+              "active_bits_mean": 8.0,
+              "forward_macs": 3072000,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8574166666661667,
+              "precision": 0.8574166666666667,
+              "recall": 0.8574166666666667,
+              "pattern_acc": 0.8456666666666667,
+              "bce": 0.10247664153575897,
+              "wall_seconds": 0.12477340002078563,
+              "n_samples": 3000,
+              "active_bits_mean": 8.0,
+              "forward_macs": 3072000,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8574166666661667,
+            "precision": 0.8574166666666667,
+            "recall": 0.8574166666666667,
+            "pattern_acc": 0.8456666666666667,
+            "next_state_accuracy": 0.8456666666666667
+          }
+        },
+        "0.5": {
+          "p_drop": 0.08,
+          "p_add": 0.012,
+          "models": {
+            "0.0": {
+              "f1": 0.8695416666661666,
+              "precision": 0.8695416666666667,
+              "recall": 0.8695416666666667,
+              "pattern_acc": 0.8596666666666667,
+              "bce": 0.0730472207069397,
+              "wall_seconds": 0.11099620000459254,
+              "n_samples": 3000,
+              "active_bits_mean": 8.862333297729492,
+              "forward_macs": 3403136,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8694999999995,
+              "precision": 0.8695,
+              "recall": 0.8695,
+              "pattern_acc": 0.8593333333333333,
+              "bce": 0.08257629722356796,
+              "wall_seconds": 0.10553879995131865,
+              "n_samples": 3000,
+              "active_bits_mean": 8.862333297729492,
+              "forward_macs": 3403136,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8694583333328333,
+              "precision": 0.8694583333333333,
+              "recall": 0.8694583333333333,
+              "pattern_acc": 0.859,
+              "bce": 0.10065183788537979,
+              "wall_seconds": 0.11061189998872578,
+              "n_samples": 3000,
+              "active_bits_mean": 8.862333297729492,
+              "forward_macs": 3403136,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8696666666661667,
+            "precision": 0.8696666666666667,
+            "recall": 0.8696666666666667,
+            "pattern_acc": 0.8606666666666667,
+            "next_state_accuracy": 0.8606666666666667
+          }
+        },
+        "1.0": {
+          "p_drop": 0.16,
+          "p_add": 0.024,
+          "models": {
+            "0.0": {
+              "f1": 0.8648333333328333,
+              "precision": 0.8648333333333333,
+              "recall": 0.8648333333333333,
+              "pattern_acc": 0.824,
+              "bce": 0.07665456831455231,
+              "wall_seconds": 0.11452040000585839,
+              "n_samples": 3000,
+              "active_bits_mean": 9.611332893371582,
+              "forward_macs": 3690752,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8650833333328333,
+              "precision": 0.8650833333333333,
+              "recall": 0.8650833333333333,
+              "pattern_acc": 0.824,
+              "bce": 0.08711966127157211,
+              "wall_seconds": 0.12665369996102527,
+              "n_samples": 3000,
+              "active_bits_mean": 9.611332893371582,
+              "forward_macs": 3690752,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8649999999995,
+              "precision": 0.865,
+              "recall": 0.865,
+              "pattern_acc": 0.824,
+              "bce": 0.10572207719087601,
+              "wall_seconds": 0.09221400000387803,
+              "n_samples": 3000,
+              "active_bits_mean": 9.611332893371582,
+              "forward_macs": 3690752,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8713749999995,
+            "precision": 0.871375,
+            "recall": 0.871375,
+            "pattern_acc": 0.8603333333333333,
+            "next_state_accuracy": 0.8603333333333333
+          }
+        },
+        "1.5": {
+          "p_drop": 0.24,
+          "p_add": 0.036000000000000004,
+          "models": {
+            "0.0": {
+              "f1": 0.8367916666661666,
+              "precision": 0.8367916666666667,
+              "recall": 0.8367916666666667,
+              "pattern_acc": 0.7246666666666667,
+              "bce": 0.08664678782224655,
+              "wall_seconds": 0.09841600002255291,
+              "n_samples": 3000,
+              "active_bits_mean": 10.333999633789062,
+              "forward_macs": 3968256,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8376666666661666,
+              "precision": 0.8376666666666667,
+              "recall": 0.8376666666666667,
+              "pattern_acc": 0.7283333333333334,
+              "bce": 0.09651021659374237,
+              "wall_seconds": 0.13185620005242527,
+              "n_samples": 3000,
+              "active_bits_mean": 10.333999633789062,
+              "forward_macs": 3968256,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8370833333328334,
+              "precision": 0.8370833333333333,
+              "recall": 0.8370833333333333,
+              "pattern_acc": 0.7256666666666667,
+              "bce": 0.11467128247022629,
+              "wall_seconds": 0.11565250001149252,
+              "n_samples": 3000,
+              "active_bits_mean": 10.333999633789062,
+              "forward_macs": 3968256,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8622083333328332,
+            "precision": 0.8622083333333334,
+            "recall": 0.8622083333333334,
+            "pattern_acc": 0.851,
+            "next_state_accuracy": 0.851
+          }
+        },
+        "2.0": {
+          "p_drop": 0.32,
+          "p_add": 0.048,
+          "models": {
+            "0.0": {
+              "f1": 0.7874999999994999,
+              "precision": 0.7875,
+              "recall": 0.7875,
+              "pattern_acc": 0.5573333333333333,
+              "bce": 0.09853917360305786,
+              "wall_seconds": 0.09014919999754056,
+              "n_samples": 3000,
+              "active_bits_mean": 11.218000411987305,
+              "forward_macs": 4307712,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.7903749999995,
+              "precision": 0.790375,
+              "recall": 0.790375,
+              "pattern_acc": 0.5593333333333333,
+              "bce": 0.10594230890274048,
+              "wall_seconds": 0.10799080005381256,
+              "n_samples": 3000,
+              "active_bits_mean": 11.218000411987305,
+              "forward_macs": 4307712,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.7900833333328334,
+              "precision": 0.7900833333333334,
+              "recall": 0.7900833333333334,
+              "pattern_acc": 0.5596666666666666,
+              "bce": 0.12286142259836197,
+              "wall_seconds": 0.12318880000384524,
+              "n_samples": 3000,
+              "active_bits_mean": 11.218000411987305,
+              "forward_macs": 4307712,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8507916666661666,
+            "precision": 0.8507916666666666,
+            "recall": 0.8507916666666666,
+            "pattern_acc": 0.8396666666666667,
+            "next_state_accuracy": 0.8396666666666667
+          }
+        },
+        "2.5": {
+          "p_drop": 0.4,
+          "p_add": 0.06,
+          "models": {
+            "0.0": {
+              "f1": 0.7154999999994999,
+              "precision": 0.7155,
+              "recall": 0.7155,
+              "pattern_acc": 0.38066666666666665,
+              "bce": 0.11400283128023148,
+              "wall_seconds": 0.113085700024385,
+              "n_samples": 3000,
+              "active_bits_mean": 12.067333221435547,
+              "forward_macs": 4633856,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.7236249999995,
+              "precision": 0.723625,
+              "recall": 0.723625,
+              "pattern_acc": 0.392,
+              "bce": 0.1177426129579544,
+              "wall_seconds": 0.12166599999181926,
+              "n_samples": 3000,
+              "active_bits_mean": 12.067333221435547,
+              "forward_macs": 4633856,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.7234166666661668,
+              "precision": 0.7234166666666667,
+              "recall": 0.7234166666666667,
+              "pattern_acc": 0.386,
+              "bce": 0.13286177814006805,
+              "wall_seconds": 0.13063179998425767,
+              "n_samples": 3000,
+              "active_bits_mean": 12.067333221435547,
+              "forward_macs": 4633856,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8229583333328333,
+            "precision": 0.8229583333333333,
+            "recall": 0.8229583333333333,
+            "pattern_acc": 0.8096666666666666,
+            "next_state_accuracy": 0.8096666666666666
+          }
+        }
+      }
+    },
+    {
+      "seed": 102,
+      "conditions": {
+        "0.0": {
+          "p_drop": 0.0,
+          "p_add": 0.0,
+          "models": {
+            "0.0": {
+              "f1": 0.8714166666661666,
+              "precision": 0.8714166666666666,
+              "recall": 0.8714166666666666,
+              "pattern_acc": 0.8623333333333333,
+              "bce": 0.0733490064740181,
+              "wall_seconds": 0.0878435000195168,
+              "n_samples": 3000,
+              "active_bits_mean": 8.0,
+              "forward_macs": 3072000,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8714166666661666,
+              "precision": 0.8714166666666666,
+              "recall": 0.8714166666666666,
+              "pattern_acc": 0.8623333333333333,
+              "bce": 0.08201625198125839,
+              "wall_seconds": 0.08898919995408505,
+              "n_samples": 3000,
+              "active_bits_mean": 8.0,
+              "forward_macs": 3072000,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8714166666661666,
+              "precision": 0.8714166666666666,
+              "recall": 0.8714166666666666,
+              "pattern_acc": 0.8623333333333333,
+              "bce": 0.10054367035627365,
+              "wall_seconds": 0.07713190000504255,
+              "n_samples": 3000,
+              "active_bits_mean": 8.0,
+              "forward_macs": 3072000,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8714166666661666,
+            "precision": 0.8714166666666666,
+            "recall": 0.8714166666666666,
+            "pattern_acc": 0.8623333333333333,
+            "next_state_accuracy": 0.8623333333333333
+          }
+        },
+        "0.5": {
+          "p_drop": 0.08,
+          "p_add": 0.012,
+          "models": {
+            "0.0": {
+              "f1": 0.8663333333328332,
+              "precision": 0.8663333333333333,
+              "recall": 0.8663333333333333,
+              "pattern_acc": 0.8556666666666667,
+              "bce": 0.07469551265239716,
+              "wall_seconds": 0.08804140001302585,
+              "n_samples": 3000,
+              "active_bits_mean": 8.75433349609375,
+              "forward_macs": 3361664,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8664166666661666,
+              "precision": 0.8664166666666666,
+              "recall": 0.8664166666666666,
+              "pattern_acc": 0.8563333333333333,
+              "bce": 0.08487313985824585,
+              "wall_seconds": 0.08118119998835027,
+              "n_samples": 3000,
+              "active_bits_mean": 8.75433349609375,
+              "forward_macs": 3361664,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8663749999995,
+              "precision": 0.866375,
+              "recall": 0.866375,
+              "pattern_acc": 0.856,
+              "bce": 0.10414870083332062,
+              "wall_seconds": 0.09772630000952631,
+              "n_samples": 3000,
+              "active_bits_mean": 8.75433349609375,
+              "forward_macs": 3361664,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8666249999994999,
+            "precision": 0.866625,
+            "recall": 0.866625,
+            "pattern_acc": 0.858,
+            "next_state_accuracy": 0.858
+          }
+        },
+        "1.0": {
+          "p_drop": 0.16,
+          "p_add": 0.024,
+          "models": {
+            "0.0": {
+              "f1": 0.8636249999994999,
+              "precision": 0.863625,
+              "recall": 0.863625,
+              "pattern_acc": 0.826,
+              "bce": 0.07758653908967972,
+              "wall_seconds": 0.09382070001447573,
+              "n_samples": 3000,
+              "active_bits_mean": 9.597000122070312,
+              "forward_macs": 3685248,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8641666666661666,
+              "precision": 0.8641666666666666,
+              "recall": 0.8641666666666666,
+              "pattern_acc": 0.8286666666666667,
+              "bce": 0.08831887692213058,
+              "wall_seconds": 0.09804710000753403,
+              "n_samples": 3000,
+              "active_bits_mean": 9.597000122070312,
+              "forward_macs": 3685248,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8642083333328333,
+              "precision": 0.8642083333333334,
+              "recall": 0.8642083333333334,
+              "pattern_acc": 0.8293333333333334,
+              "bce": 0.10786061733961105,
+              "wall_seconds": 0.1120117999962531,
+              "n_samples": 3000,
+              "active_bits_mean": 9.597000122070312,
+              "forward_macs": 3685248,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8691666666661665,
+            "precision": 0.8691666666666666,
+            "recall": 0.8691666666666666,
+            "pattern_acc": 0.8606666666666667,
+            "next_state_accuracy": 0.8606666666666667
+          }
+        },
+        "1.5": {
+          "p_drop": 0.24,
+          "p_add": 0.036000000000000004,
+          "models": {
+            "0.0": {
+              "f1": 0.8562083333328333,
+              "precision": 0.8562083333333333,
+              "recall": 0.8562083333333333,
+              "pattern_acc": 0.7506666666666667,
+              "bce": 0.07953669875860214,
+              "wall_seconds": 0.08680580003419891,
+              "n_samples": 3000,
+              "active_bits_mean": 10.425999641418457,
+              "forward_macs": 4003584,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8591666666661666,
+              "precision": 0.8591666666666666,
+              "recall": 0.8591666666666666,
+              "pattern_acc": 0.7576666666666667,
+              "bce": 0.09046278893947601,
+              "wall_seconds": 0.10459139995509759,
+              "n_samples": 3000,
+              "active_bits_mean": 10.425999641418457,
+              "forward_macs": 4003584,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8591249999995,
+              "precision": 0.859125,
+              "recall": 0.859125,
+              "pattern_acc": 0.7573333333333333,
+              "bce": 0.1101791188120842,
+              "wall_seconds": 0.13076400000136346,
+              "n_samples": 3000,
+              "active_bits_mean": 10.425999641418457,
+              "forward_macs": 4003584,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8804166666661666,
+            "precision": 0.8804166666666666,
+            "recall": 0.8804166666666666,
+            "pattern_acc": 0.8716666666666667,
+            "next_state_accuracy": 0.8716666666666667
+          }
+        },
+        "2.0": {
+          "p_drop": 0.32,
+          "p_add": 0.048,
+          "models": {
+            "0.0": {
+              "f1": 0.7990416666661666,
+              "precision": 0.7990416666666667,
+              "recall": 0.7990416666666667,
+              "pattern_acc": 0.5856666666666667,
+              "bce": 0.09496736526489258,
+              "wall_seconds": 0.11789500003214926,
+              "n_samples": 3000,
+              "active_bits_mean": 11.21833324432373,
+              "forward_macs": 4307840,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8067916666661668,
+              "precision": 0.8067916666666667,
+              "recall": 0.8067916666666667,
+              "pattern_acc": 0.6,
+              "bce": 0.10278274863958359,
+              "wall_seconds": 0.10298720002174377,
+              "n_samples": 3000,
+              "active_bits_mean": 11.21833324432373,
+              "forward_macs": 4307840,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8066666666661665,
+              "precision": 0.8066666666666666,
+              "recall": 0.8066666666666666,
+              "pattern_acc": 0.598,
+              "bce": 0.12090539187192917,
+              "wall_seconds": 0.10544590000063181,
+              "n_samples": 3000,
+              "active_bits_mean": 11.21833324432373,
+              "forward_macs": 4307840,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8639166666661666,
+            "precision": 0.8639166666666667,
+            "recall": 0.8639166666666667,
+            "pattern_acc": 0.854,
+            "next_state_accuracy": 0.854
+          }
+        },
+        "2.5": {
+          "p_drop": 0.4,
+          "p_add": 0.06,
+          "models": {
+            "0.0": {
+              "f1": 0.7027499999994999,
+              "precision": 0.70275,
+              "recall": 0.70275,
+              "pattern_acc": 0.38266666666666665,
+              "bce": 0.12031608074903488,
+              "wall_seconds": 0.10803790000500157,
+              "n_samples": 3000,
+              "active_bits_mean": 12.102666854858398,
+              "forward_macs": 4647424,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.7154583333328334,
+              "precision": 0.7154583333333333,
+              "recall": 0.7154583333333333,
+              "pattern_acc": 0.3983333333333333,
+              "bce": 0.12150978296995163,
+              "wall_seconds": 0.10426180000649765,
+              "n_samples": 3000,
+              "active_bits_mean": 12.102666854858398,
+              "forward_macs": 4647424,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.7182499999995,
+              "precision": 0.71825,
+              "recall": 0.71825,
+              "pattern_acc": 0.4013333333333333,
+              "bce": 0.1364324986934662,
+              "wall_seconds": 0.10112470004241914,
+              "n_samples": 3000,
+              "active_bits_mean": 12.102666854858398,
+              "forward_macs": 4647424,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8082499999995,
+            "precision": 0.80825,
+            "recall": 0.80825,
+            "pattern_acc": 0.7946666666666666,
+            "next_state_accuracy": 0.7946666666666666
+          }
+        }
+      }
+    },
+    {
+      "seed": 103,
+      "conditions": {
+        "0.0": {
+          "p_drop": 0.0,
+          "p_add": 0.0,
+          "models": {
+            "0.0": {
+              "f1": 0.8661249999995,
+              "precision": 0.866125,
+              "recall": 0.866125,
+              "pattern_acc": 0.8563333333333333,
+              "bce": 0.07610317319631577,
+              "wall_seconds": 0.0752220000140369,
+              "n_samples": 3000,
+              "active_bits_mean": 8.0,
+              "forward_macs": 3072000,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8661249999995,
+              "precision": 0.866125,
+              "recall": 0.866125,
+              "pattern_acc": 0.8563333333333333,
+              "bce": 0.08394831418991089,
+              "wall_seconds": 0.08407099999021739,
+              "n_samples": 3000,
+              "active_bits_mean": 8.0,
+              "forward_macs": 3072000,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8661249999995,
+              "precision": 0.866125,
+              "recall": 0.866125,
+              "pattern_acc": 0.8563333333333333,
+              "bce": 0.1019943505525589,
+              "wall_seconds": 0.06899840000551194,
+              "n_samples": 3000,
+              "active_bits_mean": 8.0,
+              "forward_macs": 3072000,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8661249999995,
+            "precision": 0.866125,
+            "recall": 0.866125,
+            "pattern_acc": 0.8563333333333333,
+            "next_state_accuracy": 0.8563333333333333
+          }
+        },
+        "0.5": {
+          "p_drop": 0.08,
+          "p_add": 0.012,
+          "models": {
+            "0.0": {
+              "f1": 0.8830416666661667,
+              "precision": 0.8830416666666666,
+              "recall": 0.8830416666666666,
+              "pattern_acc": 0.8733333333333333,
+              "bce": 0.06763746589422226,
+              "wall_seconds": 0.07976900000358,
+              "n_samples": 3000,
+              "active_bits_mean": 8.803667068481445,
+              "forward_macs": 3380608,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8830416666661667,
+              "precision": 0.8830416666666666,
+              "recall": 0.8830416666666666,
+              "pattern_acc": 0.8733333333333333,
+              "bce": 0.07903458178043365,
+              "wall_seconds": 0.08538589999079704,
+              "n_samples": 3000,
+              "active_bits_mean": 8.803667068481445,
+              "forward_macs": 3380608,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8830833333328333,
+              "precision": 0.8830833333333333,
+              "recall": 0.8830833333333333,
+              "pattern_acc": 0.8733333333333333,
+              "bce": 0.09886664152145386,
+              "wall_seconds": 0.07584940001834184,
+              "n_samples": 3000,
+              "active_bits_mean": 8.803667068481445,
+              "forward_macs": 3380608,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8833333333328333,
+            "precision": 0.8833333333333333,
+            "recall": 0.8833333333333333,
+            "pattern_acc": 0.8753333333333333,
+            "next_state_accuracy": 0.8753333333333333
+          }
+        },
+        "1.0": {
+          "p_drop": 0.16,
+          "p_add": 0.024,
+          "models": {
+            "0.0": {
+              "f1": 0.8714583333328333,
+              "precision": 0.8714583333333333,
+              "recall": 0.8714583333333333,
+              "pattern_acc": 0.8443333333333334,
+              "bce": 0.07500915229320526,
+              "wall_seconds": 0.07758919999469072,
+              "n_samples": 3000,
+              "active_bits_mean": 9.591666221618652,
+              "forward_macs": 3683200,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8717083333328333,
+              "precision": 0.8717083333333333,
+              "recall": 0.8717083333333333,
+              "pattern_acc": 0.845,
+              "bce": 0.08631686121225357,
+              "wall_seconds": 0.07393379998393357,
+              "n_samples": 3000,
+              "active_bits_mean": 9.591666221618652,
+              "forward_macs": 3683200,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8714166666661666,
+              "precision": 0.8714166666666666,
+              "recall": 0.8714166666666666,
+              "pattern_acc": 0.844,
+              "bce": 0.10608018189668655,
+              "wall_seconds": 0.07490140001755208,
+              "n_samples": 3000,
+              "active_bits_mean": 9.591666221618652,
+              "forward_macs": 3683200,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8752916666661666,
+            "precision": 0.8752916666666667,
+            "recall": 0.8752916666666667,
+            "pattern_acc": 0.8676666666666667,
+            "next_state_accuracy": 0.8676666666666667
+          }
+        },
+        "1.5": {
+          "p_drop": 0.24,
+          "p_add": 0.036000000000000004,
+          "models": {
+            "0.0": {
+              "f1": 0.8402499999995,
+              "precision": 0.84025,
+              "recall": 0.84025,
+              "pattern_acc": 0.7503333333333333,
+              "bce": 0.08756203204393387,
+              "wall_seconds": 0.07405709999147803,
+              "n_samples": 3000,
+              "active_bits_mean": 10.433333396911621,
+              "forward_macs": 4006400,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8427499999995,
+              "precision": 0.84275,
+              "recall": 0.84275,
+              "pattern_acc": 0.757,
+              "bce": 0.09685452282428741,
+              "wall_seconds": 0.07324380002683029,
+              "n_samples": 3000,
+              "active_bits_mean": 10.433333396911621,
+              "forward_macs": 4006400,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8427083333328332,
+              "precision": 0.8427083333333333,
+              "recall": 0.8427083333333333,
+              "pattern_acc": 0.7566666666666667,
+              "bce": 0.11548943817615509,
+              "wall_seconds": 0.07323069998528808,
+              "n_samples": 3000,
+              "active_bits_mean": 10.433333396911621,
+              "forward_macs": 4006400,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8598333333328333,
+            "precision": 0.8598333333333333,
+            "recall": 0.8598333333333333,
+            "pattern_acc": 0.851,
+            "next_state_accuracy": 0.851
+          }
+        },
+        "2.0": {
+          "p_drop": 0.32,
+          "p_add": 0.048,
+          "models": {
+            "0.0": {
+              "f1": 0.7983749999995,
+              "precision": 0.798375,
+              "recall": 0.798375,
+              "pattern_acc": 0.594,
+              "bce": 0.09803961217403412,
+              "wall_seconds": 0.08330480003496632,
+              "n_samples": 3000,
+              "active_bits_mean": 11.163666725158691,
+              "forward_macs": 4286848,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8038749999995001,
+              "precision": 0.803875,
+              "recall": 0.803875,
+              "pattern_acc": 0.6036666666666667,
+              "bce": 0.10506914556026459,
+              "wall_seconds": 0.09391359996516258,
+              "n_samples": 3000,
+              "active_bits_mean": 11.163666725158691,
+              "forward_macs": 4286848,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8035833333328333,
+              "precision": 0.8035833333333333,
+              "recall": 0.8035833333333333,
+              "pattern_acc": 0.602,
+              "bce": 0.12276314944028854,
+              "wall_seconds": 0.08052960003260523,
+              "n_samples": 3000,
+              "active_bits_mean": 11.163666725158691,
+              "forward_macs": 4286848,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8549166666661666,
+            "precision": 0.8549166666666667,
+            "recall": 0.8549166666666667,
+            "pattern_acc": 0.845,
+            "next_state_accuracy": 0.845
+          }
+        },
+        "2.5": {
+          "p_drop": 0.4,
+          "p_add": 0.06,
+          "models": {
+            "0.0": {
+              "f1": 0.7089999999994999,
+              "precision": 0.709,
+              "recall": 0.709,
+              "pattern_acc": 0.4176666666666667,
+              "bce": 0.11986889690160751,
+              "wall_seconds": 0.09985439997399226,
+              "n_samples": 3000,
+              "active_bits_mean": 11.98133373260498,
+              "forward_macs": 4600832,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.7209999999994999,
+              "precision": 0.721,
+              "recall": 0.721,
+              "pattern_acc": 0.43466666666666665,
+              "bce": 0.12120063602924347,
+              "wall_seconds": 0.10483480000402778,
+              "n_samples": 3000,
+              "active_bits_mean": 11.98133373260498,
+              "forward_macs": 4600832,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.7227499999995001,
+              "precision": 0.72275,
+              "recall": 0.72275,
+              "pattern_acc": 0.43033333333333335,
+              "bce": 0.1360590010881424,
+              "wall_seconds": 0.1754038999788463,
+              "n_samples": 3000,
+              "active_bits_mean": 11.98133373260498,
+              "forward_macs": 4600832,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8127499999995,
+            "precision": 0.81275,
+            "recall": 0.81275,
+            "pattern_acc": 0.8013333333333333,
+            "next_state_accuracy": 0.8013333333333333
+          }
+        }
+      }
+    },
+    {
+      "seed": 104,
+      "conditions": {
+        "0.0": {
+          "p_drop": 0.0,
+          "p_add": 0.0,
+          "models": {
+            "0.0": {
+              "f1": 0.8744166666661666,
+              "precision": 0.8744166666666666,
+              "recall": 0.8744166666666666,
+              "pattern_acc": 0.866,
+              "bce": 0.07143455743789673,
+              "wall_seconds": 0.07666130003053695,
+              "n_samples": 3000,
+              "active_bits_mean": 8.0,
+              "forward_macs": 3072000,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8744166666661666,
+              "precision": 0.8744166666666666,
+              "recall": 0.8744166666666666,
+              "pattern_acc": 0.866,
+              "bce": 0.08029194176197052,
+              "wall_seconds": 0.07505409995792434,
+              "n_samples": 3000,
+              "active_bits_mean": 8.0,
+              "forward_macs": 3072000,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8744166666661666,
+              "precision": 0.8744166666666666,
+              "recall": 0.8744166666666666,
+              "pattern_acc": 0.866,
+              "bce": 0.09877549111843109,
+              "wall_seconds": 0.06995139998616651,
+              "n_samples": 3000,
+              "active_bits_mean": 8.0,
+              "forward_macs": 3072000,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8744166666661666,
+            "precision": 0.8744166666666666,
+            "recall": 0.8744166666666666,
+            "pattern_acc": 0.866,
+            "next_state_accuracy": 0.866
+          }
+        },
+        "0.5": {
+          "p_drop": 0.08,
+          "p_add": 0.012,
+          "models": {
+            "0.0": {
+              "f1": 0.8624999999995,
+              "precision": 0.8625,
+              "recall": 0.8625,
+              "pattern_acc": 0.8506666666666667,
+              "bce": 0.07675157487392426,
+              "wall_seconds": 0.0724472000147216,
+              "n_samples": 3000,
+              "active_bits_mean": 8.79699993133545,
+              "forward_macs": 3378048,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8625416666661666,
+              "precision": 0.8625416666666667,
+              "recall": 0.8625416666666667,
+              "pattern_acc": 0.8506666666666667,
+              "bce": 0.08620647341012955,
+              "wall_seconds": 0.07121189997997135,
+              "n_samples": 3000,
+              "active_bits_mean": 8.79699993133545,
+              "forward_macs": 3378048,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8625833333328332,
+              "precision": 0.8625833333333334,
+              "recall": 0.8625833333333334,
+              "pattern_acc": 0.851,
+              "bce": 0.10487274080514908,
+              "wall_seconds": 0.07203919999301434,
+              "n_samples": 3000,
+              "active_bits_mean": 8.79699993133545,
+              "forward_macs": 3378048,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8628749999994999,
+            "precision": 0.862875,
+            "recall": 0.862875,
+            "pattern_acc": 0.8533333333333334,
+            "next_state_accuracy": 0.8533333333333334
+          }
+        },
+        "1.0": {
+          "p_drop": 0.16,
+          "p_add": 0.024,
+          "models": {
+            "0.0": {
+              "f1": 0.8714583333328333,
+              "precision": 0.8714583333333333,
+              "recall": 0.8714583333333333,
+              "pattern_acc": 0.8376666666666667,
+              "bce": 0.07483653724193573,
+              "wall_seconds": 0.07183170004282147,
+              "n_samples": 3000,
+              "active_bits_mean": 9.591333389282227,
+              "forward_macs": 3683072,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8718749999994999,
+              "precision": 0.871875,
+              "recall": 0.871875,
+              "pattern_acc": 0.8373333333333334,
+              "bce": 0.08613578975200653,
+              "wall_seconds": 0.0696038999594748,
+              "n_samples": 3000,
+              "active_bits_mean": 9.591333389282227,
+              "forward_macs": 3683072,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8713333333328332,
+              "precision": 0.8713333333333333,
+              "recall": 0.8713333333333333,
+              "pattern_acc": 0.8333333333333334,
+              "bce": 0.10578875988721848,
+              "wall_seconds": 0.07643219997407869,
+              "n_samples": 3000,
+              "active_bits_mean": 9.591333389282227,
+              "forward_macs": 3683072,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8765416666661666,
+            "precision": 0.8765416666666667,
+            "recall": 0.8765416666666667,
+            "pattern_acc": 0.8676666666666667,
+            "next_state_accuracy": 0.8676666666666667
+          }
+        },
+        "1.5": {
+          "p_drop": 0.24,
+          "p_add": 0.036000000000000004,
+          "models": {
+            "0.0": {
+              "f1": 0.8312083333328333,
+              "precision": 0.8312083333333333,
+              "recall": 0.8312083333333333,
+              "pattern_acc": 0.72,
+              "bce": 0.09039571136236191,
+              "wall_seconds": 0.07341170002473518,
+              "n_samples": 3000,
+              "active_bits_mean": 10.347999572753906,
+              "forward_macs": 3973632,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8333333333328333,
+              "precision": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "pattern_acc": 0.7236666666666667,
+              "bce": 0.09963777661323547,
+              "wall_seconds": 0.07303239998873323,
+              "n_samples": 3000,
+              "active_bits_mean": 10.347999572753906,
+              "forward_macs": 3973632,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8321666666661667,
+              "precision": 0.8321666666666667,
+              "recall": 0.8321666666666667,
+              "pattern_acc": 0.7183333333333334,
+              "bce": 0.11806514114141464,
+              "wall_seconds": 0.07174980000127107,
+              "n_samples": 3000,
+              "active_bits_mean": 10.347999572753906,
+              "forward_macs": 3973632,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8580833333328333,
+            "precision": 0.8580833333333333,
+            "recall": 0.8580833333333333,
+            "pattern_acc": 0.848,
+            "next_state_accuracy": 0.848
+          }
+        },
+        "2.0": {
+          "p_drop": 0.32,
+          "p_add": 0.048,
+          "models": {
+            "0.0": {
+              "f1": 0.7847916666661666,
+              "precision": 0.7847916666666667,
+              "recall": 0.7847916666666667,
+              "pattern_acc": 0.5846666666666667,
+              "bce": 0.10248924791812897,
+              "wall_seconds": 0.07365129998652264,
+              "n_samples": 3000,
+              "active_bits_mean": 11.301666259765625,
+              "forward_macs": 4339840,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.7896249999995001,
+              "precision": 0.789625,
+              "recall": 0.789625,
+              "pattern_acc": 0.5906666666666667,
+              "bce": 0.10892407596111298,
+              "wall_seconds": 0.06985159998293966,
+              "n_samples": 3000,
+              "active_bits_mean": 11.301666259765625,
+              "forward_macs": 4339840,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.7886249999995001,
+              "precision": 0.788625,
+              "recall": 0.788625,
+              "pattern_acc": 0.5903333333333334,
+              "bce": 0.12587548792362213,
+              "wall_seconds": 0.07369739998830482,
+              "n_samples": 3000,
+              "active_bits_mean": 11.301666259765625,
+              "forward_macs": 4339840,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8457499999995,
+            "precision": 0.84575,
+            "recall": 0.84575,
+            "pattern_acc": 0.8346666666666667,
+            "next_state_accuracy": 0.8346666666666667
+          }
+        },
+        "2.5": {
+          "p_drop": 0.4,
+          "p_add": 0.06,
+          "models": {
+            "0.0": {
+              "f1": 0.6912083333328333,
+              "precision": 0.6912083333333333,
+              "recall": 0.6912083333333333,
+              "pattern_acc": 0.382,
+              "bce": 0.12353526055812836,
+              "wall_seconds": 0.07408869999926537,
+              "n_samples": 3000,
+              "active_bits_mean": 11.960000038146973,
+              "forward_macs": 4592640,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.7018333333328333,
+              "precision": 0.7018333333333333,
+              "recall": 0.7018333333333333,
+              "pattern_acc": 0.3933333333333333,
+              "bce": 0.12553434073925018,
+              "wall_seconds": 0.07115680002607405,
+              "n_samples": 3000,
+              "active_bits_mean": 11.960000038146973,
+              "forward_macs": 4592640,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.6998333333328333,
+              "precision": 0.6998333333333333,
+              "recall": 0.6998333333333333,
+              "pattern_acc": 0.39,
+              "bce": 0.1401814967393875,
+              "wall_seconds": 0.07409589999588206,
+              "n_samples": 3000,
+              "active_bits_mean": 11.960000038146973,
+              "forward_macs": 4592640,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.7934166666661667,
+            "precision": 0.7934166666666667,
+            "recall": 0.7934166666666667,
+            "pattern_acc": 0.7796666666666666,
+            "next_state_accuracy": 0.7796666666666666
+          }
+        }
+      }
+    },
+    {
+      "seed": 105,
+      "conditions": {
+        "0.0": {
+          "p_drop": 0.0,
+          "p_add": 0.0,
+          "models": {
+            "0.0": {
+              "f1": 0.8739166666661666,
+              "precision": 0.8739166666666667,
+              "recall": 0.8739166666666667,
+              "pattern_acc": 0.8666666666666667,
+              "bce": 0.07244065403938293,
+              "wall_seconds": 0.08983660000376403,
+              "n_samples": 3000,
+              "active_bits_mean": 8.0,
+              "forward_macs": 3072000,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8739166666661666,
+              "precision": 0.8739166666666667,
+              "recall": 0.8739166666666667,
+              "pattern_acc": 0.8666666666666667,
+              "bce": 0.08105088025331497,
+              "wall_seconds": 0.08447020000312477,
+              "n_samples": 3000,
+              "active_bits_mean": 8.0,
+              "forward_macs": 3072000,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8739166666661666,
+              "precision": 0.8739166666666667,
+              "recall": 0.8739166666666667,
+              "pattern_acc": 0.8666666666666667,
+              "bce": 0.09956040233373642,
+              "wall_seconds": 0.08736659999703988,
+              "n_samples": 3000,
+              "active_bits_mean": 8.0,
+              "forward_macs": 3072000,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8739166666661666,
+            "precision": 0.8739166666666667,
+            "recall": 0.8739166666666667,
+            "pattern_acc": 0.8666666666666667,
+            "next_state_accuracy": 0.8666666666666667
+          }
+        },
+        "0.5": {
+          "p_drop": 0.08,
+          "p_add": 0.012,
+          "models": {
+            "0.0": {
+              "f1": 0.8571249999995,
+              "precision": 0.857125,
+              "recall": 0.857125,
+              "pattern_acc": 0.8486666666666667,
+              "bce": 0.07937449216842651,
+              "wall_seconds": 0.07957509998232126,
+              "n_samples": 3000,
+              "active_bits_mean": 8.791666984558105,
+              "forward_macs": 3376000,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8571249999995,
+              "precision": 0.857125,
+              "recall": 0.857125,
+              "pattern_acc": 0.849,
+              "bce": 0.08824104815721512,
+              "wall_seconds": 0.08207790000597015,
+              "n_samples": 3000,
+              "active_bits_mean": 8.791666984558105,
+              "forward_macs": 3376000,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8571249999995,
+              "precision": 0.857125,
+              "recall": 0.857125,
+              "pattern_acc": 0.849,
+              "bce": 0.10678648948669434,
+              "wall_seconds": 0.10279340000124648,
+              "n_samples": 3000,
+              "active_bits_mean": 8.791666984558105,
+              "forward_macs": 3376000,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8571249999995,
+            "precision": 0.857125,
+            "recall": 0.857125,
+            "pattern_acc": 0.849,
+            "next_state_accuracy": 0.849
+          }
+        },
+        "1.0": {
+          "p_drop": 0.16,
+          "p_add": 0.024,
+          "models": {
+            "0.0": {
+              "f1": 0.8540416666661667,
+              "precision": 0.8540416666666667,
+              "recall": 0.8540416666666667,
+              "pattern_acc": 0.8243333333333334,
+              "bce": 0.08171916007995605,
+              "wall_seconds": 0.1595390000147745,
+              "n_samples": 3000,
+              "active_bits_mean": 9.602666854858398,
+              "forward_macs": 3687424,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8543749999995,
+              "precision": 0.854375,
+              "recall": 0.854375,
+              "pattern_acc": 0.826,
+              "bce": 0.09168978035449982,
+              "wall_seconds": 0.10907310002949089,
+              "n_samples": 3000,
+              "active_bits_mean": 9.602666854858398,
+              "forward_macs": 3687424,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8544166666661667,
+              "precision": 0.8544166666666667,
+              "recall": 0.8544166666666667,
+              "pattern_acc": 0.826,
+              "bce": 0.1106347143650055,
+              "wall_seconds": 0.11300449998816475,
+              "n_samples": 3000,
+              "active_bits_mean": 9.602666854858398,
+              "forward_macs": 3687424,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8582083333328332,
+            "precision": 0.8582083333333334,
+            "recall": 0.8582083333333334,
+            "pattern_acc": 0.8493333333333334,
+            "next_state_accuracy": 0.8493333333333334
+          }
+        },
+        "1.5": {
+          "p_drop": 0.24,
+          "p_add": 0.036000000000000004,
+          "models": {
+            "0.0": {
+              "f1": 0.8326249999994999,
+              "precision": 0.832625,
+              "recall": 0.832625,
+              "pattern_acc": 0.757,
+              "bce": 0.09111374616622925,
+              "wall_seconds": 0.08535980002488941,
+              "n_samples": 3000,
+              "active_bits_mean": 10.416333198547363,
+              "forward_macs": 3999872,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8337499999995,
+              "precision": 0.83375,
+              "recall": 0.83375,
+              "pattern_acc": 0.758,
+              "bce": 0.0997171700000763,
+              "wall_seconds": 0.08380100002977997,
+              "n_samples": 3000,
+              "active_bits_mean": 10.416333198547363,
+              "forward_macs": 3999872,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8330833333328334,
+              "precision": 0.8330833333333333,
+              "recall": 0.8330833333333333,
+              "pattern_acc": 0.7553333333333333,
+              "bce": 0.11796339601278305,
+              "wall_seconds": 0.07961640000576153,
+              "n_samples": 3000,
+              "active_bits_mean": 10.416333198547363,
+              "forward_macs": 3999872,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8498333333328333,
+            "precision": 0.8498333333333333,
+            "recall": 0.8498333333333333,
+            "pattern_acc": 0.8416666666666667,
+            "next_state_accuracy": 0.8416666666666667
+          }
+        },
+        "2.0": {
+          "p_drop": 0.32,
+          "p_add": 0.048,
+          "models": {
+            "0.0": {
+              "f1": 0.7997083333328333,
+              "precision": 0.7997083333333334,
+              "recall": 0.7997083333333334,
+              "pattern_acc": 0.621,
+              "bce": 0.10165053606033325,
+              "wall_seconds": 0.08093910000752658,
+              "n_samples": 3000,
+              "active_bits_mean": 11.138333320617676,
+              "forward_macs": 4277120,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.8033333333328333,
+              "precision": 0.8033333333333333,
+              "recall": 0.8033333333333333,
+              "pattern_acc": 0.6276666666666667,
+              "bce": 0.10827506333589554,
+              "wall_seconds": 0.0762191999820061,
+              "n_samples": 3000,
+              "active_bits_mean": 11.138333320617676,
+              "forward_macs": 4277120,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.8029166666661666,
+              "precision": 0.8029166666666666,
+              "recall": 0.8029166666666666,
+              "pattern_acc": 0.6226666666666667,
+              "bce": 0.12563106417655945,
+              "wall_seconds": 0.08788640005514026,
+              "n_samples": 3000,
+              "active_bits_mean": 11.138333320617676,
+              "forward_macs": 4277120,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8464583333328333,
+            "precision": 0.8464583333333333,
+            "recall": 0.8464583333333333,
+            "pattern_acc": 0.837,
+            "next_state_accuracy": 0.837
+          }
+        },
+        "2.5": {
+          "p_drop": 0.4,
+          "p_add": 0.06,
+          "models": {
+            "0.0": {
+              "f1": 0.7210416666661665,
+              "precision": 0.7210416666666667,
+              "recall": 0.7210416666666667,
+              "pattern_acc": 0.443,
+              "bce": 0.11945440620183945,
+              "wall_seconds": 0.07766030001221225,
+              "n_samples": 3000,
+              "active_bits_mean": 11.952333450317383,
+              "forward_macs": 4589696,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.05": {
+              "f1": 0.7325416666661666,
+              "precision": 0.7325416666666666,
+              "recall": 0.7325416666666666,
+              "pattern_acc": 0.447,
+              "bce": 0.12108459323644638,
+              "wall_seconds": 0.07850830000825226,
+              "n_samples": 3000,
+              "active_bits_mean": 11.952333450317383,
+              "forward_macs": 4589696,
+              "dense_forward_macs_eq": 49152000
+            },
+            "0.1": {
+              "f1": 0.7314999999995,
+              "precision": 0.7315,
+              "recall": 0.7315,
+              "pattern_acc": 0.44266666666666665,
+              "bce": 0.13618311285972595,
+              "wall_seconds": 0.07479460001923144,
+              "n_samples": 3000,
+              "active_bits_mean": 11.952333450317383,
+              "forward_macs": 4589696,
+              "dense_forward_macs_eq": 49152000
+            }
+          },
+          "bayes": {
+            "f1": 0.8119999999994999,
+            "precision": 0.812,
+            "recall": 0.812,
+            "pattern_acc": 0.8013333333333333,
+            "next_state_accuracy": 0.8013333333333333
+          }
+        }
+      }
+    }
+  ]
+}

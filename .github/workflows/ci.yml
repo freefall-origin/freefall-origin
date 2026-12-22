@@ -1,0 +1,19 @@
+name: smoke-tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install minimal dependencies
+        run: python -m pip install "numpy>=1.26" "scipy>=1.11"
+      - name: Run pytest-free smoke tests
+        run: python tests/run_tests.py
