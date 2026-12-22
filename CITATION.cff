@@ -7,7 +7,7 @@ license: Apache-2.0
 type: software
 authors:
   - name: "FreeFall Origin contributors"
-repository-artifact: "Planned public repository; not yet published."
+repository-artifact: "https://github.com/freefall-origin/freefall-origin"
 keywords:
   - sparse event-driven computation
   - predictive coding

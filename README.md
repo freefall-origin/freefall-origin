@@ -70,7 +70,7 @@ Total runtime on a 4-core laptop CPU is a few minutes. All seeds and hyperparame
 }
 ```
 
-The URL is a placeholder for the planned public repository; it is not claimed to exist yet.
+The public repository is live at https://github.com/freefall-origin/freefall-origin (organization: `freefall-origin`).
 
 ## Contributing and governance
 
