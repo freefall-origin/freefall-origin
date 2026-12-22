@@ -16,6 +16,13 @@ from freefall_origin.generator import (
 )
 from freefall_origin.metrics import binary_metrics, evaluate_binary_bits
 from freefall_origin.pgpan import evaluate_params, run_local_delta
+from freefall_origin.resources import (
+    RESOURCE_AXES,
+    ResourceMonitor,
+    build_resource_vector,
+    compare_resource_vectors,
+    evaluate_resource_gate,
+)
 
 
 def tiny_data():
@@ -52,6 +59,74 @@ def test_gate_reduces_writes_without_collapsing_accuracy():
     e5 = evaluate_params(d["X"][3000:], d["Y"][3000:], r5["W"], r5["b"])["f1"]
     assert r5["totals"]["edge_updates"] < r0["totals"]["edge_updates"] * 0.5
     assert abs(e5 - e0) < 0.05
+
+
+def test_resource_monitor_and_vector_construction():
+    with ResourceMonitor(sample_interval=0.005) as mon:
+        total = sum(i * i for i in range(100_000))
+    assert total > 0
+    measured = mon.as_dict()
+    assert measured["wall_seconds"] > 0.0
+    assert measured["cpu_seconds"] >= 0.0
+    assert "peak_sampled_rss_bytes" in measured
+    assert "process_peak_working_set_bytes" in measured
+    assert measured["sampling_method"] in {"psutil_thread", "unavailable"}
+
+    train = {
+        "wall_seconds": 1.2, "cpu_seconds": 1.1, "peak_sampled_rss_bytes": 1000,
+        "rss_delta_bytes": 500, "process_peak_working_set_bytes": 2000,
+    }
+    inference = {"wall_seconds": 0.5, "cpu_seconds": 0.4, "peak_sampled_rss_bytes": 1200}
+    vec = build_resource_vector(
+        training_measured=train,
+        inference_measured=inference,
+        inference_samples=10,
+        logical={
+            "logical_forward_macs": 10_000,
+            "logical_update_writes": 250,
+            "parameters": 123,
+            "model_bytes": 492,
+            "training_examples": 50,
+            "training_data_bytes": 3200,
+        },
+        environment={"platform": "test"},
+    )
+    assert np.isclose(vec["inference_wall_seconds_per_sample"], 0.05)
+    assert np.isclose(vec["inference_cpu_seconds_per_sample"], 0.04)
+    assert vec["parameters"] == 123 and vec["model_bytes"] == 492
+    assert vec["training_peak_rss_bytes"] == 1000
+    assert vec["training_energy_joules"] is None
+    assert "training_energy_joules" in vec["unmeasured_reasons"]
+    assert vec["environment"] == {"platform": "test"}
+
+
+def _full_resource_vector(value=100.0, **overrides):
+    vec = {axis: float(value) for axis in RESOURCE_AXES}
+    vec.update(overrides)
+    vec["unmeasured_reasons"] = {}
+    return vec
+
+
+def test_resource_gate_requires_capability_and_all_axes():
+    baseline = _full_resource_vector(100.0)
+    candidate = _full_resource_vector(20.0)
+    comparisons = compare_resource_vectors(baseline, candidate)
+    assert all(np.isclose(r["ratio"], 0.2) for r in comparisons.values())
+    report = evaluate_resource_gate(baseline, candidate, capability_ok=True)
+    assert report["status"] == "pass"
+    assert report["failed_axes"] == [] and report["unmeasured_axes"] == []
+
+    assert evaluate_resource_gate(baseline, candidate, capability_ok=False)["status"] == "fail"
+
+    too_high = _full_resource_vector(20.0, training_wall_seconds=21.0)
+    report_high = evaluate_resource_gate(baseline, too_high, capability_ok=True)
+    assert report_high["status"] == "fail"
+    assert "training_wall_seconds" in report_high["failed_axes"]
+
+    missing = _full_resource_vector(20.0, training_energy_joules=None)
+    report_missing = evaluate_resource_gate(baseline, missing, capability_ok=True)
+    assert report_missing["status"] == "incomplete"
+    assert "training_energy_joules" in report_missing["unmeasured_axes"]
 
 
 def test_metric_perfect_prediction():

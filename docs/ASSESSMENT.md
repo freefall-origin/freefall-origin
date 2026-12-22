@@ -48,7 +48,7 @@ The project has **not** produced a general AI architecture, a natural-task advan
 ## Earlier evidence that still stands
 
 - The gate opens transiently after an unannounced rule switch and recovers in 1,000 steps vs 1,500 ungated in all five E2 seeds, with ~5× fewer writes post-switch.
-- Code, seeds, raw JSON, Bayes oracle, negative results, and limitations are public and reproducible (5/5 smoke tests; all experiments CPU-only).
+- Code, seeds, raw JSON, Bayes oracle, negative results, and limitations are public and reproducible (7/7 smoke tests; all experiments CPU-only).
 - Prior-art classification is unchanged: predictive-coding associative memories, sparse Hebbian continual learning, recall-gated plasticity, and event-sparse HDC already exist; no priority claim is made.
 
 ## Evidence against overclaiming
@@ -64,6 +64,10 @@ The project has **not** produced a general AI architecture, a natural-task advan
 ## Decision
 
 **Bounded falsification cycle complete — pivot to H05/H07.** E5 and E6 are complete. No robust advantage over tuned dense baselines survived on synthetic stress tests or the natural eventized digit task; the only surviving effects are narrow, comparator-internal mechanism observations relative to ungated local learning on synthetic additive streams (plus the E2/E5 gate recovery behavior). PG-PAN is not presented as an efficient alternative to backpropagation or as a scaling architecture. Publish the negative/mechanism report and move to the next hypotheses (H05: relational/hyperdimensional associative computation; H07: morphogenetic/developmental associative automata) as allowed by [[ROADMAP]].
+
+## Cycle 3 status (post-v0.4.0, 2026-12-22)
+
+After the negative E6 verdict, the program opened Cycle 3 under a stricter target: at matched or greater capability, ≤20% of a tuned baseline on every measured resource axis (≥80% reduction across the board), via a genuinely different architecture and a language/compiler/hardware mapping only if justified. Stage 0 is complete: a pre-registered gate and resource-complete harness (`src/freefall_origin/resources.py`) with R0 baseline calibration on E6 seeds 601–605 (`experiments/run_resource_profile.py`, `results/r0_resource_profile.json`). R0 is calibration only — it reproduces E6 capability numbers and shows the existing local model far from the gate (e.g., inference wall per sample 6.3× slower than dense MLP-64; energy unmeasured, so the gate is at best `incomplete`). No candidate has been tested. Next: pre-register and run Stage 1 H05/H07 screens with tuned dense baselines and pre-declared kill criteria (see `docs/CYCLE3_PLAN.md`).
 
 ## History: Cycle 0 assessment (superseded on efficiency claims)
 

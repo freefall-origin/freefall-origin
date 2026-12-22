@@ -8,6 +8,18 @@ It tests one narrow principle: **precision-gated predictive associative computat
 
 > **Honest scope (final after E4/E5/E6).** This is not a validated general AI architecture and it has **no demonstrated accuracy or efficiency advantage over tuned dense backpropagation baselines**. On a synthetic sparse-event prediction task, a tuned one-pass dense Adam baseline matches or slightly beats PG-PAN, is better calibrated, and is over an order of magnitude faster in CPU wall time. Stress tests show the gate robustly cuts writes and speeds recovery *relative to ungated local learning*, but not against tuned dense baselines, and the linear predictor fails a non-additive XOR control. On a bounded natural eventized handwritten-digit task (E6), tuned one-pass dense linear and MLP-64 baselines beat or match PG-PAN on accuracy/calibration with no decisive wall-time disadvantage. See [docs/RESULTS.md](docs/RESULTS.md), [docs/ASSESSMENT.md](docs/ASSESSMENT.md), and [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
+## Current cycle (post-v0.4.0) — Cycle 3: 80% less of everything at matched capability
+
+After the negative E4–E6 bounded falsification cycle, the program pivots away from scaling PG-PAN and opens **Cycle 3** under a stricter target: at matched or greater capability, a candidate architecture should use **≤20% of a tuned conventional baseline on every measured resource axis** (≥80% reduction across the board), with a new language/compiler/hardware mapping if that is what it takes. This is a target and pre-registered plan, not a result: no candidate has been tested yet.
+
+- Pre-registered plan and gate rules: [`docs/CYCLE3_PLAN.md`](docs/CYCLE3_PLAN.md)
+- Resource-complete harness: `src/freefall_origin/resources.py` (wall/CPU time, sampled RSS, logical counters, unmeasured-axis reasons, and gate evaluation)
+- Stage 0 baseline calibration (not a new architecture claim): [`docs/RESULTS.md`](docs/RESULTS.md) and `results/r0_resource_profile.json`
+
+```powershell
+python experiments/run_resource_profile.py   # R0 calibration of existing E6 baselines
+```
+
 ## Latest fairness result — E4 (held-out seeds, n = 5)
 
 Task: predict the next sparse 8-of-128 event pattern from a noisy cue in a random 24-state cycle with 15% random jumps and 16%/2.4% cue drop/add noise. Models have ~16.5k parameters. Local η and dense Adam lr were selected on development seeds 0–2, then evaluated on held-out seeds 101–105.
@@ -59,16 +71,16 @@ Four pre-declared stress tests: capacity/load sweep at D=128, five abrupt rule s
 ## Repository map
 
 ```
-src/freefall_origin/      Generator, PG-PAN learner, dense baselines, metrics
-experiments/              E1–E6 scripts and table generator
-results/                  Raw JSON outputs + generated tables.md
-docs/                     Architecture, math, protocol, results, limitations, assessment
+src/freefall_origin/      Generator, PG-PAN learner, dense baselines, metrics, resource harness
+experiments/              E1–E6 + R0 calibration scripts and table generator
+results/                  Raw JSON outputs + generated tables.md + r0_resource_profile.json
+docs/                     Architecture, math, protocol, results, limitations, assessment, Cycle 3 plan
 tests/                    Fast smoke tests
 ```
 
 ## Reproduce
 
-Requires Python ≥3.10 with `numpy`, `scipy`, `torch`, and (for E6) `scikit-learn` (CPU is sufficient).
+Requires Python ≥3.10 with `numpy`, `scipy`, `torch`, (for E6) `scikit-learn`, and (for R0 memory sampling) `psutil` (CPU is sufficient).
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -80,6 +92,7 @@ python experiments/run_e4_fairness.py
 python experiments/run_e5_stress.py
 python experiments/run_e6_natural.py
 python experiments/summarize.py
+python experiments/run_resource_profile.py
 ```
 
 Total runtime on a laptop CPU is a few minutes. All seeds and hyperparameters are recorded in the scripts and in `results/*.json`.
@@ -89,7 +102,7 @@ Total runtime on a laptop CPU is a few minutes. All seeds and hyperparameters ar
 - **Stable:** data generator, metrics, PG-PAN learner, baseline scripts, stress-test generators, natural-task script, experiment outputs, and the E4–E6 negative findings in this repository.
 - **Experimental:** the gate threshold rule and its write-saving/recovery effects relative to ungated local learning across synthetic shifts.
 - **Not demonstrated:** an accuracy, sample-efficiency, wall-clock, write, energy, or hardware advantage over tuned dense backpropagation; non-additive composition, vision, language, speech, reinforcement learning, or any claim of general intelligence.
-- **Open questions / next steps:** E6 is negative for PG-PAN as a scaling bet; next is the planned pivot to H05/H07, plus theory of the dead-zone calibration trade-off, deeper local stacks, and hardware realization if revisited.
+- **Open questions / next steps:** E6 is negative for PG-PAN as a scaling bet. Cycle 3 opened with a pre-registered 80% resource gate, the harness (`resources.py`), and R0 baseline calibration; next are Stage 1 H05/H07 screens with pre-registered protocols.
 
 ## Citation
 

@@ -2,6 +2,14 @@
 
 The dates are relative (Day 0 = 2026-12-22) and are a plan, not completed work. A failed experiment is a valid reason to change direction.
 
+## Current cycle (post-v0.4.0) — Cycle 3: 80% less of everything at matched capability
+
+Opened 2026-12-22 after the negative E4–E6 bounded falsification cycle. Target: matched or greater capability at ≤20% of a tuned baseline on every measured resource axis, via a different architecture and (if justified by profiling) a new language/compiler/hardware mapping. See `docs/CYCLE3_PLAN.md`.
+
+- **Stage 0 (done):** pre-registered gate + resource harness (`src/freefall_origin/resources.py`), R0 baseline calibration (`experiments/run_resource_profile.py`, `results/r0_resource_profile.json`). R0 is not candidate evidence.
+- **Stage 1 (next):** pre-register and run small H05 (Relational Vector-Symbolic Event Engine) and H07 (Predictive Reservoir Event Computer) screens against tuned dense baselines with the full resource vector; kill on capability failure or no credible physical resource signal.
+- **Stage 2+:** scaling check at ≥3 sizes; language/compiler/hardware co-design only if a surviving mechanism or profiling justifies it; no frontier/strong-AI claim before broad capability parity, real hardware/energy/cost measurement, and independent replication.
+
 ## Days 1–15 — Replicate and falsify v0.1
 
 - Re-run E1–E6 on a second machine and check seed stability.
@@ -31,7 +39,7 @@ The dates are relative (Day 0 = 2026-12-22) and are a plan, not completed work. 
 
 ## Days 71–90 — Decide and communicate
 
-- **Decision after E6 (2026-12-22): no PG-PAN scaling.** E4–E6 did not establish a robust advantage over tuned dense baselines. Publish the negative/mechanism report (v0.4) and pivot to the next hypotheses (H05 relational/VSA, H07 morphogenetic/developmental associative automata) rather than investing in T4/frontier-model scaling of PG-PAN.
+- **Decision after E6 (2026-12-22): no PG-PAN scaling.** E4–E6 did not establish a robust advantage over tuned dense baselines. Publish the negative/mechanism report (v0.4) and pivot to the next hypotheses (H05 relational/vector-symbolic event engine, H07 predictive reservoir event computer) rather than investing in T4/frontier-model scaling of PG-PAN. Cycle 3 opened under the 80% resource target (see top section and `docs/CYCLE3_PLAN.md`).
 - If no: publish a negative report and pivot to the next hypothesis from the backlog (for example, relational VSA or morphogenetic associative automata).
 - If yes: write a workshop preprint with a reproducibility package and launch a call for falsification/replications.
 - Update roadmap, contribution guide, and research log with the evidence.

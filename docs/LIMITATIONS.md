@@ -50,6 +50,15 @@ The prototype is deliberately small. The following limitations bound every claim
 - E4's compute-matched dense comparison (equal counted training MACs, ~625 examples) leaves the dense baselines badly underfit (F1 0.49/0.10) but is ~40× faster in wall time. MAC counters exclude local output evaluation, sigmoid/update/Python overhead, and dense batch throughput, so they are not a substitute for matched wall-clock or hardware measurements.
 - The prototype has not been tested on GPUs, multi-core parallelism, batched vectorization, or low-power hardware.
 
+## Resource measurement and Cycle 3 Stage 0 (R0)
+
+- R0 is harness calibration on the existing E6 models, not a new architecture or candidate result.
+- Energy is not instrumented on this CPU-only laptop: training/inference energy fields are `null` with recorded reasons and block a full gate `pass` (`docs/CYCLE3_PLAN.md`).
+- Wall/CPU times come from a shared laptop host and vary with load. R0 mitigates this with isolated child processes, an unmeasured warm-up, repeated trials, and medians with raw spreads, but a final gate `pass` needs a quiet/dedicated environment and more repetitions.
+- Absolute process peak RSS includes loaded runtimes/imports (NumPy/SciPy/scikit-learn vs PyTorch): R0's 167 MB (local) vs 577 MB (dense) gap is dominated by runtime footprint, while training RSS deltas were 0.14–0.28 MB and model bytes ~66 kB for all three. Report absolute peak RSS next to RSS delta, model bytes, and environment metadata.
+- Logical forward-MAC and update-write counters are self-reported, exclude overhead, and are not physically equivalent across stacks (E4/E6). They are supporting descriptors, not physical compute or energy.
+- Capability parity must pass before resource ratios are interpreted; missing or unmeasured axes yield `incomplete`, never `pass`. No candidate architecture or frontier-relevant capability has been tested under the Cycle 3 gate yet.
+
 ## Novelty and interpretation
 
 - The mechanism is a combination of known ingredients: local delta/Hebbian learning, sparse event-driven computation, predictive coding, and error-gated plasticity. It is not claimed as a new fundamental computational principle.

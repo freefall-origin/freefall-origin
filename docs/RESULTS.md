@@ -1,6 +1,24 @@
 # Experiment protocols and results
 
-All experiments are CPU-only and deterministic given seeds. E1–E5 use synthetic sparse event streams; E6 adds one natural eventized task (scikit-learn 8×8 handwritten digits). Code lives in `experiments/`; raw outputs and generated tables live in `results/`.
+All experiments are CPU-only and deterministic given seeds. E1–E5 use synthetic sparse event streams; E6 adds one natural eventized task (scikit-learn 8×8 handwritten digits). R0 (Cycle 3 Stage 0) calibrates the resource-complete harness on the E6 baseline models; E1–E6 remain the historical bounded falsification cycle. Code lives in `experiments/`; raw outputs and generated tables live in `results/`.
+
+## R0 — Resource-harness calibration (Cycle 3 Stage 0, 2026-12-22)
+
+`experiments/run_resource_profile.py` profiles the existing E6 models on held-out seeds 601–605 with the E6 dev-selected settings (`eta=0.05, theta=0.05`; dense batch 8, lr 0.03, one epoch, 2 threads). Each model × seed runs in an isolated child process; after an unmeasured warm-up, training and inference are measured in three repeated trials (median reported) with wall time, CPU time, and 5 ms RSS sampling. Energy is not instrumented. Raw output: `results/r0_resource_profile.json`. This is harness calibration only — not a new architecture test and not evidence toward the 80% target (`docs/CYCLE3_PLAN.md`).
+
+| Model | Test F1 | Exact PA | Test BCE | Train wall s (mean ± sd; median) | Train CPU s | Peak RSS MB | Infer µs/sample |
+|---|---|---|---|---|---|---|---|
+| PG-PAN local | 0.8519 ± 0.0090 | 0.5756 ± 0.0089 | 0.0793 ± 0.0018 | 0.177 ± 0.041; 0.167 | 0.169 | 167.3 | 20.6 |
+| Dense linear, tuned one-pass | 0.8571 ± 0.0097 | 0.6018 ± 0.0258 | 0.0575 ± 0.0021 | 0.194 ± 0.038; 0.186 | 0.375 | 577.2 | 3.0 |
+| Dense MLP-64, tuned one-pass | 0.8811 ± 0.0215 | 0.7427 ± 0.0325 | 0.0432 ± 0.0051 | 0.265 ± 0.034; 0.280 | 0.525 | 577.3 | 3.2 |
+
+**Calibration findings (descriptive, not a new capability result):**
+
+- Capability numbers reproduce E6 on the same seeds. R0 confirms the harness records capability, physical timing/memory, logical counters, unmeasured reasons, and gate diagnostics.
+- The existing PG-PAN local model is far from the 80% gate versus dense MLP-64: mean ratios were training wall 0.67, training CPU 0.32, parameters/model bytes 0.996, training examples/data 1.0, logical forward MACs 0.125, logical update writes 0.313, while inference wall per sample was **6.3× slower** (20.6 vs 3.2 µs). Energy was unmeasured, so the gate would be at best `incomplete` (and fails capability parity and several resource axes anyway).
+- Absolute peak RSS (167 MB local vs 577 MB dense) is dominated by loaded runtime/import footprints (NumPy/SciPy/scikit-learn vs PyTorch), not by the training algorithm: training RSS deltas were 0.14–0.28 MB and model bytes were ~66 kB for all three. The harness records both absolute process memory and delta/model bytes; stack comparisons must state this confound.
+- The laptop is a shared host and wall time varies with load; R0 is not a wall-time verdict. Timing protocol uses isolated children, warm-up, repeated trials, medians, and raw spreads; a final gate PASS requires a quiet/dedicated environment and energy measurement.
+- Logical counters differ as expected: local 2.76M active-input forward MACs and 0.878M edge+gate writes vs dense 22.07M forward MACs and 2.79–2.80M parameter writes per pass. These are self-reported and not physically equivalent across stacks (E4/E6).
 
 ## Shared generator
 
