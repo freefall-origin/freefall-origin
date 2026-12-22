@@ -36,7 +36,7 @@ There is one matrix `W` (D x D) and one bias vector `b` (D). The same matrix sto
 ## What is different from known work
 
 - The update is a logistic delta rule on the active rows, which is classical. The forward sparse gather is standard event-driven computation. Error-thresholded updates resemble dead-zone/selective updates and surprise-gated plasticity. The hypothesis under test is narrower: **one precision gate on the postsynaptic residual can reduce both communication and plasticity cost while retaining the ability to respond when the environment changes.** This is a new combination of known principles (see the vault note `NOVELTY_ASSESSMENT.md`), not a claim of a new primitive.
-- The experiment explicitly measures accuracy, calibration, synaptic writes, algorithmic operations, and adaptation after a hidden rule switch. This gives falsifiable evidence for or against the proposed efficiency claim.
+- The experiment explicitly measures accuracy, calibration, synaptic writes, algorithmic operations, and adaptation after a hidden rule switch. E4 adds fairness checks against tuned one-pass dense Adam baselines, learning curves, a matched counted-MAC budget, and matched CPU wall time. On the tested task these checks remove the efficiency claim over dense baselines: tuned dense baselines match or beat PG-PAN on accuracy and calibration and are much faster in wall time. The surviving observations are mechanism-level (one-pass local learning reaches the same accuracy plateau; the gate cuts writes relative to ungated local learning and reopens after a rule switch at a calibration cost).
 
 ## Planned (unvalidated) multiple-layer form
 
@@ -46,5 +46,5 @@ A future PG-PAN block would contain several predictive layers. Each layer would 
 
 - No general intelligence, language, vision, or reasoning capability.
 - No claim that PG-PAN is a fundamentally new computational primitive yet.
-- No claim of lower CPU wall time at scale; the CPU wall-time advantage is small here.
+- No claim of lower CPU wall time, practical compute, or write cost relative to tuned dense backpropagation: E4 finds tuned one-pass dense baselines are ~12–16× faster in measured CPU wall time and perform fewer scalar optimizer writes per pass at batch 256 than PG-PAN's per-sample edge updates.
 - No claim that one-layer local prediction replaces deep feature learning.

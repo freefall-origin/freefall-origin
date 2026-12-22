@@ -4,9 +4,8 @@ The dates are relative (Day 0 = 2026-12-22) and are a plan, not completed work. 
 
 ## Days 1–15 — Replicate and falsify v0.1
 
-- Re-run E1–E3 on a second machine and check seed stability.
-- Add learning curves for dense baselines and a matched-FLOP comparison.
-- Add stronger alternative baselines: Hopfield/modern Hopfield associative memory, hyperdimensional computing prototypes, sparse logistic regression, and a small spiking/reservoir predictor if feasible.
+- Re-run E1–E4 on a second machine and check seed stability.
+- Add stronger alternative baselines: Hopfield/modern Hopfield associative memory, hyperdimensional computing prototypes, sparse logistic regression, and a small spiking/reservoir predictor if feasible. (E4 learning curves and matched-budget comparisons are done and negative for PG-PAN's efficiency claims; see `docs/RESULTS.md`.)
 - Write a public replication note including negative results.
 - Open GitHub repository with v0.1 code, docs, issue templates, and a tagged release.
 

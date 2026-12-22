@@ -73,3 +73,5 @@ The Bayes reference in the experiment uses the exact posterior over `s` given `x
 | Update writes / sample | `abs(E_t) * k` | dense equivalent `D^2` | dense equivalent |
 | Persistent optimizer state | none | Adam moments | Adam moments |
 | Training passes in E1 | 1 online pass | 20 epochs | 20 epochs |
+| Training passes in E4 (tuned one-pass comparison) | 1 online pass | 1 epoch | 1 epoch |
+| Dense Adam scalar writes per E4 pass (batch 256) | n/a (local per-sample writes counted as edge updates) | ~1.62M parameter writes; ~4.85M incl. moments | ~1.63M; ~4.88M incl. moments |

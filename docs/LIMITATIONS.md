@@ -26,7 +26,9 @@ The prototype is deliberately small. The following limitations bound every claim
 
 ## Experimental comparison
 
-- Dense baselines use 20 epochs of Adam; PG-PAN makes one pass. This is an online/sample-efficiency comparison, not a matched-FLOP or matched-examples comparison for the best achievable baseline accuracy. Additional MLP epochs could improve or overfit; a full learning-curve comparison is left for follow-up.
+- E1 dense baselines use 20 epochs of Adam while PG-PAN makes one pass. E4 closed this gap with development-seed-tuned one-pass dense Adam baselines (lr 0.035): tuned one-pass linear (F1 0.8604, pattern accuracy 0.8341) and MLP-64 (F1 0.8612, 0.8401) match or slightly beat PG-PAN (selected θ=0.05, η=0.01: F1 0.8610, 0.8364; primary θ=0.05, η=0.05: F1 0.8595, 0.8284). PG-PAN has no demonstrated sample-efficiency advantage.
+- Write accounting depends on the comparator. Gating cuts edge writes 3.3–4.6× relative to the ungated local learner, but a dense one-pass minibatch Adam baseline (batch 256, 98 steps) performs ~1.62M parameter-value writes per pass (~4.85M including both Adam moment buffers), fewer scalar writes than PG-PAN's 6.64M–9.40M edge updates. Any "write advantage" claim is limited to sparsity inside the local per-sample learner and does not compare favorably to minibatch Adam.
+- E4's dense baselines were tuned on development seeds 0–2 and evaluated on seeds 101–105, so the tuning is fair on these streams. It remains only one task family and one set of baseline architectures.
 - We did not implement or benchmark modern Hopfield networks, hyperdimensional computing, spiking neural networks, reservoir computers, or other alternative architectures on this task. Prior-art claims are therefore limited to the external literature reviewed.
 - Only two dense backprop baselines, one task family, and five held-out seeds per experiment are reported. The paired differences are statistically detectable partly because the same seeds are reused; small absolute effects should not be over-interpreted.
 - The Bayes reference is a non-learned oracle that uses the exact generator; it is an upper interpretive reference, not a deployable baseline.
@@ -39,10 +41,11 @@ The prototype is deliberately small. The following limitations bound every claim
 
 ## Wall-clock and scale
 
-- On this tiny CPU task, Python loop overhead dominates: training wall-time savings are only about 1.2–1.5× despite much lower MAC counts. The algorithmic efficiency result should not be presented as a measured wall-clock or energy speedup at scale.
+- On this tiny CPU task, Python loop overhead dominates. E4 measured tuned one-pass dense baselines at 0.13–0.17 s vs 2.0–2.5 s for the local learner, a ~12–16× dense wall-clock advantage; at matched ~1.9 s wall time, dense baselines reached F1 0.8605–0.8612 vs 0.8595 for the primary local learner. E1's "1.2–1.5× local wall-time saving" compared against an under-tuned 20-epoch baseline and is not a robust efficiency result. The ~13× counted MAC reduction does not translate to wall-clock or practical compute savings.
+- E4's compute-matched dense comparison (equal counted training MACs, ~625 examples) leaves the dense baselines badly underfit (F1 0.49/0.10) but is ~40× faster in wall time. MAC counters exclude local output evaluation, sigmoid/update/Python overhead, and dense batch throughput, so they are not a substitute for matched wall-clock or hardware measurements.
 - The prototype has not been tested on GPUs, multi-core parallelism, batched vectorization, or low-power hardware.
 
 ## Novelty and interpretation
 
 - The mechanism is a combination of known ingredients: local delta/Hebbian learning, sparse event-driven computation, predictive coding, and error-gated plasticity. It is not claimed as a new fundamental computational principle.
-- The result supports a narrow claim: on this controlled task, a residual threshold can cut writes by roughly 4.6× (relative to ungated local learning) with a small (~0.1 percentage point F1) difference and a measurable calibration cost, while retaining fast adaptation after a rule switch. It does not show that PG-PAN is a viable replacement for deep learning.
+- The valid narrow claim after E4 is a mechanism observation: on this controlled task, one-pass local learning reaches roughly the same accuracy plateau as tuned one-pass dense Adam without backprop; a residual threshold cuts local writes relative to ungated local learning and speeds recovery after a rule switch, at a measurable calibration cost. E4 removes any claim of sample-efficiency or practical efficiency advantage over tuned dense baselines. It does not show that PG-PAN is a viable replacement for deep learning.
