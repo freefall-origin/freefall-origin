@@ -173,16 +173,183 @@ def summarize_e3() -> tuple[dict, str]:
     return summary, table
 
 
+def summarize_e4() -> tuple[dict, str]:
+    p = json.loads((RES / "e4_results.json").read_text(encoding="utf-8"))
+    recs = p["records"]; cfg = p["config"]; sel = p["selection"]
+    summary = {"config": cfg, "selection": sel, "models": {}, "paired": {}}
+    rows = []
+
+    def add_model(name, test_vals, train_vals, extra):
+        d = {}
+        for k in ["f1", "pattern_acc", "bce"]:
+            m, s = ms(test_vals[k]); d[k] = {"mean": m, "sd": s}
+        for k in ["edge_updates", "forward_macs", "error_rows", "wall_seconds"]:
+            if train_vals is not None:
+                m, s = ms(train_vals[k]); d[k] = {"mean": m, "sd": s}
+        d.update(extra)
+        summary["models"][name] = d
+        return d
+
+    local_specs = [
+        ("local_selected_theta_0.0", "selected_theta_0.0", "theta=0"),
+        ("local_selected_theta_0.05", "selected_theta_0.05", "theta=0.05"),
+        ("local_primary_theta_0.05", "primary_theta_0.05", "primary theta=0.05, eta=0.05"),
+    ]
+    for name, key, label in local_specs:
+        tests = [r["local"][key]["test"] for r in recs]
+        trains = [r["local"][key]["train"] for r in recs]
+        eta = float(np.mean([r["local"][key]["eta"] for r in recs]))
+        d = add_model(
+            name,
+            {k: [x[k] for x in tests] for k in ["f1", "pattern_acc", "bce"]},
+            {k: [x[k] for x in trains] for k in ["edge_updates", "forward_macs", "error_rows", "wall_seconds"]},
+            {"eta": eta},
+        )
+        rows.append([
+            f"PG-PAN local, {label}", f"eta={eta:g}",
+            f"{d['f1']['mean']:.4f} ± {d['f1']['sd']:.4f}",
+            f"{d['pattern_acc']['mean']:.4f} ± {d['pattern_acc']['sd']:.4f}",
+            f"{d['bce']['mean']:.4f} ± {d['bce']['sd']:.4f}",
+            f"{d['edge_updates']['mean']/1e6:.2f}M",
+            f"{d['wall_seconds']['mean']:.2f}",
+        ])
+
+    for key, label in [("linear_adam", "Dense linear, 1 pass, tuned"), ("mlp64_adam", "Dense MLP-64, 1 pass, tuned")]:
+        tests = [r["dense_one_pass"][key] for r in recs]
+        gets = {k: [x[k] for x in tests] for k in ["f1", "pattern_acc", "bce", "wall_seconds", "samples_seen"]}
+        d = {}
+        for k, vals in gets.items():
+            m, s = ms(vals); d[k] = {"mean": m, "sd": s}
+        d["lr"] = float(np.mean([x["lr"] for x in tests]))
+        summary["models"][key + "_one_pass"] = d
+        rows.append([
+            f"{label} (lr={d['lr']:g})", "1 epoch",
+            f"{d['f1']['mean']:.4f} ± {d['f1']['sd']:.4f}",
+            f"{d['pattern_acc']['mean']:.4f} ± {d['pattern_acc']['sd']:.4f}",
+            f"{d['bce']['mean']:.4f} ± {d['bce']['sd']:.4f}",
+            "dense", f"{d['wall_seconds']['mean']:.2f}",
+        ])
+
+    for key, label in [("linear_adam", "Dense linear, 20 epochs, lr=2e-3"),
+                       ("mlp64_adam", "Dense MLP-64, 20 epochs, lr=2e-3")]:
+        tests = [r["dense_curves"][key] for r in recs]
+        d = {}
+        for k in ["f1", "pattern_acc", "bce", "wall_seconds", "params", "total_train_macs"]:
+            m, s = ms([x[k] for x in tests]); d[k] = {"mean": m, "sd": s}
+        d["curve_f1_by_epoch"] = {}
+        for ep in [1, 5, 10, 15, 20]:
+            m, s = ms([x["curve"][ep - 1]["f1"] for x in tests])
+            d["curve_f1_by_epoch"][str(ep)] = {"mean": m, "sd": s}
+        summary["models"][key + "_20ep_curve"] = d
+        rows.append([
+            label, "20 epochs",
+            f"{d['f1']['mean']:.4f} ± {d['f1']['sd']:.4f}",
+            f"{d['pattern_acc']['mean']:.4f} ± {d['pattern_acc']['sd']:.4f}",
+            f"{d['bce']['mean']:.2f}" if False else f"{d['bce']['mean']:.4f} ± {d['bce']['sd']:.4f}",
+            "dense", f"{d['wall_seconds']['mean']:.2f}",
+        ])
+
+    l0 = [r["local"]["selected_theta_0.0"] for r in recs]
+    l5 = [r["local"]["selected_theta_0.05"] for r in recs]
+    lp5 = [r["local"]["primary_theta_0.05"] for r in recs]
+    dlin = [r["dense_one_pass"]["linear_adam"] for r in recs]
+    dmlp = [r["dense_one_pass"]["mlp64_adam"] for r in recs]
+    summary["paired"]["selected_local_gated_vs_ungated"] = {
+        "f1": paired([x["test"]["f1"] for x in l5], [x["test"]["f1"] for x in l0]),
+        "pattern_acc": paired([x["test"]["pattern_acc"] for x in l5], [x["test"]["pattern_acc"] for x in l0]),
+        "bce": paired([x["test"]["bce"] for x in l5], [x["test"]["bce"] for x in l0]),
+        "write_reduction_vs_ungated": float(np.mean([
+            a["train"]["edge_updates"] / b["train"]["edge_updates"] for a, b in zip(l0, l5)])),
+    }
+    summary["paired"]["selected_local_gated_vs_one_pass_linear"] = {
+        "f1": paired([x["test"]["f1"] for x in l5], [x["f1"] for x in dlin]),
+        "pattern_acc": paired([x["test"]["pattern_acc"] for x in l5], [x["pattern_acc"] for x in dlin]),
+        "bce": paired([x["test"]["bce"] for x in l5], [x["bce"] for x in dlin]),
+    }
+    summary["paired"]["selected_local_gated_vs_one_pass_mlp"] = {
+        "f1": paired([x["test"]["f1"] for x in l5], [x["f1"] for x in dmlp]),
+        "pattern_acc": paired([x["test"]["pattern_acc"] for x in l5], [x["pattern_acc"] for x in dmlp]),
+        "bce": paired([x["test"]["bce"] for x in l5], [x["bce"] for x in dmlp]),
+    }
+
+    # Compute-matched dense baselines.
+    cm_summary = {"local_forward_macs": ms([r["compute_matched"]["local_forward_macs"] for r in recs])}
+    cm_rows = []
+    for key, label in [("linear_adam", "Dense linear, compute-matched"),
+                       ("mlp64_adam", "Dense MLP-64, compute-matched")]:
+        vals = [r["compute_matched"][key] for r in recs]
+        d = {}
+        for k in ["f1", "pattern_acc", "bce", "n_train_used", "estimated_train_macs", "wall_seconds_total"]:
+            m, s = ms([x[k] for x in vals]); d[k] = {"mean": m, "sd": s}
+        d["lr"] = float(np.mean([x["lr"] for x in vals]))
+        cm_summary[key] = d
+        cm_rows.append([
+            f"{label} (lr={d['lr']:g})", f"{d['n_train_used']['mean']:.0f}",
+            f"{d['estimated_train_macs']['mean']/1e6:.2f}M",
+            f"{d['f1']['mean']:.4f} ± {d['f1']['sd']:.4f}",
+            f"{d['wall_seconds_total']['mean']:.2f}",
+        ])
+    summary["compute_matched"] = cm_summary
+
+    # Wall-time-matched dense baselines.
+    wm_summary = {}
+    wm_rows = []
+    for key, label in [("linear_adam", "Dense linear, wall-matched"),
+                       ("mlp64_adam", "Dense MLP-64, wall-matched")]:
+        vals = [r["wall_matched"][key] for r in recs]
+        d = {}
+        for k in ["matched_epoch", "matched_wall_seconds", "f1", "pattern_acc", "bce",
+                  "full_curve_final_f1", "full_curve_total_wall_seconds"]:
+            good = [x[k] for x in vals if x[k] is not None]
+            m, s = ms(good) if good else (float("nan"), float("nan"))
+            d[k] = {"mean": m, "sd": s}
+        d["full_matched_count"] = int(sum(x["f1"] is not None for x in vals))
+        wm_summary[key] = d
+        wm_rows.append([
+            label, f"{d['matched_epoch']['mean']:.1f}",
+            f"{d['matched_wall_seconds']['mean']:.2f}",
+            f"{d['f1']['mean']:.4f} ± {d['f1']['sd']:.4f}",
+            f"{d['full_curve_final_f1']['mean']:.4f}",
+        ])
+    summary["wall_matched"] = {
+        "local_wall_seconds": ms([r["wall_matched"]["local_wall_seconds"] for r in recs]),
+        **wm_summary,
+    }
+    summary["paired"]["wall_matched_linear_vs_local_primary"] = paired(
+        [r["wall_matched"]["linear_adam"]["f1"] for r in recs], [x["test"]["f1"] for x in lp5])
+    summary["paired"]["wall_matched_mlp_vs_local_primary"] = paired(
+        [r["wall_matched"]["mlp64_adam"]["f1"] for r in recs], [x["test"]["f1"] for x in lp5])
+
+    table1 = md_table(
+        ["Model", "Schedule", "Test F1", "Test pattern acc.", "Test BCE", "Weight-edge updates (train)", "Train wall s"],
+        rows)
+    table2 = md_table(
+        ["Model", "Matched samples/epoch", "Matched training MACs", "Test F1", "Wall to matched point s"],
+        [["PG-PAN local, primary theta=0.05", "25,000 (1 pass)",
+          f"{cm_summary['local_forward_macs'][0]/1e6:.2f}M forward",
+          f"{summary['models']['local_primary_theta_0.05']['f1']['mean']:.4f}",
+          f"{summary['models']['local_primary_theta_0.05']['wall_seconds']['mean']:.2f}"]]
+        + cm_rows
+        + wm_rows)
+    table_text = (
+        "### E4 — One-pass baselines and fairness checks (n=5 held-out seeds)\n\n" + table1
+        + "\n### E4 — Compute- and wall-time-matched comparisons\n\n" + table2
+    )
+    return summary, table_text
+
+
 def main() -> None:
     e1, t1 = summarize_e1(); e2, t2 = summarize_e2(); e3, t3 = summarize_e3()
-    summary = {"e1": e1, "e2": e2, "e3": e3}
+    e4, t4 = summarize_e4()
+    summary = {"e1": e1, "e2": e2, "e3": e3, "e4": e4}
     (RES / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     md = (
         "# Result Tables (generated from JSON; do not edit by hand)\n\n"
         "All values are mean ± sample standard deviation over n=5 held-out seeds.\n\n"
         "## E1 — Sparse event-transition prediction (25k train, 5k test)\n\n" + t1 + "\n"
         "## E2 — Rule switch at step 15,000 (500-step blocks)\n\n" + t2 + "\n"
-        "## E3 — Corruption generalization\n\n" + t3
+        "## E3 — Corruption generalization\n\n" + t3 + "\n"
+        "## E4 — Fairness, one-pass baselines, and matched budgets\n\n" + t4
     )
     (RES / "tables.md").write_text(md, encoding="utf-8")
     print("wrote summary.json and tables.md")

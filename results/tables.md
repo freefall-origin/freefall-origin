@@ -33,3 +33,27 @@ All values are mean ± sample standard deviation over n=5 held-out seeds.
 | 1.5 | 0.8394 | 0.8413 | 0.7405 | 0.7449 | 0.7427 | 0.8527 |
 | 2.0 | 0.7939 | 0.7988 | 0.5885 | 0.5963 | 0.5945 | 0.8421 |
 | 2.5 | 0.7079 | 0.7189 | 0.4012 | 0.4131 | 0.4101 | 0.7973 |
+
+## E4 — Fairness, one-pass baselines, and matched budgets
+
+### E4 — One-pass baselines and fairness checks (n=5 held-out seeds)
+
+| Model | Schedule | Test F1 | Test pattern acc. | Test BCE | Weight-edge updates (train) | Train wall s |
+|---|---|---|---|---|---|---|
+| PG-PAN local, theta=0 | eta=0.01 | 0.8609 ± 0.0053 | 0.8359 ± 0.0029 | 0.0784 ± 0.0023 | 30.71M | 2.46 |
+| PG-PAN local, theta=0.05 | eta=0.01 | 0.8610 ± 0.0053 | 0.8364 ± 0.0035 | 0.0908 ± 0.0020 | 9.40M | 2.15 |
+| PG-PAN local, primary theta=0.05, eta=0.05 | eta=0.05 | 0.8595 ± 0.0048 | 0.8284 ± 0.0061 | 0.0897 ± 0.0021 | 6.64M | 1.97 |
+| Dense linear, 1 pass, tuned (lr=0.035) | 1 epoch | 0.8604 ± 0.0053 | 0.8341 ± 0.0045 | 0.0809 ± 0.0025 | dense | 0.13 |
+| Dense MLP-64, 1 pass, tuned (lr=0.035) | 1 epoch | 0.8612 ± 0.0059 | 0.8401 ± 0.0041 | 0.0783 ± 0.0028 | dense | 0.17 |
+| Dense linear, 20 epochs, lr=2e-3 | 20 epochs | 0.8605 ± 0.0052 | 0.8348 ± 0.0042 | 0.0804 ± 0.0024 | dense | 2.78 |
+| Dense MLP-64, 20 epochs, lr=2e-3 | 20 epochs | 0.8610 ± 0.0053 | 0.8388 ± 0.0037 | 0.0767 ± 0.0027 | dense | 3.65 |
+
+### E4 — Compute- and wall-time-matched comparisons
+
+| Model | Matched samples/epoch | Matched training MACs | Test F1 | Wall to matched point s |
+|---|---|---|---|---|
+| PG-PAN local, primary theta=0.05 | 25,000 (1 pass) | 30.71M forward | 0.8595 | 1.97 |
+| Dense linear, compute-matched (lr=0.035) | 625 | 30.70M | 0.4942 ± 0.0192 | 0.04 |
+| Dense MLP-64, compute-matched (lr=0.035) | 625 | 30.70M | 0.1027 ± 0.0187 | 0.05 |
+| Dense linear, wall-matched | 13.6 | 1.91 | 0.8605 ± 0.0053 | 0.8605 |
+| Dense MLP-64, wall-matched | 10.0 | 1.85 | 0.8612 ± 0.0056 | 0.8610 |
