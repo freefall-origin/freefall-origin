@@ -1,6 +1,6 @@
 # Experiment protocols and results
 
-All experiments are CPU-only and deterministic given seeds. E1–E5 use synthetic sparse event streams; E6 adds one natural eventized task (scikit-learn 8×8 handwritten digits). R0 (Cycle 3 Stage 0) calibrates the resource-complete harness on the E6 baseline models; E1–E6 remain the historical bounded falsification cycle. Code lives in `experiments/`; raw outputs and generated tables live in `results/`.
+All experiments are CPU-only and deterministic given seeds. E1–E5 use synthetic sparse event streams; E6 adds one natural eventized task (scikit-learn 8×8 handwritten digits). R0 (Cycle 3 Stage 0) calibrates the resource-complete harness on the E6 baseline models; Stage 1 H05/H07 screens were pre-registered in `docs/STAGE1_PROTOCOL.md`, run on held-out seeds 701–705, and both killed; see `docs/STAGE1_RESULTS.md`. Code lives in `experiments/`; raw outputs and generated tables live in `results/`.
 
 ## R0 — Resource-harness calibration (Cycle 3 Stage 0, 2026-12-22)
 

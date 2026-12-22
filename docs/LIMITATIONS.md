@@ -59,6 +59,11 @@ The prototype is deliberately small. The following limitations bound every claim
 - Logical forward-MAC and update-write counters are self-reported, exclude overhead, and are not physically equivalent across stacks (E4/E6). They are supporting descriptors, not physical compute or energy.
 - Capability parity must pass before resource ratios are interpreted; missing or unmeasured axes yield `incomplete`, never `pass`. No candidate architecture or frontier-relevant capability has been tested under the Cycle 3 gate yet.
 
+## Cycle 3 Stage 1 limits (H05/H07 screens)
+
+- H05 dense baselines failed the unseen role–filler split (test pairs disjoint from train), so parity is weak and the task is a toy proxy; the candidate also failed the pre-registered inference-timing rule.
+- H07 PREC was a one-pass gated readout with a small pre-registered tuning grid; it matched GRU but not MLP. Windows `process_time()` has ~15.6 ms granularity, so sub-15 ms inference CPU is noisy/zero; wall time and energy caveats apply. Neither candidate survived; no language/compiler claim.
+
 ## Novelty and interpretation
 
 - The mechanism is a combination of known ingredients: local delta/Hebbian learning, sparse event-driven computation, predictive coding, and error-gated plasticity. It is not claimed as a new fundamental computational principle.

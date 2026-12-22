@@ -7,7 +7,7 @@ The dates are relative (Day 0 = 2026-12-22) and are a plan, not completed work. 
 Opened 2026-12-22 after the negative E4–E6 bounded falsification cycle. Target: matched or greater capability at ≤20% of a tuned baseline on every measured resource axis, via a different architecture and (if justified by profiling) a new language/compiler/hardware mapping. See `docs/CYCLE3_PLAN.md`.
 
 - **Stage 0 (done):** pre-registered gate + resource harness (`src/freefall_origin/resources.py`), R0 baseline calibration (`experiments/run_resource_profile.py`, `results/r0_resource_profile.json`). R0 is not candidate evidence.
-- **Stage 1 (next):** pre-register and run small H05 (Relational Vector-Symbolic Event Engine) and H07 (Predictive Reservoir Event Computer) screens against tuned dense baselines with the full resource vector; kill on capability failure or no credible physical resource signal.
+- **Stage 1 (run 2026-12-22; both killed):** pre-registered H05/H07 screens in `docs/STAGE1_PROTOCOL.md`; results in `docs/STAGE1_RESULTS.md`. RVSEE solved the toy retrieval but failed the inference-timing rule; PREC failed capability parity. No Stage 2 until a revised pre-registered screen survives.
 - **Stage 2+:** scaling check at ≥3 sizes; language/compiler/hardware co-design only if a surviving mechanism or profiling justifies it; no frontier/strong-AI claim before broad capability parity, real hardware/energy/cost measurement, and independent replication.
 
 ## Days 1–15 — Replicate and falsify v0.1

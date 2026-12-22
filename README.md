@@ -14,7 +14,8 @@ After the negative E4–E6 bounded falsification cycle, the program pivots away 
 
 - Pre-registered plan and gate rules: [`docs/CYCLE3_PLAN.md`](docs/CYCLE3_PLAN.md)
 - Resource-complete harness: `src/freefall_origin/resources.py` (wall/CPU time, sampled RSS, logical counters, unmeasured-axis reasons, and gate evaluation)
-- Stage 0 baseline calibration (not a new architecture claim): [`docs/RESULTS.md`](docs/RESULTS.md) and `results/r0_resource_profile.json`
+- Stage 0 baseline calibration: [`docs/RESULTS.md`](docs/RESULTS.md), `results/r0_resource_profile.json`
+- Stage 1 H05/H07 screens (both killed; no survivor): [`docs/STAGE1_RESULTS.md`](docs/STAGE1_RESULTS.md)
 
 ```powershell
 python experiments/run_resource_profile.py   # R0 calibration of existing E6 baselines
@@ -93,6 +94,8 @@ python experiments/run_e5_stress.py
 python experiments/run_e6_natural.py
 python experiments/summarize.py
 python experiments/run_resource_profile.py
+python experiments/run_h05_rvsee.py
+python experiments/run_h07_prec.py
 ```
 
 Total runtime on a laptop CPU is a few minutes. All seeds and hyperparameters are recorded in the scripts and in `results/*.json`.
@@ -102,7 +105,7 @@ Total runtime on a laptop CPU is a few minutes. All seeds and hyperparameters ar
 - **Stable:** data generator, metrics, PG-PAN learner, baseline scripts, stress-test generators, natural-task script, experiment outputs, and the E4–E6 negative findings in this repository.
 - **Experimental:** the gate threshold rule and its write-saving/recovery effects relative to ungated local learning across synthetic shifts.
 - **Not demonstrated:** an accuracy, sample-efficiency, wall-clock, write, energy, or hardware advantage over tuned dense backpropagation; non-additive composition, vision, language, speech, reinforcement learning, or any claim of general intelligence.
-- **Open questions / next steps:** E6 is negative for PG-PAN as a scaling bet. Cycle 3 opened with a pre-registered 80% resource gate, the harness (`resources.py`), and R0 baseline calibration; next are Stage 1 H05/H07 screens with pre-registered protocols.
+- **Open questions / next steps:** Stage 1 H05/H07 screens both failed their pre-registered checks (RVSEE toy retrieval worked but failed the inference-timing rule/toy-proxy caveat; PREC failed capability parity). Next: design a revised, pre-registered screen with a fairer compositional baseline or a stronger PREC readout before any scaling/language work.
 
 ## Citation
 

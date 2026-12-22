@@ -1,0 +1,3254 @@
+{
+  "experiment": "H07_PREC_stage1_screen",
+  "protocol": "docs/STAGE1_PROTOCOL.md",
+  "config": {
+    "task": "PREC-1 delayed sparse event recall",
+    "seeds_dev": [
+      0,
+      1,
+      2
+    ],
+    "seeds_held": [
+      701,
+      702,
+      703,
+      704,
+      705
+    ],
+    "dev_selection": {
+      "prec_grid": [
+        {
+          "alpha": 0.3,
+          "eta": 0.03,
+          "theta": 0.02,
+          "mean_dev_f1": 0.36749999999949984,
+          "sd_dev_f1": 0.026670735366689846,
+          "mean_dev_bce": 0.1752529889345169
+        },
+        {
+          "alpha": 0.3,
+          "eta": 0.03,
+          "theta": 0.05,
+          "mean_dev_f1": 0.36791666666616646,
+          "sd_dev_f1": 0.026819225069590103,
+          "mean_dev_bce": 0.186125248670578
+        },
+        {
+          "alpha": 0.3,
+          "eta": 0.08,
+          "theta": 0.02,
+          "mean_dev_f1": 0.3962499999994997,
+          "sd_dev_f1": 0.011456439237389635,
+          "mean_dev_bce": 0.1628095656633377
+        },
+        {
+          "alpha": 0.3,
+          "eta": 0.08,
+          "theta": 0.05,
+          "mean_dev_f1": 0.3972916666661665,
+          "sd_dev_f1": 0.013583269427252522,
+          "mean_dev_bce": 0.17416216929753622
+        },
+        {
+          "alpha": 0.6,
+          "eta": 0.03,
+          "theta": 0.02,
+          "mean_dev_f1": 0.3508333333328331,
+          "sd_dev_f1": 0.026028329918251235,
+          "mean_dev_bce": 0.17479990422725677
+        },
+        {
+          "alpha": 0.6,
+          "eta": 0.03,
+          "theta": 0.05,
+          "mean_dev_f1": 0.3499999999994998,
+          "sd_dev_f1": 0.02469343283142299,
+          "mean_dev_bce": 0.1843325396378835
+        },
+        {
+          "alpha": 0.6,
+          "eta": 0.08,
+          "theta": 0.02,
+          "mean_dev_f1": 0.3787499999994998,
+          "sd_dev_f1": 0.01788636002656769,
+          "mean_dev_bce": 0.1655494769414266
+        },
+        {
+          "alpha": 0.6,
+          "eta": 0.08,
+          "theta": 0.05,
+          "mean_dev_f1": 0.3787499999994998,
+          "sd_dev_f1": 0.02014595182660772,
+          "mean_dev_bce": 0.17525823911031088
+        }
+      ],
+      "prec_selected": {
+        "alpha": 0.3,
+        "eta": 0.08,
+        "theta": 0.05
+      },
+      "dense_grid": [
+        {
+          "family": "dense_mlp64",
+          "hidden": 64,
+          "lr": 0.003,
+          "epochs": 8,
+          "mean_dev_f1": 0.4274999999994997,
+          "sd_dev_f1": 0.010825317547305445,
+          "mean_dev_bce": 0.1370116819938024
+        },
+        {
+          "family": "dense_mlp64",
+          "hidden": 64,
+          "lr": 0.003,
+          "epochs": 16,
+          "mean_dev_f1": 0.48854166666616633,
+          "sd_dev_f1": 0.06483552909735,
+          "mean_dev_bce": 0.12562232464551926
+        },
+        {
+          "family": "dense_mlp64",
+          "hidden": 64,
+          "lr": 0.01,
+          "epochs": 8,
+          "mean_dev_f1": 0.5512499999994996,
+          "sd_dev_f1": 0.09453008780277308,
+          "mean_dev_bce": 0.11490507175525029
+        },
+        {
+          "family": "dense_mlp64",
+          "hidden": 64,
+          "lr": 0.01,
+          "epochs": 16,
+          "mean_dev_f1": 0.8583333333328329,
+          "sd_dev_f1": 0.018970920729720328,
+          "mean_dev_bce": 0.054254256188869476
+        },
+        {
+          "family": "dense_gru64",
+          "hidden": 32,
+          "lr": 0.003,
+          "epochs": 8,
+          "mean_dev_f1": 0.23249999999949988,
+          "sd_dev_f1": 0.02168668946612182,
+          "mean_dev_bce": 0.18600584069887796
+        },
+        {
+          "family": "dense_gru64",
+          "hidden": 32,
+          "lr": 0.003,
+          "epochs": 16,
+          "mean_dev_f1": 0.24916666666616658,
+          "sd_dev_f1": 0.005807233276985987,
+          "mean_dev_bce": 0.18365849554538727
+        },
+        {
+          "family": "dense_gru64",
+          "hidden": 32,
+          "lr": 0.01,
+          "epochs": 8,
+          "mean_dev_f1": 0.3354166666661665,
+          "sd_dev_f1": 0.01772548189283815,
+          "mean_dev_bce": 0.16124108930428824
+        },
+        {
+          "family": "dense_gru64",
+          "hidden": 32,
+          "lr": 0.01,
+          "epochs": 16,
+          "mean_dev_f1": 0.3895833333328331,
+          "sd_dev_f1": 0.01751487463081974,
+          "mean_dev_bce": 0.14649987717469534
+        },
+        {
+          "family": "dense_gru64",
+          "hidden": 64,
+          "lr": 0.003,
+          "epochs": 8,
+          "mean_dev_f1": 0.2904166666661665,
+          "sd_dev_f1": 0.020637622400202317,
+          "mean_dev_bce": 0.17778955399990082
+        },
+        {
+          "family": "dense_gru64",
+          "hidden": 64,
+          "lr": 0.003,
+          "epochs": 16,
+          "mean_dev_f1": 0.3491666666661665,
+          "sd_dev_f1": 0.02830037911995761,
+          "mean_dev_bce": 0.161281148592631
+        },
+        {
+          "family": "dense_gru64",
+          "hidden": 64,
+          "lr": 0.01,
+          "epochs": 8,
+          "mean_dev_f1": 0.3868749999994998,
+          "sd_dev_f1": 0.01516832637438951,
+          "mean_dev_bce": 0.14584010342756906
+        },
+        {
+          "family": "dense_gru64",
+          "hidden": 64,
+          "lr": 0.01,
+          "epochs": 16,
+          "mean_dev_f1": 0.37374999999949976,
+          "sd_dev_f1": 0.022733166849341478,
+          "mean_dev_bce": 0.1484699249267578
+        }
+      ],
+      "selected": {
+        "prec": {
+          "alpha": 0.3,
+          "eta": 0.08,
+          "theta": 0.05
+        },
+        "dense_mlp64": {
+          "hidden": 64,
+          "lr": 0.01,
+          "epochs": 16
+        },
+        "dense_gru64": {
+          "hidden": 32,
+          "lr": 0.01,
+          "epochs": 16
+        }
+      }
+    },
+    "dense_threads": 2,
+    "dense_batch": 64,
+    "timing_trials": 3,
+    "capability_tolerance_abs": 0.01,
+    "measurement": "isolated child per model x held-out seed; unmeasured warm-up then median of 3 trials; RSS sampled every 5 ms; energy not instrumented; shared host."
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "python": "3.12.10",
+    "cpu_count": 8,
+    "psutil": "7.2.2"
+  },
+  "records": [
+    {
+      "model": "prec",
+      "seed": 701,
+      "config": {
+        "alpha": 0.3,
+        "eta": 0.08,
+        "theta": 0.05
+      },
+      "capability": {
+        "f1": 0.3724999999994998,
+        "pattern_acc": 0.1075,
+        "bce": 0.1774531602859497,
+        "n_train": 2000,
+        "n_test": 400
+      },
+      "resources": {
+        "training_wall_seconds": 0.2450675000436604,
+        "training_cpu_seconds": 0.25,
+        "training_peak_rss_bytes": 74506240,
+        "inference_wall_seconds_per_sample": 3.170725001837127e-05,
+        "inference_cpu_seconds_per_sample": 3.90625e-05,
+        "inference_peak_rss_bytes": 68431872,
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": 61536000.0,
+        "logical_update_writes": 9973271,
+        "parameters": 10882,
+        "model_bytes": 53784,
+        "training_examples": 2000,
+        "training_data_bytes": 2592000,
+        "training_rss_delta_bytes": 6111232,
+        "process_peak_working_set_bytes": 74752000,
+        "unmeasured_reasons": {
+          "training_energy_joules": "energy not instrumented on this CPU-only platform",
+          "inference_energy_joules": "energy not instrumented on this CPU-only platform"
+        },
+        "environment": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+          "python": "3.12.10",
+          "cpu_count": 8,
+          "psutil": "7.2.2"
+        },
+        "notes": {
+          "reservoir_sparse_nnz_W_in": 773,
+          "reservoir_sparse_nnz_U": 1597,
+          "reservoir_train_macs": 44512000,
+          "readout_train_forward_macs": 17024000,
+          "readout_gated_rows": 74987,
+          "readout_update_writes": 9973271,
+          "inference_estimated_macs": 11889600,
+          "model_bytes_storage": "CSR data+indices+indptr for fixed W_in/U plus dense float32 readout W_out; logical counters are software counts, not physical equivalence.",
+          "alpha": 0.3,
+          "eta": 0.08,
+          "theta": 0.05,
+          "readout_one_pass": true,
+          "reservoir_fixed": true
+        }
+      },
+      "raw_timing": {
+        "training": {
+          "wall_seconds": 0.2450675000436604,
+          "cpu_seconds": 0.25,
+          "peak_sampled_rss_bytes": 74506240,
+          "rss_start_bytes": 68292608,
+          "rss_end_bytes": 68579328,
+          "rss_delta_bytes": 6111232,
+          "process_peak_working_set_bytes": 74752000,
+          "sampling_method": "psutil_thread"
+        },
+        "inference": {
+          "wall_seconds": 0.012682900007348508,
+          "cpu_seconds": 0.015625,
+          "peak_sampled_rss_bytes": 68431872,
+          "rss_start_bytes": 68268032,
+          "rss_end_bytes": 68427776,
+          "rss_delta_bytes": 163840,
+          "process_peak_working_set_bytes": 74752000,
+          "sampling_method": "psutil_thread"
+        },
+        "training_repeats": [
+          {
+            "wall_seconds": 0.272498500009533,
+            "cpu_seconds": 0.265625,
+            "peak_sampled_rss_bytes": 73322496,
+            "rss_start_bytes": 67674112,
+            "rss_end_bytes": 67817472,
+            "rss_delta_bytes": 5648384,
+            "process_peak_working_set_bytes": 74153984,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.2357087999698706,
+            "cpu_seconds": 0.21875,
+            "peak_sampled_rss_bytes": 74506240,
+            "rss_start_bytes": 68292608,
+            "rss_end_bytes": 69550080,
+            "rss_delta_bytes": 6213632,
+            "process_peak_working_set_bytes": 74752000,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.2450675000436604,
+            "cpu_seconds": 0.25,
+            "peak_sampled_rss_bytes": 74526720,
+            "rss_start_bytes": 68415488,
+            "rss_end_bytes": 68579328,
+            "rss_delta_bytes": 6111232,
+            "process_peak_working_set_bytes": 74752000,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "inference_repeats": [
+          {
+            "wall_seconds": 0.012682900007348508,
+            "cpu_seconds": 0.015625,
+            "peak_sampled_rss_bytes": 68308992,
+            "rss_start_bytes": 67801088,
+            "rss_end_bytes": 68308992,
+            "rss_delta_bytes": 507904,
+            "process_peak_working_set_bytes": 74153984,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.010621399967931211,
+            "cpu_seconds": 0.015625,
+            "peak_sampled_rss_bytes": 68431872,
+            "rss_start_bytes": 68268032,
+            "rss_end_bytes": 68431872,
+            "rss_delta_bytes": 163840,
+            "process_peak_working_set_bytes": 74752000,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.013783600006718189,
+            "cpu_seconds": 0.015625,
+            "peak_sampled_rss_bytes": 68562944,
+            "rss_start_bytes": 68562944,
+            "rss_end_bytes": 68427776,
+            "rss_delta_bytes": 0,
+            "process_peak_working_set_bytes": 74752000,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "timing_trials": 3
+      }
+    },
+    {
+      "model": "prec",
+      "seed": 702,
+      "config": {
+        "alpha": 0.3,
+        "eta": 0.08,
+        "theta": 0.05
+      },
+      "capability": {
+        "f1": 0.3674999999994998,
+        "pattern_acc": 0.0925,
+        "bce": 0.18120822310447693,
+        "n_train": 2000,
+        "n_test": 400
+      },
+      "resources": {
+        "training_wall_seconds": 1.4819951000390574,
+        "training_cpu_seconds": 0.453125,
+        "training_peak_rss_bytes": 74592256,
+        "inference_wall_seconds_per_sample": 6.646750000072644e-05,
+        "inference_cpu_seconds_per_sample": 7.8125e-05,
+        "inference_peak_rss_bytes": 69767168,
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": 62768000.0,
+        "logical_update_writes": 9577596,
+        "parameters": 10956,
+        "model_bytes": 54376,
+        "training_examples": 2000,
+        "training_data_bytes": 2592000,
+        "training_rss_delta_bytes": 6139904,
+        "process_peak_working_set_bytes": 74805248,
+        "unmeasured_reasons": {
+          "training_energy_joules": "energy not instrumented on this CPU-only platform",
+          "inference_energy_joules": "energy not instrumented on this CPU-only platform"
+        },
+        "environment": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+          "python": "3.12.10",
+          "cpu_count": 8,
+          "psutil": "7.2.2"
+        },
+        "notes": {
+          "reservoir_sparse_nnz_W_in": 807,
+          "reservoir_sparse_nnz_U": 1637,
+          "reservoir_train_macs": 45744000,
+          "readout_train_forward_macs": 17024000,
+          "readout_gated_rows": 72012,
+          "readout_update_writes": 9577596,
+          "inference_estimated_macs": 12081600,
+          "model_bytes_storage": "CSR data+indices+indptr for fixed W_in/U plus dense float32 readout W_out; logical counters are software counts, not physical equivalence.",
+          "alpha": 0.3,
+          "eta": 0.08,
+          "theta": 0.05,
+          "readout_one_pass": true,
+          "reservoir_fixed": true
+        }
+      },
+      "raw_timing": {
+        "training": {
+          "wall_seconds": 1.4819951000390574,
+          "cpu_seconds": 0.453125,
+          "peak_sampled_rss_bytes": 74592256,
+          "rss_start_bytes": 68358144,
+          "rss_end_bytes": 68632576,
+          "rss_delta_bytes": 6139904,
+          "process_peak_working_set_bytes": 74805248,
+          "sampling_method": "psutil_thread"
+        },
+        "inference": {
+          "wall_seconds": 0.026587000000290573,
+          "cpu_seconds": 0.03125,
+          "peak_sampled_rss_bytes": 69767168,
+          "rss_start_bytes": 68325376,
+          "rss_end_bytes": 68472832,
+          "rss_delta_bytes": 1277952,
+          "process_peak_working_set_bytes": 74805248,
+          "sampling_method": "psutil_thread"
+        },
+        "training_repeats": [
+          {
+            "wall_seconds": 0.313647500006482,
+            "cpu_seconds": 0.265625,
+            "peak_sampled_rss_bytes": 73863168,
+            "rss_start_bytes": 67723264,
+            "rss_end_bytes": 67874816,
+            "rss_delta_bytes": 6139904,
+            "process_peak_working_set_bytes": 74231808,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 1.4820177999790758,
+            "cpu_seconds": 0.5,
+            "peak_sampled_rss_bytes": 74592256,
+            "rss_start_bytes": 68358144,
+            "rss_end_bytes": 69599232,
+            "rss_delta_bytes": 6234112,
+            "process_peak_working_set_bytes": 74805248,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 1.4819951000390574,
+            "cpu_seconds": 0.453125,
+            "peak_sampled_rss_bytes": 74600448,
+            "rss_start_bytes": 68472832,
+            "rss_end_bytes": 68632576,
+            "rss_delta_bytes": 6127616,
+            "process_peak_working_set_bytes": 74805248,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "inference_repeats": [
+          {
+            "wall_seconds": 0.01244550000410527,
+            "cpu_seconds": 0.015625,
+            "peak_sampled_rss_bytes": 69042176,
+            "rss_start_bytes": 67858432,
+            "rss_end_bytes": 68374528,
+            "rss_delta_bytes": 1183744,
+            "process_peak_working_set_bytes": 74231808,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.13864010001998395,
+            "cpu_seconds": 0.03125,
+            "peak_sampled_rss_bytes": 69767168,
+            "rss_start_bytes": 68325376,
+            "rss_end_bytes": 68489216,
+            "rss_delta_bytes": 1441792,
+            "process_peak_working_set_bytes": 74805248,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.026587000000290573,
+            "cpu_seconds": 0.03125,
+            "peak_sampled_rss_bytes": 69894144,
+            "rss_start_bytes": 68616192,
+            "rss_end_bytes": 68472832,
+            "rss_delta_bytes": 1277952,
+            "process_peak_working_set_bytes": 74805248,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "timing_trials": 3
+      }
+    },
+    {
+      "model": "prec",
+      "seed": 703,
+      "config": {
+        "alpha": 0.3,
+        "eta": 0.08,
+        "theta": 0.05
+      },
+      "capability": {
+        "f1": 0.3768749999994998,
+        "pattern_acc": 0.0425,
+        "bce": 0.17940478026866913,
+        "n_train": 2000,
+        "n_test": 400
+      },
+      "resources": {
+        "training_wall_seconds": 0.27487580000888556,
+        "training_cpu_seconds": 0.265625,
+        "training_peak_rss_bytes": 73183232,
+        "inference_wall_seconds_per_sample": 4.132100002607331e-05,
+        "inference_cpu_seconds_per_sample": 3.90625e-05,
+        "inference_peak_rss_bytes": 69582848,
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": 61576000.0,
+        "logical_update_writes": 9534637,
+        "parameters": 10873,
+        "model_bytes": 53712,
+        "training_examples": 2000,
+        "training_data_bytes": 2592000,
+        "training_rss_delta_bytes": 5128192,
+        "process_peak_working_set_bytes": 75104256,
+        "unmeasured_reasons": {
+          "training_energy_joules": "energy not instrumented on this CPU-only platform",
+          "inference_energy_joules": "energy not instrumented on this CPU-only platform"
+        },
+        "environment": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+          "python": "3.12.10",
+          "cpu_count": 8,
+          "psutil": "7.2.2"
+        },
+        "notes": {
+          "reservoir_sparse_nnz_W_in": 757,
+          "reservoir_sparse_nnz_U": 1604,
+          "reservoir_train_macs": 44552000,
+          "readout_train_forward_macs": 17024000,
+          "readout_gated_rows": 71689,
+          "readout_update_writes": 9534637,
+          "inference_estimated_macs": 11923200,
+          "model_bytes_storage": "CSR data+indices+indptr for fixed W_in/U plus dense float32 readout W_out; logical counters are software counts, not physical equivalence.",
+          "alpha": 0.3,
+          "eta": 0.08,
+          "theta": 0.05,
+          "readout_one_pass": true,
+          "reservoir_fixed": true
+        }
+      },
+      "raw_timing": {
+        "training": {
+          "wall_seconds": 0.27487580000888556,
+          "cpu_seconds": 0.265625,
+          "peak_sampled_rss_bytes": 73183232,
+          "rss_start_bytes": 68001792,
+          "rss_end_bytes": 68243456,
+          "rss_delta_bytes": 5128192,
+          "process_peak_working_set_bytes": 75104256,
+          "sampling_method": "psutil_thread"
+        },
+        "inference": {
+          "wall_seconds": 0.016528400010429323,
+          "cpu_seconds": 0.015625,
+          "peak_sampled_rss_bytes": 69582848,
+          "rss_start_bytes": 68227072,
+          "rss_end_bytes": 68120576,
+          "rss_delta_bytes": 1355776,
+          "process_peak_working_set_bytes": 75104256,
+          "sampling_method": "psutil_thread"
+        },
+        "training_repeats": [
+          {
+            "wall_seconds": 0.38403210003161803,
+            "cpu_seconds": 0.34375,
+            "peak_sampled_rss_bytes": 73216000,
+            "rss_start_bytes": 67387392,
+            "rss_end_bytes": 67518464,
+            "rss_delta_bytes": 5828608,
+            "process_peak_working_set_bytes": 73916416,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.27487580000888556,
+            "cpu_seconds": 0.265625,
+            "peak_sampled_rss_bytes": 73129984,
+            "rss_start_bytes": 68001792,
+            "rss_end_bytes": 68243456,
+            "rss_delta_bytes": 5128192,
+            "process_peak_working_set_bytes": 75104256,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.2521660000202246,
+            "cpu_seconds": 0.265625,
+            "peak_sampled_rss_bytes": 73183232,
+            "rss_start_bytes": 68104192,
+            "rss_end_bytes": 68304896,
+            "rss_delta_bytes": 5079040,
+            "process_peak_working_set_bytes": 75104256,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "inference_repeats": [
+          {
+            "wall_seconds": 0.016853699984494597,
+            "cpu_seconds": 0.015625,
+            "peak_sampled_rss_bytes": 68018176,
+            "rss_start_bytes": 67502080,
+            "rss_end_bytes": 68018176,
+            "rss_delta_bytes": 516096,
+            "process_peak_working_set_bytes": 73916416,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.0162205999949947,
+            "cpu_seconds": 0.015625,
+            "peak_sampled_rss_bytes": 69582848,
+            "rss_start_bytes": 68227072,
+            "rss_end_bytes": 68120576,
+            "rss_delta_bytes": 1355776,
+            "process_peak_working_set_bytes": 75104256,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.016528400010429323,
+            "cpu_seconds": 0.015625,
+            "peak_sampled_rss_bytes": 69738496,
+            "rss_start_bytes": 68288512,
+            "rss_end_bytes": 68251648,
+            "rss_delta_bytes": 1449984,
+            "process_peak_working_set_bytes": 75104256,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "timing_trials": 3
+      }
+    },
+    {
+      "model": "prec",
+      "seed": 704,
+      "config": {
+        "alpha": 0.3,
+        "eta": 0.08,
+        "theta": 0.05
+      },
+      "capability": {
+        "f1": 0.44124999999949976,
+        "pattern_acc": 0.165,
+        "bce": 0.16427400708198547,
+        "n_train": 2000,
+        "n_test": 400
+      },
+      "resources": {
+        "training_wall_seconds": 0.3331717000110075,
+        "training_cpu_seconds": 0.296875,
+        "training_peak_rss_bytes": 74620928,
+        "inference_wall_seconds_per_sample": 3.27139999717474e-05,
+        "inference_cpu_seconds_per_sample": 3.90625e-05,
+        "inference_peak_rss_bytes": 69025792,
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": 64120000.0,
+        "logical_update_writes": 8729588,
+        "parameters": 10997,
+        "model_bytes": 54704,
+        "training_examples": 2000,
+        "training_data_bytes": 2592000,
+        "training_rss_delta_bytes": 6103040,
+        "process_peak_working_set_bytes": 75587584,
+        "unmeasured_reasons": {
+          "training_energy_joules": "energy not instrumented on this CPU-only platform",
+          "inference_energy_joules": "energy not instrumented on this CPU-only platform"
+        },
+        "environment": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+          "python": "3.12.10",
+          "cpu_count": 8,
+          "psutil": "7.2.2"
+        },
+        "notes": {
+          "reservoir_sparse_nnz_W_in": 784,
+          "reservoir_sparse_nnz_U": 1701,
+          "reservoir_train_macs": 47096000,
+          "readout_train_forward_macs": 17024000,
+          "readout_gated_rows": 65636,
+          "readout_update_writes": 8729588,
+          "inference_estimated_macs": 12388800,
+          "model_bytes_storage": "CSR data+indices+indptr for fixed W_in/U plus dense float32 readout W_out; logical counters are software counts, not physical equivalence.",
+          "alpha": 0.3,
+          "eta": 0.08,
+          "theta": 0.05,
+          "readout_one_pass": true,
+          "reservoir_fixed": true
+        }
+      },
+      "raw_timing": {
+        "training": {
+          "wall_seconds": 0.3331717000110075,
+          "cpu_seconds": 0.296875,
+          "peak_sampled_rss_bytes": 74620928,
+          "rss_start_bytes": 68382720,
+          "rss_end_bytes": 68718592,
+          "rss_delta_bytes": 6103040,
+          "process_peak_working_set_bytes": 75587584,
+          "sampling_method": "psutil_thread"
+        },
+        "inference": {
+          "wall_seconds": 0.01308559998869896,
+          "cpu_seconds": 0.015625,
+          "peak_sampled_rss_bytes": 69025792,
+          "rss_start_bytes": 68702208,
+          "rss_end_bytes": 68640768,
+          "rss_delta_bytes": 532480,
+          "process_peak_working_set_bytes": 75587584,
+          "sampling_method": "psutil_thread"
+        },
+        "training_repeats": [
+          {
+            "wall_seconds": 0.24039360001916066,
+            "cpu_seconds": 0.234375,
+            "peak_sampled_rss_bytes": 73527296,
+            "rss_start_bytes": 67756032,
+            "rss_end_bytes": 67887104,
+            "rss_delta_bytes": 5771264,
+            "process_peak_working_set_bytes": 74227712,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.35299420001683757,
+            "cpu_seconds": 0.296875,
+            "peak_sampled_rss_bytes": 74620928,
+            "rss_start_bytes": 68382720,
+            "rss_end_bytes": 68718592,
+            "rss_delta_bytes": 6238208,
+            "process_peak_working_set_bytes": 74780672,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.3331717000110075,
+            "cpu_seconds": 0.296875,
+            "peak_sampled_rss_bytes": 74727424,
+            "rss_start_bytes": 68624384,
+            "rss_end_bytes": 69042176,
+            "rss_delta_bytes": 6103040,
+            "process_peak_working_set_bytes": 75587584,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "inference_repeats": [
+          {
+            "wall_seconds": 0.01308559998869896,
+            "cpu_seconds": 0.0625,
+            "peak_sampled_rss_bytes": 68403200,
+            "rss_start_bytes": 67870720,
+            "rss_end_bytes": 68399104,
+            "rss_delta_bytes": 532480,
+            "process_peak_working_set_bytes": 74227712,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.024913900007959455,
+            "cpu_seconds": 0.015625,
+            "peak_sampled_rss_bytes": 69885952,
+            "rss_start_bytes": 68702208,
+            "rss_end_bytes": 68640768,
+            "rss_delta_bytes": 1183744,
+            "process_peak_working_set_bytes": 74780672,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.012069599993992597,
+            "cpu_seconds": 0.015625,
+            "peak_sampled_rss_bytes": 69025792,
+            "rss_start_bytes": 69025792,
+            "rss_end_bytes": 68866048,
+            "rss_delta_bytes": 0,
+            "process_peak_working_set_bytes": 75587584,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "timing_trials": 3
+      }
+    },
+    {
+      "model": "prec",
+      "seed": 705,
+      "config": {
+        "alpha": 0.3,
+        "eta": 0.08,
+        "theta": 0.05
+      },
+      "capability": {
+        "f1": 0.40999999999949976,
+        "pattern_acc": 0.1325,
+        "bce": 0.16252544522285461,
+        "n_train": 2000,
+        "n_test": 400
+      },
+      "resources": {
+        "training_wall_seconds": 0.30471810000017285,
+        "training_cpu_seconds": 0.265625,
+        "training_peak_rss_bytes": 74489856,
+        "inference_wall_seconds_per_sample": 3.147575000184588e-05,
+        "inference_cpu_seconds_per_sample": 3.90625e-05,
+        "inference_peak_rss_bytes": 69251072,
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": 62920000.0,
+        "logical_update_writes": 8626513,
+        "parameters": 10987,
+        "model_bytes": 54624,
+        "training_examples": 2000,
+        "training_data_bytes": 2592000,
+        "training_rss_delta_bytes": 6094848,
+        "process_peak_working_set_bytes": 75636736,
+        "unmeasured_reasons": {
+          "training_energy_joules": "energy not instrumented on this CPU-only platform",
+          "inference_energy_joules": "energy not instrumented on this CPU-only platform"
+        },
+        "environment": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+          "python": "3.12.10",
+          "cpu_count": 8,
+          "psutil": "7.2.2"
+        },
+        "notes": {
+          "reservoir_sparse_nnz_W_in": 844,
+          "reservoir_sparse_nnz_U": 1631,
+          "reservoir_train_macs": 45896000,
+          "readout_train_forward_macs": 17024000,
+          "readout_gated_rows": 64861,
+          "readout_update_writes": 8626513,
+          "inference_estimated_macs": 12052800,
+          "model_bytes_storage": "CSR data+indices+indptr for fixed W_in/U plus dense float32 readout W_out; logical counters are software counts, not physical equivalence.",
+          "alpha": 0.3,
+          "eta": 0.08,
+          "theta": 0.05,
+          "readout_one_pass": true,
+          "reservoir_fixed": true
+        }
+      },
+      "raw_timing": {
+        "training": {
+          "wall_seconds": 0.30471810000017285,
+          "cpu_seconds": 0.265625,
+          "peak_sampled_rss_bytes": 74489856,
+          "rss_start_bytes": 68276224,
+          "rss_end_bytes": 69267456,
+          "rss_delta_bytes": 6094848,
+          "process_peak_working_set_bytes": 75636736,
+          "sampling_method": "psutil_thread"
+        },
+        "inference": {
+          "wall_seconds": 0.012590300000738353,
+          "cpu_seconds": 0.015625,
+          "peak_sampled_rss_bytes": 69251072,
+          "rss_start_bytes": 69251072,
+          "rss_end_bytes": 68796416,
+          "rss_delta_bytes": 479232,
+          "process_peak_working_set_bytes": 75636736,
+          "sampling_method": "psutil_thread"
+        },
+        "training_repeats": [
+          {
+            "wall_seconds": 0.23448990000179037,
+            "cpu_seconds": 0.234375,
+            "peak_sampled_rss_bytes": 73748480,
+            "rss_start_bytes": 67653632,
+            "rss_end_bytes": 67829760,
+            "rss_delta_bytes": 6094848,
+            "process_peak_working_set_bytes": 74145792,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.30471810000017285,
+            "cpu_seconds": 0.265625,
+            "peak_sampled_rss_bytes": 74489856,
+            "rss_start_bytes": 68276224,
+            "rss_end_bytes": 69652480,
+            "rss_delta_bytes": 6213632,
+            "process_peak_working_set_bytes": 74747904,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.32492699997965246,
+            "cpu_seconds": 0.28125,
+            "peak_sampled_rss_bytes": 74625024,
+            "rss_start_bytes": 68780032,
+            "rss_end_bytes": 69267456,
+            "rss_delta_bytes": 5844992,
+            "process_peak_working_set_bytes": 75636736,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "inference_repeats": [
+          {
+            "wall_seconds": 0.013343200029339641,
+            "cpu_seconds": 0.015625,
+            "peak_sampled_rss_bytes": 68292608,
+            "rss_start_bytes": 67813376,
+            "rss_end_bytes": 68292608,
+            "rss_delta_bytes": 479232,
+            "process_peak_working_set_bytes": 74145792,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.012590300000738353,
+            "cpu_seconds": 0.015625,
+            "peak_sampled_rss_bytes": 70680576,
+            "rss_start_bytes": 69636096,
+            "rss_end_bytes": 68796416,
+            "rss_delta_bytes": 1044480,
+            "process_peak_working_set_bytes": 74747904,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.011321400001179427,
+            "cpu_seconds": 0.015625,
+            "peak_sampled_rss_bytes": 69251072,
+            "rss_start_bytes": 69251072,
+            "rss_end_bytes": 69107712,
+            "rss_delta_bytes": 0,
+            "process_peak_working_set_bytes": 75636736,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "timing_trials": 3
+      }
+    },
+    {
+      "model": "dense_mlp64",
+      "seed": 701,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 16
+      },
+      "capability": {
+        "f1": 0.9437499999994995,
+        "pattern_acc": 0.8575,
+        "bce": 0.034102216362953186,
+        "n_train": 2000,
+        "n_test": 400
+      },
+      "resources": {
+        "training_wall_seconds": 1.3078728000400588,
+        "training_cpu_seconds": 2.5,
+        "training_peak_rss_bytes": 481173504,
+        "inference_wall_seconds_per_sample": 3.4905000939033925e-06,
+        "inference_cpu_seconds_per_sample": 0.0,
+        "inference_peak_rss_bytes": 481300480,
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": 663552000.0,
+        "logical_update_writes": 10682368,
+        "parameters": 20864,
+        "model_bytes": 83456,
+        "training_examples": 32000,
+        "training_data_bytes": 2592000,
+        "training_rss_delta_bytes": 274432,
+        "process_peak_working_set_bytes": 481460224,
+        "unmeasured_reasons": {
+          "training_energy_joules": "energy not instrumented on this CPU-only platform",
+          "inference_energy_joules": "energy not instrumented on this CPU-only platform"
+        },
+        "environment": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+          "python": "3.12.10",
+          "cpu_count": 8,
+          "psutil": "7.2.2"
+        },
+        "notes": {
+          "logical_forward_macs": "forward-only dense MACs over all epochs; backward not included",
+          "logical_update_writes": "optimizer steps x parameter values; Adam moments not included",
+          "optimizer_steps": 512,
+          "batch_size": 64,
+          "lr": 0.01,
+          "epochs": 16,
+          "hidden": 64
+        }
+      },
+      "raw_timing": {
+        "training": {
+          "wall_seconds": 1.3078728000400588,
+          "cpu_seconds": 2.5,
+          "peak_sampled_rss_bytes": 481173504,
+          "rss_start_bytes": 480899072,
+          "rss_end_bytes": 481169408,
+          "rss_delta_bytes": 274432,
+          "process_peak_working_set_bytes": 481460224,
+          "sampling_method": "psutil_thread"
+        },
+        "inference": {
+          "wall_seconds": 0.001396200037561357,
+          "cpu_seconds": 0.0,
+          "peak_sampled_rss_bytes": 481300480,
+          "rss_start_bytes": 481169408,
+          "rss_end_bytes": 481300480,
+          "rss_delta_bytes": 131072,
+          "process_peak_working_set_bytes": 481464320,
+          "sampling_method": "psutil_thread"
+        },
+        "training_repeats": [
+          {
+            "wall_seconds": 1.5114569999859668,
+            "cpu_seconds": 2.5,
+            "peak_sampled_rss_bytes": 480784384,
+            "rss_start_bytes": 479707136,
+            "rss_end_bytes": 480735232,
+            "rss_delta_bytes": 1077248,
+            "process_peak_working_set_bytes": 480784384,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 1.2930470000137575,
+            "cpu_seconds": 2.4375,
+            "peak_sampled_rss_bytes": 481173504,
+            "rss_start_bytes": 480899072,
+            "rss_end_bytes": 481169408,
+            "rss_delta_bytes": 274432,
+            "process_peak_working_set_bytes": 481173504,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 1.3078728000400588,
+            "cpu_seconds": 2.546875,
+            "peak_sampled_rss_bytes": 481460224,
+            "rss_start_bytes": 481300480,
+            "rss_end_bytes": 481456128,
+            "rss_delta_bytes": 159744,
+            "process_peak_working_set_bytes": 481460224,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "inference_repeats": [
+          {
+            "wall_seconds": 0.0013000000035390258,
+            "cpu_seconds": 0.015625,
+            "peak_sampled_rss_bytes": 480915456,
+            "rss_start_bytes": 480751616,
+            "rss_end_bytes": 480915456,
+            "rss_delta_bytes": 163840,
+            "process_peak_working_set_bytes": 480919552,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.001396200037561357,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 481300480,
+            "rss_start_bytes": 481169408,
+            "rss_end_bytes": 481300480,
+            "rss_delta_bytes": 131072,
+            "process_peak_working_set_bytes": 481304576,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.001464200031477958,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 481456128,
+            "rss_start_bytes": 481456128,
+            "rss_end_bytes": 481456128,
+            "rss_delta_bytes": 0,
+            "process_peak_working_set_bytes": 481464320,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "timing_trials": 3
+      }
+    },
+    {
+      "model": "dense_mlp64",
+      "seed": 702,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 16
+      },
+      "capability": {
+        "f1": 0.8456249999994994,
+        "pattern_acc": 0.6325,
+        "bce": 0.05914926528930664,
+        "n_train": 2000,
+        "n_test": 400
+      },
+      "resources": {
+        "training_wall_seconds": 1.4204310000059195,
+        "training_cpu_seconds": 2.71875,
+        "training_peak_rss_bytes": 481304576,
+        "inference_wall_seconds_per_sample": 3.3469998743385075e-06,
+        "inference_cpu_seconds_per_sample": 0.0,
+        "inference_peak_rss_bytes": 481349632,
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": 663552000.0,
+        "logical_update_writes": 10682368,
+        "parameters": 20864,
+        "model_bytes": 83456,
+        "training_examples": 32000,
+        "training_data_bytes": 2592000,
+        "training_rss_delta_bytes": 581632,
+        "process_peak_working_set_bytes": 481644544,
+        "unmeasured_reasons": {
+          "training_energy_joules": "energy not instrumented on this CPU-only platform",
+          "inference_energy_joules": "energy not instrumented on this CPU-only platform"
+        },
+        "environment": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+          "python": "3.12.10",
+          "cpu_count": 8,
+          "psutil": "7.2.2"
+        },
+        "notes": {
+          "logical_forward_macs": "forward-only dense MACs over all epochs; backward not included",
+          "logical_update_writes": "optimizer steps x parameter values; Adam moments not included",
+          "optimizer_steps": 512,
+          "batch_size": 64,
+          "lr": 0.01,
+          "epochs": 16,
+          "hidden": 64
+        }
+      },
+      "raw_timing": {
+        "training": {
+          "wall_seconds": 1.4204310000059195,
+          "cpu_seconds": 2.71875,
+          "peak_sampled_rss_bytes": 481304576,
+          "rss_start_bytes": 480722944,
+          "rss_end_bytes": 481218560,
+          "rss_delta_bytes": 581632,
+          "process_peak_working_set_bytes": 481644544,
+          "sampling_method": "psutil_thread"
+        },
+        "inference": {
+          "wall_seconds": 0.001338799949735403,
+          "cpu_seconds": 0.0,
+          "peak_sampled_rss_bytes": 481349632,
+          "rss_start_bytes": 481202176,
+          "rss_end_bytes": 481349632,
+          "rss_delta_bytes": 147456,
+          "process_peak_working_set_bytes": 481644544,
+          "sampling_method": "psutil_thread"
+        },
+        "training_repeats": [
+          {
+            "wall_seconds": 1.4097371000098065,
+            "cpu_seconds": 2.5625,
+            "peak_sampled_rss_bytes": 480489472,
+            "rss_start_bytes": 479346688,
+            "rss_end_bytes": 480440320,
+            "rss_delta_bytes": 1142784,
+            "process_peak_working_set_bytes": 480489472,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 1.4954569999827072,
+            "cpu_seconds": 2.84375,
+            "peak_sampled_rss_bytes": 481304576,
+            "rss_start_bytes": 480722944,
+            "rss_end_bytes": 481218560,
+            "rss_delta_bytes": 581632,
+            "process_peak_working_set_bytes": 481304576,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 1.4204310000059195,
+            "cpu_seconds": 2.71875,
+            "peak_sampled_rss_bytes": 481644544,
+            "rss_start_bytes": 481349632,
+            "rss_end_bytes": 481640448,
+            "rss_delta_bytes": 294912,
+            "process_peak_working_set_bytes": 481644544,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "inference_repeats": [
+          {
+            "wall_seconds": 0.001338799949735403,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 480722944,
+            "rss_start_bytes": 480456704,
+            "rss_end_bytes": 480722944,
+            "rss_delta_bytes": 266240,
+            "process_peak_working_set_bytes": 480727040,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.0011834999895654619,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 481349632,
+            "rss_start_bytes": 481202176,
+            "rss_end_bytes": 481349632,
+            "rss_delta_bytes": 147456,
+            "process_peak_working_set_bytes": 481353728,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.0017963999998755753,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 481640448,
+            "rss_start_bytes": 481640448,
+            "rss_end_bytes": 481640448,
+            "rss_delta_bytes": 0,
+            "process_peak_working_set_bytes": 481644544,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "timing_trials": 3
+      }
+    },
+    {
+      "model": "dense_mlp64",
+      "seed": 703,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 16
+      },
+      "capability": {
+        "f1": 0.8556249999994995,
+        "pattern_acc": 0.7025,
+        "bce": 0.05486517772078514,
+        "n_train": 2000,
+        "n_test": 400
+      },
+      "resources": {
+        "training_wall_seconds": 1.4898696999880485,
+        "training_cpu_seconds": 2.5625,
+        "training_peak_rss_bytes": 481222656,
+        "inference_wall_seconds_per_sample": 3.985499934060499e-06,
+        "inference_cpu_seconds_per_sample": 0.0,
+        "inference_peak_rss_bytes": 481288192,
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": 663552000.0,
+        "logical_update_writes": 10682368,
+        "parameters": 20864,
+        "model_bytes": 83456,
+        "training_examples": 32000,
+        "training_data_bytes": 2592000,
+        "training_rss_delta_bytes": 598016,
+        "process_peak_working_set_bytes": 481587200,
+        "unmeasured_reasons": {
+          "training_energy_joules": "energy not instrumented on this CPU-only platform",
+          "inference_energy_joules": "energy not instrumented on this CPU-only platform"
+        },
+        "environment": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+          "python": "3.12.10",
+          "cpu_count": 8,
+          "psutil": "7.2.2"
+        },
+        "notes": {
+          "logical_forward_macs": "forward-only dense MACs over all epochs; backward not included",
+          "logical_update_writes": "optimizer steps x parameter values; Adam moments not included",
+          "optimizer_steps": 512,
+          "batch_size": 64,
+          "lr": 0.01,
+          "epochs": 16,
+          "hidden": 64
+        }
+      },
+      "raw_timing": {
+        "training": {
+          "wall_seconds": 1.4898696999880485,
+          "cpu_seconds": 2.5625,
+          "peak_sampled_rss_bytes": 481222656,
+          "rss_start_bytes": 480624640,
+          "rss_end_bytes": 481148928,
+          "rss_delta_bytes": 598016,
+          "process_peak_working_set_bytes": 481587200,
+          "sampling_method": "psutil_thread"
+        },
+        "inference": {
+          "wall_seconds": 0.0015941999736241996,
+          "cpu_seconds": 0.0,
+          "peak_sampled_rss_bytes": 481288192,
+          "rss_start_bytes": 481148928,
+          "rss_end_bytes": 481288192,
+          "rss_delta_bytes": 139264,
+          "process_peak_working_set_bytes": 481599488,
+          "sampling_method": "psutil_thread"
+        },
+        "training_repeats": [
+          {
+            "wall_seconds": 2.109515200019814,
+            "cpu_seconds": 3.078125,
+            "peak_sampled_rss_bytes": 480391168,
+            "rss_start_bytes": 478965760,
+            "rss_end_bytes": 480342016,
+            "rss_delta_bytes": 1425408,
+            "process_peak_working_set_bytes": 480391168,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 1.4898696999880485,
+            "cpu_seconds": 2.5625,
+            "peak_sampled_rss_bytes": 481222656,
+            "rss_start_bytes": 480624640,
+            "rss_end_bytes": 481148928,
+            "rss_delta_bytes": 598016,
+            "process_peak_working_set_bytes": 481222656,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 1.2028705999837257,
+            "cpu_seconds": 2.34375,
+            "peak_sampled_rss_bytes": 481587200,
+            "rss_start_bytes": 481288192,
+            "rss_end_bytes": 481583104,
+            "rss_delta_bytes": 299008,
+            "process_peak_working_set_bytes": 481587200,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "inference_repeats": [
+          {
+            "wall_seconds": 0.0015941999736241996,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 480632832,
+            "rss_start_bytes": 480358400,
+            "rss_end_bytes": 480632832,
+            "rss_delta_bytes": 274432,
+            "process_peak_working_set_bytes": 480636928,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.0016477000317536294,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 481288192,
+            "rss_start_bytes": 481148928,
+            "rss_end_bytes": 481288192,
+            "rss_delta_bytes": 139264,
+            "process_peak_working_set_bytes": 481292288,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.0011790000135079026,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 481583104,
+            "rss_start_bytes": 481583104,
+            "rss_end_bytes": 481583104,
+            "rss_delta_bytes": 0,
+            "process_peak_working_set_bytes": 481599488,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "timing_trials": 3
+      }
+    },
+    {
+      "model": "dense_mlp64",
+      "seed": 704,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 16
+      },
+      "capability": {
+        "f1": 0.8981249999994995,
+        "pattern_acc": 0.74,
+        "bce": 0.04539528861641884,
+        "n_train": 2000,
+        "n_test": 400
+      },
+      "resources": {
+        "training_wall_seconds": 1.2775946999900043,
+        "training_cpu_seconds": 2.296875,
+        "training_peak_rss_bytes": 481361920,
+        "inference_wall_seconds_per_sample": 3.0347499705385416e-06,
+        "inference_cpu_seconds_per_sample": 0.0,
+        "inference_peak_rss_bytes": 481406976,
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": 663552000.0,
+        "logical_update_writes": 10682368,
+        "parameters": 20864,
+        "model_bytes": 83456,
+        "training_examples": 32000,
+        "training_data_bytes": 2592000,
+        "training_rss_delta_bytes": 516096,
+        "process_peak_working_set_bytes": 481697792,
+        "unmeasured_reasons": {
+          "training_energy_joules": "energy not instrumented on this CPU-only platform",
+          "inference_energy_joules": "energy not instrumented on this CPU-only platform"
+        },
+        "environment": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+          "python": "3.12.10",
+          "cpu_count": 8,
+          "psutil": "7.2.2"
+        },
+        "notes": {
+          "logical_forward_macs": "forward-only dense MACs over all epochs; backward not included",
+          "logical_update_writes": "optimizer steps x parameter values; Adam moments not included",
+          "optimizer_steps": 512,
+          "batch_size": 64,
+          "lr": 0.01,
+          "epochs": 16,
+          "hidden": 64
+        }
+      },
+      "raw_timing": {
+        "training": {
+          "wall_seconds": 1.2775946999900043,
+          "cpu_seconds": 2.296875,
+          "peak_sampled_rss_bytes": 481361920,
+          "rss_start_bytes": 480845824,
+          "rss_end_bytes": 481275904,
+          "rss_delta_bytes": 516096,
+          "process_peak_working_set_bytes": 481697792,
+          "sampling_method": "psutil_thread"
+        },
+        "inference": {
+          "wall_seconds": 0.0012138999882154167,
+          "cpu_seconds": 0.0,
+          "peak_sampled_rss_bytes": 481406976,
+          "rss_start_bytes": 481275904,
+          "rss_end_bytes": 481406976,
+          "rss_delta_bytes": 131072,
+          "process_peak_working_set_bytes": 481705984,
+          "sampling_method": "psutil_thread"
+        },
+        "training_repeats": [
+          {
+            "wall_seconds": 1.1421908999909647,
+            "cpu_seconds": 2.28125,
+            "peak_sampled_rss_bytes": 480612352,
+            "rss_start_bytes": 479580160,
+            "rss_end_bytes": 480563200,
+            "rss_delta_bytes": 1032192,
+            "process_peak_working_set_bytes": 480612352,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 1.2775946999900043,
+            "cpu_seconds": 2.484375,
+            "peak_sampled_rss_bytes": 481361920,
+            "rss_start_bytes": 480845824,
+            "rss_end_bytes": 481275904,
+            "rss_delta_bytes": 516096,
+            "process_peak_working_set_bytes": 481361920,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 1.4136455999687314,
+            "cpu_seconds": 2.296875,
+            "peak_sampled_rss_bytes": 481697792,
+            "rss_start_bytes": 481406976,
+            "rss_end_bytes": 481693696,
+            "rss_delta_bytes": 290816,
+            "process_peak_working_set_bytes": 481697792,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "inference_repeats": [
+          {
+            "wall_seconds": 0.001492300012614578,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 480845824,
+            "rss_start_bytes": 480579584,
+            "rss_end_bytes": 480845824,
+            "rss_delta_bytes": 266240,
+            "process_peak_working_set_bytes": 480849920,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.0011958000250160694,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 481406976,
+            "rss_start_bytes": 481275904,
+            "rss_end_bytes": 481406976,
+            "rss_delta_bytes": 131072,
+            "process_peak_working_set_bytes": 481411072,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.0012138999882154167,
+            "cpu_seconds": 0.015625,
+            "peak_sampled_rss_bytes": 481701888,
+            "rss_start_bytes": 481693696,
+            "rss_end_bytes": 481701888,
+            "rss_delta_bytes": 8192,
+            "process_peak_working_set_bytes": 481705984,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "timing_trials": 3
+      }
+    },
+    {
+      "model": "dense_mlp64",
+      "seed": 705,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 16
+      },
+      "capability": {
+        "f1": 0.7937499999994995,
+        "pattern_acc": 0.5775,
+        "bce": 0.06909779459238052,
+        "n_train": 2000,
+        "n_test": 400
+      },
+      "resources": {
+        "training_wall_seconds": 1.0749176999670453,
+        "training_cpu_seconds": 2.078125,
+        "training_peak_rss_bytes": 481366016,
+        "inference_wall_seconds_per_sample": 2.6494999474380165e-06,
+        "inference_cpu_seconds_per_sample": 0.0,
+        "inference_peak_rss_bytes": 481427456,
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": 663552000.0,
+        "logical_update_writes": 10682368,
+        "parameters": 20864,
+        "model_bytes": 83456,
+        "training_examples": 32000,
+        "training_data_bytes": 2592000,
+        "training_rss_delta_bytes": 520192,
+        "process_peak_working_set_bytes": 481722368,
+        "unmeasured_reasons": {
+          "training_energy_joules": "energy not instrumented on this CPU-only platform",
+          "inference_energy_joules": "energy not instrumented on this CPU-only platform"
+        },
+        "environment": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+          "python": "3.12.10",
+          "cpu_count": 8,
+          "psutil": "7.2.2"
+        },
+        "notes": {
+          "logical_forward_macs": "forward-only dense MACs over all epochs; backward not included",
+          "logical_update_writes": "optimizer steps x parameter values; Adam moments not included",
+          "optimizer_steps": 512,
+          "batch_size": 64,
+          "lr": 0.01,
+          "epochs": 16,
+          "hidden": 64
+        }
+      },
+      "raw_timing": {
+        "training": {
+          "wall_seconds": 1.0749176999670453,
+          "cpu_seconds": 2.078125,
+          "peak_sampled_rss_bytes": 481366016,
+          "rss_start_bytes": 480845824,
+          "rss_end_bytes": 481292288,
+          "rss_delta_bytes": 520192,
+          "process_peak_working_set_bytes": 481722368,
+          "sampling_method": "psutil_thread"
+        },
+        "inference": {
+          "wall_seconds": 0.0010597999789752066,
+          "cpu_seconds": 0.0,
+          "peak_sampled_rss_bytes": 481427456,
+          "rss_start_bytes": 481292288,
+          "rss_end_bytes": 481427456,
+          "rss_delta_bytes": 135168,
+          "process_peak_working_set_bytes": 481738752,
+          "sampling_method": "psutil_thread"
+        },
+        "training_repeats": [
+          {
+            "wall_seconds": 1.0206706000026315,
+            "cpu_seconds": 2.015625,
+            "peak_sampled_rss_bytes": 480612352,
+            "rss_start_bytes": 479465472,
+            "rss_end_bytes": 480563200,
+            "rss_delta_bytes": 1146880,
+            "process_peak_working_set_bytes": 480612352,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 1.0749176999670453,
+            "cpu_seconds": 2.078125,
+            "peak_sampled_rss_bytes": 481366016,
+            "rss_start_bytes": 480845824,
+            "rss_end_bytes": 481292288,
+            "rss_delta_bytes": 520192,
+            "process_peak_working_set_bytes": 481366016,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 1.1178437999915332,
+            "cpu_seconds": 2.171875,
+            "peak_sampled_rss_bytes": 481722368,
+            "rss_start_bytes": 481427456,
+            "rss_end_bytes": 481718272,
+            "rss_delta_bytes": 294912,
+            "process_peak_working_set_bytes": 481722368,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "inference_repeats": [
+          {
+            "wall_seconds": 0.0011344000231474638,
+            "cpu_seconds": 0.046875,
+            "peak_sampled_rss_bytes": 480845824,
+            "rss_start_bytes": 480579584,
+            "rss_end_bytes": 480845824,
+            "rss_delta_bytes": 266240,
+            "process_peak_working_set_bytes": 480849920,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.0010597999789752066,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 481427456,
+            "rss_start_bytes": 481292288,
+            "rss_end_bytes": 481427456,
+            "rss_delta_bytes": 135168,
+            "process_peak_working_set_bytes": 481431552,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.0010557000059634447,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 481734656,
+            "rss_start_bytes": 481718272,
+            "rss_end_bytes": 481734656,
+            "rss_delta_bytes": 16384,
+            "process_peak_working_set_bytes": 481738752,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "timing_trials": 3
+      }
+    },
+    {
+      "model": "dense_gru64",
+      "seed": 701,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 16
+      },
+      "capability": {
+        "f1": 0.3737499999994998,
+        "pattern_acc": 0.1525,
+        "bce": 0.14843128621578217,
+        "n_train": 2000,
+        "n_test": 400
+      },
+      "resources": {
+        "training_wall_seconds": 6.238166499999352,
+        "training_cpu_seconds": 11.71875,
+        "training_peak_rss_bytes": 487792640,
+        "inference_wall_seconds_per_sample": 2.2918000031495466e-05,
+        "inference_cpu_seconds_per_sample": 3.90625e-05,
+        "inference_peak_rss_bytes": 487731200,
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": 3612672000.0,
+        "logical_update_writes": 6029312,
+        "parameters": 11776,
+        "model_bytes": 47104,
+        "training_examples": 32000,
+        "training_data_bytes": 6688000,
+        "training_rss_delta_bytes": 159744,
+        "process_peak_working_set_bytes": 488087552,
+        "unmeasured_reasons": {
+          "training_energy_joules": "energy not instrumented on this CPU-only platform",
+          "inference_energy_joules": "energy not instrumented on this CPU-only platform"
+        },
+        "environment": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+          "python": "3.12.10",
+          "cpu_count": 8,
+          "psutil": "7.2.2"
+        },
+        "notes": {
+          "logical_forward_macs": "forward-only dense MACs over all epochs; backward not included",
+          "logical_update_writes": "optimizer steps x parameter values; Adam moments not included",
+          "optimizer_steps": 512,
+          "batch_size": 64,
+          "lr": 0.01,
+          "epochs": 16,
+          "hidden": 32
+        }
+      },
+      "raw_timing": {
+        "training": {
+          "wall_seconds": 6.238166499999352,
+          "cpu_seconds": 11.71875,
+          "peak_sampled_rss_bytes": 487792640,
+          "rss_start_bytes": 487632896,
+          "rss_end_bytes": 485318656,
+          "rss_delta_bytes": 159744,
+          "process_peak_working_set_bytes": 488087552,
+          "sampling_method": "psutil_thread"
+        },
+        "inference": {
+          "wall_seconds": 0.009167200012598187,
+          "cpu_seconds": 0.015625,
+          "peak_sampled_rss_bytes": 487731200,
+          "rss_start_bytes": 485171200,
+          "rss_end_bytes": 487731200,
+          "rss_delta_bytes": 2576384,
+          "process_peak_working_set_bytes": 488087552,
+          "sampling_method": "psutil_thread"
+        },
+        "training_repeats": [
+          {
+            "wall_seconds": 5.4094866999657825,
+            "cpu_seconds": 10.671875,
+            "peak_sampled_rss_bytes": 484294656,
+            "rss_start_bytes": 480481280,
+            "rss_end_bytes": 483545088,
+            "rss_delta_bytes": 3813376,
+            "process_peak_working_set_bytes": 484294656,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 7.572319500031881,
+            "cpu_seconds": 12.640625,
+            "peak_sampled_rss_bytes": 487792640,
+            "rss_start_bytes": 487632896,
+            "rss_end_bytes": 485384192,
+            "rss_delta_bytes": 159744,
+            "process_peak_working_set_bytes": 487829504,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 6.238166499999352,
+            "cpu_seconds": 11.71875,
+            "peak_sampled_rss_bytes": 488087552,
+            "rss_start_bytes": 487960576,
+            "rss_end_bytes": 485318656,
+            "rss_delta_bytes": 126976,
+            "process_peak_working_set_bytes": 488087552,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "inference_repeats": [
+          {
+            "wall_seconds": 0.007908499974291772,
+            "cpu_seconds": 0.015625,
+            "peak_sampled_rss_bytes": 487632896,
+            "rss_start_bytes": 483561472,
+            "rss_end_bytes": 487632896,
+            "rss_delta_bytes": 4071424,
+            "process_peak_working_set_bytes": 487735296,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.009167200012598187,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 487960576,
+            "rss_start_bytes": 485384192,
+            "rss_end_bytes": 487960576,
+            "rss_delta_bytes": 2576384,
+            "process_peak_working_set_bytes": 487964672,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.01603690005140379,
+            "cpu_seconds": 0.03125,
+            "peak_sampled_rss_bytes": 487731200,
+            "rss_start_bytes": 485171200,
+            "rss_end_bytes": 487731200,
+            "rss_delta_bytes": 2560000,
+            "process_peak_working_set_bytes": 488087552,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "timing_trials": 3
+      }
+    },
+    {
+      "model": "dense_gru64",
+      "seed": 702,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 16
+      },
+      "capability": {
+        "f1": 0.39187499999949976,
+        "pattern_acc": 0.12,
+        "bce": 0.14472205936908722,
+        "n_train": 2000,
+        "n_test": 400
+      },
+      "resources": {
+        "training_wall_seconds": 5.953249100013636,
+        "training_cpu_seconds": 11.71875,
+        "training_peak_rss_bytes": 487620608,
+        "inference_wall_seconds_per_sample": 2.220524998847395e-05,
+        "inference_cpu_seconds_per_sample": 3.90625e-05,
+        "inference_peak_rss_bytes": 487919616,
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": 3612672000.0,
+        "logical_update_writes": 6029312,
+        "parameters": 11776,
+        "model_bytes": 47104,
+        "training_examples": 32000,
+        "training_data_bytes": 6688000,
+        "training_rss_delta_bytes": 98304,
+        "process_peak_working_set_bytes": 487997440,
+        "unmeasured_reasons": {
+          "training_energy_joules": "energy not instrumented on this CPU-only platform",
+          "inference_energy_joules": "energy not instrumented on this CPU-only platform"
+        },
+        "environment": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+          "python": "3.12.10",
+          "cpu_count": 8,
+          "psutil": "7.2.2"
+        },
+        "notes": {
+          "logical_forward_macs": "forward-only dense MACs over all epochs; backward not included",
+          "logical_update_writes": "optimizer steps x parameter values; Adam moments not included",
+          "optimizer_steps": 512,
+          "batch_size": 64,
+          "lr": 0.01,
+          "epochs": 16,
+          "hidden": 32
+        }
+      },
+      "raw_timing": {
+        "training": {
+          "wall_seconds": 5.953249100013636,
+          "cpu_seconds": 11.71875,
+          "peak_sampled_rss_bytes": 487620608,
+          "rss_start_bytes": 487522304,
+          "rss_end_bytes": 485257216,
+          "rss_delta_bytes": 98304,
+          "process_peak_working_set_bytes": 487997440,
+          "sampling_method": "psutil_thread"
+        },
+        "inference": {
+          "wall_seconds": 0.00888209999538958,
+          "cpu_seconds": 0.015625,
+          "peak_sampled_rss_bytes": 487919616,
+          "rss_start_bytes": 485257216,
+          "rss_end_bytes": 487919616,
+          "rss_delta_bytes": 2736128,
+          "process_peak_working_set_bytes": 487997440,
+          "sampling_method": "psutil_thread"
+        },
+        "training_repeats": [
+          {
+            "wall_seconds": 6.16668770002434,
+            "cpu_seconds": 12.109375,
+            "peak_sampled_rss_bytes": 484143104,
+            "rss_start_bytes": 480493568,
+            "rss_end_bytes": 483393536,
+            "rss_delta_bytes": 3649536,
+            "process_peak_working_set_bytes": 484143104,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 5.838568800012581,
+            "cpu_seconds": 11.1875,
+            "peak_sampled_rss_bytes": 487620608,
+            "rss_start_bytes": 487522304,
+            "rss_end_bytes": 485343232,
+            "rss_delta_bytes": 98304,
+            "process_peak_working_set_bytes": 487727104,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 5.953249100013636,
+            "cpu_seconds": 11.71875,
+            "peak_sampled_rss_bytes": 487919616,
+            "rss_start_bytes": 487919616,
+            "rss_end_bytes": 485257216,
+            "rss_delta_bytes": 0,
+            "process_peak_working_set_bytes": 487997440,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "inference_repeats": [
+          {
+            "wall_seconds": 0.00888209999538958,
+            "cpu_seconds": 0.015625,
+            "peak_sampled_rss_bytes": 487522304,
+            "rss_start_bytes": 483393536,
+            "rss_end_bytes": 487522304,
+            "rss_delta_bytes": 4128768,
+            "process_peak_working_set_bytes": 487526400,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.010030300007201731,
+            "cpu_seconds": 0.03125,
+            "peak_sampled_rss_bytes": 487919616,
+            "rss_start_bytes": 485343232,
+            "rss_end_bytes": 487919616,
+            "rss_delta_bytes": 2576384,
+            "process_peak_working_set_bytes": 487923712,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.006720799952745438,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 487993344,
+            "rss_start_bytes": 485257216,
+            "rss_end_bytes": 487993344,
+            "rss_delta_bytes": 2736128,
+            "process_peak_working_set_bytes": 487997440,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "timing_trials": 3
+      }
+    },
+    {
+      "model": "dense_gru64",
+      "seed": 703,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 16
+      },
+      "capability": {
+        "f1": 0.40124999999949973,
+        "pattern_acc": 0.1675,
+        "bce": 0.14723116159439087,
+        "n_train": 2000,
+        "n_test": 400
+      },
+      "resources": {
+        "training_wall_seconds": 7.929478999983985,
+        "training_cpu_seconds": 15.078125,
+        "training_peak_rss_bytes": 487485440,
+        "inference_wall_seconds_per_sample": 2.1591749973595143e-05,
+        "inference_cpu_seconds_per_sample": 0.0,
+        "inference_peak_rss_bytes": 487858176,
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": 3612672000.0,
+        "logical_update_writes": 6029312,
+        "parameters": 11776,
+        "model_bytes": 47104,
+        "training_examples": 32000,
+        "training_data_bytes": 6688000,
+        "training_rss_delta_bytes": 0,
+        "process_peak_working_set_bytes": 488005632,
+        "unmeasured_reasons": {
+          "training_energy_joules": "energy not instrumented on this CPU-only platform",
+          "inference_energy_joules": "energy not instrumented on this CPU-only platform"
+        },
+        "environment": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+          "python": "3.12.10",
+          "cpu_count": 8,
+          "psutil": "7.2.2"
+        },
+        "notes": {
+          "logical_forward_macs": "forward-only dense MACs over all epochs; backward not included",
+          "logical_update_writes": "optimizer steps x parameter values; Adam moments not included",
+          "optimizer_steps": 512,
+          "batch_size": 64,
+          "lr": 0.01,
+          "epochs": 16,
+          "hidden": 32
+        }
+      },
+      "raw_timing": {
+        "training": {
+          "wall_seconds": 7.929478999983985,
+          "cpu_seconds": 15.078125,
+          "peak_sampled_rss_bytes": 487485440,
+          "rss_start_bytes": 487485440,
+          "rss_end_bytes": 484995072,
+          "rss_delta_bytes": 0,
+          "process_peak_working_set_bytes": 488005632,
+          "sampling_method": "psutil_thread"
+        },
+        "inference": {
+          "wall_seconds": 0.008636699989438057,
+          "cpu_seconds": 0.0,
+          "peak_sampled_rss_bytes": 487858176,
+          "rss_start_bytes": 484995072,
+          "rss_end_bytes": 487858176,
+          "rss_delta_bytes": 2863104,
+          "process_peak_working_set_bytes": 488042496,
+          "sampling_method": "psutil_thread"
+        },
+        "training_repeats": [
+          {
+            "wall_seconds": 7.929478999983985,
+            "cpu_seconds": 15.046875,
+            "peak_sampled_rss_bytes": 484143104,
+            "rss_start_bytes": 480436224,
+            "rss_end_bytes": 483209216,
+            "rss_delta_bytes": 3706880,
+            "process_peak_working_set_bytes": 484147200,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 7.9238903999794275,
+            "cpu_seconds": 15.078125,
+            "peak_sampled_rss_bytes": 487485440,
+            "rss_start_bytes": 487485440,
+            "rss_end_bytes": 484995072,
+            "rss_delta_bytes": 0,
+            "process_peak_working_set_bytes": 487686144,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 9.899798200000077,
+            "cpu_seconds": 15.609375,
+            "peak_sampled_rss_bytes": 487858176,
+            "rss_start_bytes": 487858176,
+            "rss_end_bytes": 485486592,
+            "rss_delta_bytes": 0,
+            "process_peak_working_set_bytes": 488005632,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "inference_repeats": [
+          {
+            "wall_seconds": 0.012126400019042194,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 487485440,
+            "rss_start_bytes": 483225600,
+            "rss_end_bytes": 487485440,
+            "rss_delta_bytes": 4259840,
+            "process_peak_working_set_bytes": 487489536,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.008636699989438057,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 487858176,
+            "rss_start_bytes": 484995072,
+            "rss_end_bytes": 487858176,
+            "rss_delta_bytes": 2863104,
+            "process_peak_working_set_bytes": 487862272,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.007249000016599894,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 487972864,
+            "rss_start_bytes": 485486592,
+            "rss_end_bytes": 487972864,
+            "rss_delta_bytes": 2486272,
+            "process_peak_working_set_bytes": 488042496,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "timing_trials": 3
+      }
+    },
+    {
+      "model": "dense_gru64",
+      "seed": 704,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 16
+      },
+      "capability": {
+        "f1": 0.3987499999994997,
+        "pattern_acc": 0.145,
+        "bce": 0.14066006243228912,
+        "n_train": 2000,
+        "n_test": 400
+      },
+      "resources": {
+        "training_wall_seconds": 6.345356400008313,
+        "training_cpu_seconds": 12.28125,
+        "training_peak_rss_bytes": 487514112,
+        "inference_wall_seconds_per_sample": 2.3677749995840715e-05,
+        "inference_cpu_seconds_per_sample": 0.0,
+        "inference_peak_rss_bytes": 487874560,
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": 3612672000.0,
+        "logical_update_writes": 6029312,
+        "parameters": 11776,
+        "model_bytes": 47104,
+        "training_examples": 32000,
+        "training_data_bytes": 6688000,
+        "training_rss_delta_bytes": 126976,
+        "process_peak_working_set_bytes": 488017920,
+        "unmeasured_reasons": {
+          "training_energy_joules": "energy not instrumented on this CPU-only platform",
+          "inference_energy_joules": "energy not instrumented on this CPU-only platform"
+        },
+        "environment": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+          "python": "3.12.10",
+          "cpu_count": 8,
+          "psutil": "7.2.2"
+        },
+        "notes": {
+          "logical_forward_macs": "forward-only dense MACs over all epochs; backward not included",
+          "logical_update_writes": "optimizer steps x parameter values; Adam moments not included",
+          "optimizer_steps": 512,
+          "batch_size": 64,
+          "lr": 0.01,
+          "epochs": 16,
+          "hidden": 32
+        }
+      },
+      "raw_timing": {
+        "training": {
+          "wall_seconds": 6.345356400008313,
+          "cpu_seconds": 12.28125,
+          "peak_sampled_rss_bytes": 487514112,
+          "rss_start_bytes": 487514112,
+          "rss_end_bytes": 485322752,
+          "rss_delta_bytes": 126976,
+          "process_peak_working_set_bytes": 488017920,
+          "sampling_method": "psutil_thread"
+        },
+        "inference": {
+          "wall_seconds": 0.009471099998336285,
+          "cpu_seconds": 0.0,
+          "peak_sampled_rss_bytes": 487874560,
+          "rss_start_bytes": 485322752,
+          "rss_end_bytes": 487874560,
+          "rss_delta_bytes": 2568192,
+          "process_peak_working_set_bytes": 488067072,
+          "sampling_method": "psutil_thread"
+        },
+        "training_repeats": [
+          {
+            "wall_seconds": 6.345356400008313,
+            "cpu_seconds": 12.28125,
+            "peak_sampled_rss_bytes": 484167680,
+            "rss_start_bytes": 480215040,
+            "rss_end_bytes": 483442688,
+            "rss_delta_bytes": 3952640,
+            "process_peak_working_set_bytes": 484179968,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 22.866150599962566,
+            "cpu_seconds": 16.34375,
+            "peak_sampled_rss_bytes": 487514112,
+            "rss_start_bytes": 487514112,
+            "rss_end_bytes": 485322752,
+            "rss_delta_bytes": 0,
+            "process_peak_working_set_bytes": 487714816,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 6.288073599978816,
+            "cpu_seconds": 11.921875,
+            "peak_sampled_rss_bytes": 488017920,
+            "rss_start_bytes": 487890944,
+            "rss_end_bytes": 485527552,
+            "rss_delta_bytes": 126976,
+            "process_peak_working_set_bytes": 488017920,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "inference_repeats": [
+          {
+            "wall_seconds": 0.008693800016772002,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 487514112,
+            "rss_start_bytes": 483459072,
+            "rss_end_bytes": 487514112,
+            "rss_delta_bytes": 4055040,
+            "process_peak_working_set_bytes": 487616512,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.009471099998336285,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 487890944,
+            "rss_start_bytes": 485322752,
+            "rss_end_bytes": 487890944,
+            "rss_delta_bytes": 2568192,
+            "process_peak_working_set_bytes": 487895040,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.009674800036009401,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 487874560,
+            "rss_start_bytes": 485322752,
+            "rss_end_bytes": 487874560,
+            "rss_delta_bytes": 2551808,
+            "process_peak_working_set_bytes": 488067072,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "timing_trials": 3
+      }
+    },
+    {
+      "model": "dense_gru64",
+      "seed": 705,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 16
+      },
+      "capability": {
+        "f1": 0.3893749999994998,
+        "pattern_acc": 0.135,
+        "bce": 0.14007055759429932,
+        "n_train": 2000,
+        "n_test": 400
+      },
+      "resources": {
+        "training_wall_seconds": 7.9312431999715045,
+        "training_cpu_seconds": 14.203125,
+        "training_peak_rss_bytes": 487612416,
+        "inference_wall_seconds_per_sample": 2.6692249957704916e-05,
+        "inference_cpu_seconds_per_sample": 3.90625e-05,
+        "inference_peak_rss_bytes": 487751680,
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": 3612672000.0,
+        "logical_update_writes": 6029312,
+        "parameters": 11776,
+        "model_bytes": 47104,
+        "training_examples": 32000,
+        "training_data_bytes": 6688000,
+        "training_rss_delta_bytes": 139264,
+        "process_peak_working_set_bytes": 488013824,
+        "unmeasured_reasons": {
+          "training_energy_joules": "energy not instrumented on this CPU-only platform",
+          "inference_energy_joules": "energy not instrumented on this CPU-only platform"
+        },
+        "environment": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+          "python": "3.12.10",
+          "cpu_count": 8,
+          "psutil": "7.2.2"
+        },
+        "notes": {
+          "logical_forward_macs": "forward-only dense MACs over all epochs; backward not included",
+          "logical_update_writes": "optimizer steps x parameter values; Adam moments not included",
+          "optimizer_steps": 512,
+          "batch_size": 64,
+          "lr": 0.01,
+          "epochs": 16,
+          "hidden": 32
+        }
+      },
+      "raw_timing": {
+        "training": {
+          "wall_seconds": 7.9312431999715045,
+          "cpu_seconds": 14.203125,
+          "peak_sampled_rss_bytes": 487612416,
+          "rss_start_bytes": 487473152,
+          "rss_end_bytes": 485187584,
+          "rss_delta_bytes": 139264,
+          "process_peak_working_set_bytes": 488013824,
+          "sampling_method": "psutil_thread"
+        },
+        "inference": {
+          "wall_seconds": 0.010676899983081967,
+          "cpu_seconds": 0.015625,
+          "peak_sampled_rss_bytes": 487751680,
+          "rss_start_bytes": 485183488,
+          "rss_end_bytes": 487751680,
+          "rss_delta_bytes": 2691072,
+          "process_peak_working_set_bytes": 488013824,
+          "sampling_method": "psutil_thread"
+        },
+        "training_repeats": [
+          {
+            "wall_seconds": 10.046275799977593,
+            "cpu_seconds": 15.984375,
+            "peak_sampled_rss_bytes": 484159488,
+            "rss_start_bytes": 480526336,
+            "rss_end_bytes": 483254272,
+            "rss_delta_bytes": 3633152,
+            "process_peak_working_set_bytes": 484159488,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 7.9312431999715045,
+            "cpu_seconds": 14.203125,
+            "peak_sampled_rss_bytes": 487612416,
+            "rss_start_bytes": 487473152,
+            "rss_end_bytes": 485187584,
+            "rss_delta_bytes": 139264,
+            "process_peak_working_set_bytes": 487612416,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 6.861772799980827,
+            "cpu_seconds": 12.578125,
+            "peak_sampled_rss_bytes": 487878656,
+            "rss_start_bytes": 487878656,
+            "rss_end_bytes": 485199872,
+            "rss_delta_bytes": 0,
+            "process_peak_working_set_bytes": 488013824,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "inference_repeats": [
+          {
+            "wall_seconds": 0.012198599986732006,
+            "cpu_seconds": 0.03125,
+            "peak_sampled_rss_bytes": 487473152,
+            "rss_start_bytes": 483270656,
+            "rss_end_bytes": 487473152,
+            "rss_delta_bytes": 4202496,
+            "process_peak_working_set_bytes": 487477248,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.007369600003585219,
+            "cpu_seconds": 0.0,
+            "peak_sampled_rss_bytes": 487878656,
+            "rss_start_bytes": 485187584,
+            "rss_end_bytes": 487878656,
+            "rss_delta_bytes": 2691072,
+            "process_peak_working_set_bytes": 487882752,
+            "sampling_method": "psutil_thread"
+          },
+          {
+            "wall_seconds": 0.010676899983081967,
+            "cpu_seconds": 0.015625,
+            "peak_sampled_rss_bytes": 487751680,
+            "rss_start_bytes": 485183488,
+            "rss_end_bytes": 487751680,
+            "rss_delta_bytes": 2568192,
+            "process_peak_working_set_bytes": 488013824,
+            "sampling_method": "psutil_thread"
+          }
+        ],
+        "timing_trials": 3
+      }
+    }
+  ],
+  "summary": {
+    "prec": {
+      "n_seeds": 5,
+      "capability": {
+        "f1": {
+          "mean": 0.39362499999949974,
+          "median": 0.3768749999994998,
+          "sd": 0.031407105087861875,
+          "min": 0.3674999999994998,
+          "max": 0.44124999999949976,
+          "n": 5
+        },
+        "pattern_acc": {
+          "mean": 0.10800000000000001,
+          "median": 0.1075,
+          "sd": 0.04577116996538323,
+          "min": 0.0425,
+          "max": 0.165,
+          "n": 5
+        },
+        "bce": {
+          "mean": 0.17297312319278718,
+          "median": 0.1774531602859497,
+          "sd": 0.00886118518774423,
+          "min": 0.16252544522285461,
+          "max": 0.18120822310447693,
+          "n": 5
+        }
+      },
+      "resources": {
+        "training_wall_seconds": {
+          "mean": 0.5279656400205568,
+          "median": 0.30471810000017285,
+          "sd": 0.53433186749723,
+          "min": 0.2450675000436604,
+          "max": 1.4819951000390574,
+          "n": 5
+        },
+        "training_cpu_seconds": {
+          "mean": 0.30625,
+          "median": 0.265625,
+          "sd": 0.08385254915624211,
+          "min": 0.25,
+          "max": 0.453125,
+          "n": 5
+        },
+        "training_peak_rss_bytes": {
+          "mean": 74278502.4,
+          "median": 74506240.0,
+          "sd": 614786.2679117029,
+          "min": 73183232.0,
+          "max": 74620928.0,
+          "n": 5
+        },
+        "inference_wall_seconds_per_sample": {
+          "mean": 4.073710000375286e-05,
+          "median": 3.27139999717474e-05,
+          "sd": 1.4950546411253737e-05,
+          "min": 3.147575000184588e-05,
+          "max": 6.646750000072644e-05,
+          "n": 5
+        },
+        "inference_cpu_seconds_per_sample": {
+          "mean": 4.6875e-05,
+          "median": 3.90625e-05,
+          "sd": 1.746928107421711e-05,
+          "min": 3.90625e-05,
+          "max": 7.8125e-05,
+          "n": 5
+        },
+        "inference_peak_rss_bytes": {
+          "mean": 69211750.4,
+          "median": 69251072.0,
+          "sd": 522144.4179197936,
+          "min": 68431872.0,
+          "max": 69767168.0,
+          "n": 5
+        },
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": {
+          "mean": 62584000.0,
+          "median": 62768000.0,
+          "sd": 1074757.6471000335,
+          "min": 61536000.0,
+          "max": 64120000.0,
+          "n": 5
+        },
+        "logical_update_writes": {
+          "mean": 9288321.0,
+          "median": 9534637.0,
+          "sd": 583883.6558198045,
+          "min": 8626513.0,
+          "max": 9973271.0,
+          "n": 5
+        },
+        "parameters": {
+          "mean": 10939.0,
+          "median": 10956.0,
+          "sd": 58.22800013739094,
+          "min": 10873.0,
+          "max": 10997.0,
+          "n": 5
+        },
+        "model_bytes": {
+          "mean": 54240.0,
+          "median": 54376.0,
+          "sd": 465.82400109912754,
+          "min": 53712.0,
+          "max": 54704.0,
+          "n": 5
+        },
+        "training_examples": {
+          "mean": 2000.0,
+          "median": 2000.0,
+          "sd": 0.0,
+          "min": 2000.0,
+          "max": 2000.0,
+          "n": 5
+        },
+        "training_data_bytes": {
+          "mean": 2592000.0,
+          "median": 2592000.0,
+          "sd": 0.0,
+          "min": 2592000.0,
+          "max": 2592000.0,
+          "n": 5
+        },
+        "training_rss_delta_bytes": {
+          "mean": 5915443.2,
+          "median": 6103040.0,
+          "sd": 440414.2931595204,
+          "min": 5128192.0,
+          "max": 6139904.0,
+          "n": 5
+        },
+        "process_peak_working_set_bytes": {
+          "mean": 75177164.8,
+          "median": 75104256.0,
+          "sd": 419539.1858923312,
+          "min": 74752000.0,
+          "max": 75636736.0,
+          "n": 5
+        }
+      }
+    },
+    "dense_mlp64": {
+      "n_seeds": 5,
+      "capability": {
+        "f1": {
+          "mean": 0.8673749999994994,
+          "median": 0.8556249999994995,
+          "sd": 0.05659167065478808,
+          "min": 0.7937499999994995,
+          "max": 0.9437499999994995,
+          "n": 5
+        },
+        "pattern_acc": {
+          "mean": 0.7020000000000001,
+          "median": 0.7025,
+          "sd": 0.10718558671761798,
+          "min": 0.5775,
+          "max": 0.8575,
+          "n": 5
+        },
+        "bce": {
+          "mean": 0.05252194851636886,
+          "median": 0.05486517772078514,
+          "sd": 0.013362695627960455,
+          "min": 0.034102216362953186,
+          "max": 0.06909779459238052,
+          "n": 5
+        }
+      },
+      "resources": {
+        "training_wall_seconds": {
+          "mean": 1.3141371799982153,
+          "median": 1.3078728000400588,
+          "sd": 0.15872999848925953,
+          "min": 1.0749176999670453,
+          "max": 1.4898696999880485,
+          "n": 5
+        },
+        "training_cpu_seconds": {
+          "mean": 2.43125,
+          "median": 2.5,
+          "sd": 0.24867814602915955,
+          "min": 2.078125,
+          "max": 2.71875,
+          "n": 5
+        },
+        "training_peak_rss_bytes": {
+          "mean": 481285734.4,
+          "median": 481304576.0,
+          "sd": 85409.21213077662,
+          "min": 481173504.0,
+          "max": 481366016.0,
+          "n": 5
+        },
+        "inference_wall_seconds_per_sample": {
+          "mean": 3.301449964055791e-06,
+          "median": 3.3469998743385075e-06,
+          "sd": 5.004764774931029e-07,
+          "min": 2.6494999474380165e-06,
+          "max": 3.985499934060499e-06,
+          "n": 5
+        },
+        "inference_cpu_seconds_per_sample": {
+          "mean": 0.0,
+          "median": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 5
+        },
+        "inference_peak_rss_bytes": {
+          "mean": 481354547.2,
+          "median": 481349632.0,
+          "sd": 62078.39008221782,
+          "min": 481288192.0,
+          "max": 481427456.0,
+          "n": 5
+        },
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": {
+          "mean": 663552000.0,
+          "median": 663552000.0,
+          "sd": 0.0,
+          "min": 663552000.0,
+          "max": 663552000.0,
+          "n": 5
+        },
+        "logical_update_writes": {
+          "mean": 10682368.0,
+          "median": 10682368.0,
+          "sd": 0.0,
+          "min": 10682368.0,
+          "max": 10682368.0,
+          "n": 5
+        },
+        "parameters": {
+          "mean": 20864.0,
+          "median": 20864.0,
+          "sd": 0.0,
+          "min": 20864.0,
+          "max": 20864.0,
+          "n": 5
+        },
+        "model_bytes": {
+          "mean": 83456.0,
+          "median": 83456.0,
+          "sd": 0.0,
+          "min": 83456.0,
+          "max": 83456.0,
+          "n": 5
+        },
+        "training_examples": {
+          "mean": 32000.0,
+          "median": 32000.0,
+          "sd": 0.0,
+          "min": 32000.0,
+          "max": 32000.0,
+          "n": 5
+        },
+        "training_data_bytes": {
+          "mean": 2592000.0,
+          "median": 2592000.0,
+          "sd": 0.0,
+          "min": 2592000.0,
+          "max": 2592000.0,
+          "n": 5
+        },
+        "training_rss_delta_bytes": {
+          "mean": 498073.6,
+          "median": 520192.0,
+          "sd": 130192.24756029062,
+          "min": 274432.0,
+          "max": 598016.0,
+          "n": 5
+        },
+        "process_peak_working_set_bytes": {
+          "mean": 481622425.6,
+          "median": 481644544.0,
+          "sd": 104532.29539620757,
+          "min": 481460224.0,
+          "max": 481722368.0,
+          "n": 5
+        }
+      }
+    },
+    "dense_gru64": {
+      "n_seeds": 5,
+      "capability": {
+        "f1": {
+          "mean": 0.39099999999949975,
+          "median": 0.39187499999949976,
+          "sd": 0.010794602239082234,
+          "min": 0.3737499999994998,
+          "max": 0.40124999999949973,
+          "n": 5
+        },
+        "pattern_acc": {
+          "mean": 0.144,
+          "median": 0.145,
+          "sd": 0.017906004579469986,
+          "min": 0.12,
+          "max": 0.1675,
+          "n": 5
+        },
+        "bce": {
+          "mean": 0.14422302544116974,
+          "median": 0.14472205936908722,
+          "sd": 0.0037730979097624355,
+          "min": 0.14007055759429932,
+          "max": 0.14843128621578217,
+          "n": 5
+        }
+      },
+      "resources": {
+        "training_wall_seconds": {
+          "mean": 6.8794988399953585,
+          "median": 6.345356400008313,
+          "sd": 0.9699456727631258,
+          "min": 5.953249100013636,
+          "max": 7.9312431999715045,
+          "n": 5
+        },
+        "training_cpu_seconds": {
+          "mean": 13.0,
+          "median": 12.28125,
+          "sd": 1.54644091131459,
+          "min": 11.71875,
+          "max": 15.078125,
+          "n": 5
+        },
+        "training_peak_rss_bytes": {
+          "mean": 487605043.2,
+          "median": 487612416.0,
+          "sd": 120480.90007631917,
+          "min": 487485440.0,
+          "max": 487792640.0,
+          "n": 5
+        },
+        "inference_wall_seconds_per_sample": {
+          "mean": 2.341699998942204e-05,
+          "median": 2.2918000031495466e-05,
+          "sd": 1.990234255286851e-06,
+          "min": 2.1591749973595143e-05,
+          "max": 2.6692249957704916e-05,
+          "n": 5
+        },
+        "inference_cpu_seconds_per_sample": {
+          "mean": 2.34375e-05,
+          "median": 3.90625e-05,
+          "sd": 2.1395412402545552e-05,
+          "min": 0.0,
+          "max": 3.90625e-05,
+          "n": 5
+        },
+        "inference_peak_rss_bytes": {
+          "mean": 487827046.4,
+          "median": 487858176.0,
+          "sd": 81643.05185868543,
+          "min": 487731200.0,
+          "max": 487919616.0,
+          "n": 5
+        },
+        "training_energy_joules": null,
+        "inference_energy_joules": null,
+        "logical_forward_macs": {
+          "mean": 3612672000.0,
+          "median": 3612672000.0,
+          "sd": 0.0,
+          "min": 3612672000.0,
+          "max": 3612672000.0,
+          "n": 5
+        },
+        "logical_update_writes": {
+          "mean": 6029312.0,
+          "median": 6029312.0,
+          "sd": 0.0,
+          "min": 6029312.0,
+          "max": 6029312.0,
+          "n": 5
+        },
+        "parameters": {
+          "mean": 11776.0,
+          "median": 11776.0,
+          "sd": 0.0,
+          "min": 11776.0,
+          "max": 11776.0,
+          "n": 5
+        },
+        "model_bytes": {
+          "mean": 47104.0,
+          "median": 47104.0,
+          "sd": 0.0,
+          "min": 47104.0,
+          "max": 47104.0,
+          "n": 5
+        },
+        "training_examples": {
+          "mean": 32000.0,
+          "median": 32000.0,
+          "sd": 0.0,
+          "min": 32000.0,
+          "max": 32000.0,
+          "n": 5
+        },
+        "training_data_bytes": {
+          "mean": 6688000.0,
+          "median": 6688000.0,
+          "sd": 0.0,
+          "min": 6688000.0,
+          "max": 6688000.0,
+          "n": 5
+        },
+        "training_rss_delta_bytes": {
+          "mean": 104857.6,
+          "median": 126976.0,
+          "sd": 62696.90350248567,
+          "min": 0.0,
+          "max": 159744.0,
+          "n": 5
+        },
+        "process_peak_working_set_bytes": {
+          "mean": 488024473.6,
+          "median": 488013824.0,
+          "sd": 36128.484673454,
+          "min": 487997440.0,
+          "max": 488087552.0,
+          "n": 5
+        }
+      }
+    }
+  },
+  "ratios": {
+    "prec_vs_dense_mlp64": {
+      "training_wall_seconds": {
+        "mean": 0.3918955824100425,
+        "median": 0.26078043374288745,
+        "sd": 0.3667999412501423,
+        "min": 0.18449653685224324,
+        "max": 1.0433418448575689,
+        "n": 5
+      },
+      "training_cpu_seconds": {
+        "mean": 0.12547929056089702,
+        "median": 0.12781954887218044,
+        "sd": 0.026652614267167554,
+        "min": 0.1,
+        "max": 0.16666666666666666,
+        "n": 5
+      },
+      "training_peak_rss_bytes": {
+        "mean": 0.15433340431053635,
+        "median": 0.15484277372014232,
+        "sd": 0.0012656807010682884,
+        "min": 0.15207769436358376,
+        "max": 0.15502042205582028,
+        "n": 5
+      },
+      "inference_wall_seconds_per_sample": {
+        "mean": 12.394043471892696,
+        "median": 10.77980073789803,
+        "sd": 4.291152080513479,
+        "min": 9.083870266542052,
+        "max": 19.85882954771933,
+        "n": 5
+      },
+      "inference_cpu_seconds_per_sample": {
+        "mean": Infinity,
+        "median": Infinity,
+        "sd": NaN,
+        "min": Infinity,
+        "max": Infinity,
+        "n": 5
+      },
+      "inference_peak_rss_bytes": {
+        "mean": 0.14378538320305218,
+        "median": 0.14384528995371632,
+        "sd": 0.0010838493446937855,
+        "min": 0.14218118377941363,
+        "max": 0.144940731979203,
+        "n": 5
+      },
+      "training_energy_joules": null,
+      "inference_energy_joules": null,
+      "logical_forward_macs": {
+        "mean": 0.09431664737654322,
+        "median": 0.09459394290123457,
+        "sd": 0.0016197037264600715,
+        "min": 0.09273726851851852,
+        "max": 0.09663146219135803,
+        "n": 5
+      },
+      "logical_update_writes": {
+        "mean": 0.8695001894710985,
+        "median": 0.8925583728252013,
+        "sd": 0.05465863522205981,
+        "min": 0.807546884735669,
+        "max": 0.9336198678045916,
+        "n": 5
+      },
+      "parameters": {
+        "mean": 0.5243002300613496,
+        "median": 0.5251150306748467,
+        "sd": 0.0027908358961556503,
+        "min": 0.5211368865030674,
+        "max": 0.5270801380368099,
+        "n": 5
+      },
+      "model_bytes": {
+        "mean": 0.6499233128834356,
+        "median": 0.6515529141104295,
+        "sd": 0.005581671792311238,
+        "min": 0.6435966257668712,
+        "max": 0.6554831288343558,
+        "n": 5
+      },
+      "training_examples": {
+        "mean": 0.0625,
+        "median": 0.0625,
+        "sd": 0.0,
+        "min": 0.0625,
+        "max": 0.0625,
+        "n": 5
+      },
+      "training_data_bytes": {
+        "mean": 1.0,
+        "median": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "n": 5
+      },
+      "training_rss_delta_bytes": {
+        "mean": 12.988453893761607,
+        "median": 11.716535433070867,
+        "sd": 5.349845390388419,
+        "min": 8.575342465753424,
+        "max": 22.26865671641791,
+        "n": 5
+      },
+      "process_peak_working_set_bytes": {
+        "mean": 0.15609138077359996,
+        "median": 0.15595152030618753,
+        "sd": 0.0008442485656377929,
+        "min": 0.15526100864357176,
+        "max": 0.15701312835861506,
+        "n": 5
+      }
+    },
+    "prec_vs_dense_gru64": {
+      "training_wall_seconds": {
+        "mean": 0.08276308995364207,
+        "median": 0.03928518099728275,
+        "sd": 0.09313957339503078,
+        "min": 0.03466505176562555,
+        "max": 0.2489388693706203,
+        "n": 5
+      },
+      "training_cpu_seconds": {
+        "mean": 0.024098295697544285,
+        "median": 0.021333333333333333,
+        "sd": 0.008529684594540132,
+        "min": 0.017616580310880828,
+        "max": 0.03866666666666667,
+        "n": 5
+      },
+      "training_peak_rss_bytes": {
+        "mean": 0.15233321708586964,
+        "median": 0.15276447759689532,
+        "sd": 0.001242566945711259,
+        "min": 0.15012393395790447,
+        "max": 0.15306413940279948,
+        "n": 5
+      },
+      "inference_wall_seconds_per_sample": {
+        "mean": 1.7702832863175915,
+        "median": 1.3835085947638108,
+        "sd": 0.7359379177122929,
+        "min": 1.1792093229952754,
+        "max": 2.993323652524859,
+        "n": 5
+      },
+      "inference_cpu_seconds_per_sample": {
+        "mean": Infinity,
+        "median": 2.0,
+        "sd": NaN,
+        "min": 1.0,
+        "max": Infinity,
+        "n": 5
+      },
+      "inference_peak_rss_bytes": {
+        "mean": 0.1418775380258847,
+        "median": 0.14198018139066174,
+        "sd": 0.0010529829093704915,
+        "min": 0.1403065294982154,
+        "max": 0.1429890615424652,
+        "n": 5
+      },
+      "training_energy_joules": null,
+      "inference_energy_joules": null,
+      "logical_forward_macs": {
+        "mean": 0.0173234658446712,
+        "median": 0.017374397675736963,
+        "sd": 0.0002974966028191968,
+        "min": 0.017033375850340135,
+        "max": 0.017748635912698412,
+        "n": 5
+      },
+      "logical_update_writes": {
+        "mean": 1.5405275096064028,
+        "median": 1.5813805953316067,
+        "sd": 0.09684084283908416,
+        "min": 1.430762415346892,
+        "max": 1.654130852740744,
+        "n": 5
+      },
+      "parameters": {
+        "mean": 0.9289232336956523,
+        "median": 0.9303668478260869,
+        "sd": 0.004944633163840939,
+        "min": 0.9233186141304348,
+        "max": 0.9338485054347826,
+        "n": 5
+      },
+      "model_bytes": {
+        "mean": 1.1514945652173911,
+        "median": 1.154381793478261,
+        "sd": 0.009889266327681894,
+        "min": 1.1402853260869565,
+        "max": 1.161345108695652,
+        "n": 5
+      },
+      "training_examples": {
+        "mean": 0.0625,
+        "median": 0.0625,
+        "sd": 0.0,
+        "min": 0.0625,
+        "max": 0.0625,
+        "n": 5
+      },
+      "training_data_bytes": {
+        "mean": 0.3875598086124402,
+        "median": 0.3875598086124402,
+        "sd": 0.0,
+        "min": 0.3875598086124402,
+        "max": 0.3875598086124402,
+        "n": 5
+      },
+      "training_rss_delta_bytes": {
+        "mean": Infinity,
+        "median": 48.064516129032256,
+        "sd": NaN,
+        "min": 38.256410256410255,
+        "max": Infinity,
+        "n": 5
+      },
+      "process_peak_working_set_bytes": {
+        "mean": 0.1540438617530833,
+        "median": 0.1539003877725739,
+        "sd": 0.000864042186256785,
+        "min": 0.15315285074100804,
+        "max": 0.15498892096958303,
+        "n": 5
+      }
+    }
+  },
+  "verdict": {
+    "capability_ok": false,
+    "best_baseline_by_heldout": "dense_mlp64",
+    "primary_comparator": "dense_mlp64",
+    "primary_ratios": {
+      "training_wall_seconds": 0.3918955824100425,
+      "training_cpu_seconds": 0.12547929056089702,
+      "training_peak_rss_bytes": 0.15433340431053635,
+      "inference_wall_seconds_per_sample": 12.394043471892696,
+      "inference_cpu_seconds_per_sample": Infinity,
+      "inference_peak_rss_bytes": 0.14378538320305218,
+      "training_energy_joules": null,
+      "inference_energy_joules": null,
+      "logical_forward_macs": 0.09431664737654322,
+      "logical_update_writes": 0.8695001894710985,
+      "parameters": 0.5243002300613496,
+      "model_bytes": 0.6499233128834356,
+      "training_examples": 0.0625,
+      "training_data_bytes": 1.0,
+      "training_rss_delta_bytes": 12.988453893761607,
+      "process_peak_working_set_bytes": 0.15609138077359996
+    },
+    "physical_axes": {
+      "training_wall_seconds": 0.3918955824100425,
+      "training_cpu_seconds": 0.12547929056089702,
+      "training_peak_rss_bytes": 0.15433340431053635,
+      "inference_wall_seconds_per_sample": 12.394043471892696,
+      "inference_cpu_seconds_per_sample": Infinity
+    },
+    "has_1.5x_physical_reduction": true,
+    "axes_worse_than_limit": [
+      {
+        "axis": "inference_wall_seconds_per_sample",
+        "ratio": 12.394043471892696,
+        "limit": 1.1
+      },
+      {
+        "axis": "inference_cpu_seconds_per_sample",
+        "ratio": Infinity,
+        "limit": 1.1
+      }
+    ],
+    "survives_stage1_rule": false,
+    "status": "killed_capability_parity_failed",
+    "gate_report": {
+      "status": "fail",
+      "target_reduction": 0.8,
+      "target_ratio": 0.2,
+      "capability_ok": false,
+      "capability_notes": {
+        "primary_metric": "f1",
+        "tolerance_abs": 0.01,
+        "best_baseline": "dense_mlp64",
+        "primary_comparator": "dense_mlp64"
+      },
+      "comparisons": {
+        "training_wall_seconds": {
+          "baseline": 1.3141371799982153,
+          "candidate": 0.5279656400205568,
+          "ratio": 0.40175839178469464,
+          "reduction": 0.5982416082153054,
+          "status": "fail",
+          "reason": null
+        },
+        "training_cpu_seconds": {
+          "baseline": 2.43125,
+          "candidate": 0.30625,
+          "ratio": 0.12596401028277637,
+          "reduction": 0.8740359897172236,
+          "status": "pass",
+          "reason": null
+        },
+        "training_peak_rss_bytes": {
+          "baseline": 481285734.4,
+          "candidate": 74278502.4,
+          "ratio": 0.15433348028193708,
+          "reduction": 0.845666519718063,
+          "status": "pass",
+          "reason": null
+        },
+        "inference_wall_seconds_per_sample": {
+          "baseline": 3.301449964055791e-06,
+          "candidate": 4.073710000375286e-05,
+          "ratio": 12.339154143565402,
+          "reduction": -11.339154143565402,
+          "status": "fail",
+          "reason": null
+        },
+        "inference_cpu_seconds_per_sample": {
+          "baseline": 0.0,
+          "candidate": 4.6875e-05,
+          "ratio": Infinity,
+          "reduction": -Infinity,
+          "status": "fail",
+          "reason": null
+        },
+        "inference_peak_rss_bytes": {
+          "baseline": 481354547.2,
+          "candidate": 69211750.4,
+          "ratio": 0.14378538813562497,
+          "reduction": 0.856214611864375,
+          "status": "pass",
+          "reason": null
+        },
+        "training_energy_joules": {
+          "baseline": null,
+          "candidate": null,
+          "ratio": null,
+          "reduction": null,
+          "status": "unmeasured",
+          "reason": "baseline or candidate value unavailable"
+        },
+        "inference_energy_joules": {
+          "baseline": null,
+          "candidate": null,
+          "ratio": null,
+          "reduction": null,
+          "status": "unmeasured",
+          "reason": "baseline or candidate value unavailable"
+        },
+        "logical_forward_macs": {
+          "baseline": 663552000.0,
+          "candidate": 62584000.0,
+          "ratio": 0.09431664737654322,
+          "reduction": 0.9056833526234568,
+          "status": "pass",
+          "reason": null
+        },
+        "logical_update_writes": {
+          "baseline": 10682368.0,
+          "candidate": 9288321.0,
+          "ratio": 0.8695001894710985,
+          "reduction": 0.13049981052890147,
+          "status": "fail",
+          "reason": null
+        },
+        "parameters": {
+          "baseline": 20864.0,
+          "candidate": 10939.0,
+          "ratio": 0.5243002300613497,
+          "reduction": 0.47569976993865026,
+          "status": "fail",
+          "reason": null
+        },
+        "model_bytes": {
+          "baseline": 83456.0,
+          "candidate": 54240.0,
+          "ratio": 0.6499233128834356,
+          "reduction": 0.35007668711656437,
+          "status": "fail",
+          "reason": null
+        },
+        "training_examples": {
+          "baseline": 32000.0,
+          "candidate": 2000.0,
+          "ratio": 0.0625,
+          "reduction": 0.9375,
+          "status": "pass",
+          "reason": null
+        },
+        "training_data_bytes": {
+          "baseline": 2592000.0,
+          "candidate": 2592000.0,
+          "ratio": 1.0,
+          "reduction": 0.0,
+          "status": "fail",
+          "reason": null
+        }
+      },
+      "failed_axes": [
+        "training_wall_seconds",
+        "inference_wall_seconds_per_sample",
+        "inference_cpu_seconds_per_sample",
+        "logical_update_writes",
+        "parameters",
+        "model_bytes",
+        "training_data_bytes"
+      ],
+      "unmeasured_axes": [
+        "training_energy_joules",
+        "inference_energy_joules"
+      ],
+      "reasons": [
+        "capability below pre-declared baseline tolerance",
+        "resource axes above target ratio: training_wall_seconds, inference_wall_seconds_per_sample, inference_cpu_seconds_per_sample, logical_update_writes, parameters, model_bytes, training_data_bytes"
+      ]
+    },
+    "note": "Stage 1 screen only; energy unmeasured blocks full gate pass; survivor still needs Stage 2 scaling."
+  }
+}

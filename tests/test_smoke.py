@@ -129,6 +129,27 @@ def test_resource_gate_requires_capability_and_all_axes():
     assert "training_energy_joules" in report_missing["unmeasured_axes"]
 
 
+def test_rvsee_packed_codebook_retrieval():
+    from freefall_origin.rvsee import make_rvsee_task, rvsee_predict, pack_codebook
+    task = make_rvsee_task(0, n_train=16, n_test=16)
+    rp, fp = pack_codebook(task["role_bits"], task["filler_bits"])
+    assert rp.nbytes + fp.nbytes == 1152
+    pred, dist = rvsee_predict(task["test_bundles_packed"], task["test_query_roles"], rp, fp)
+    assert pred.shape == (16,) and dist.shape == (16, 12)
+    assert (pred == task["yte"]).mean() >= 0.9
+
+
+def test_prec_reservoir_and_readout_shapes():
+    from freefall_origin.prec import make_prec_task, fit_prec, predict_prec
+    task = make_prec_task(0, n_train=32, n_test=8)
+    assert task["train"]["Xflat"].shape == (32, 260)
+    model, counts = fit_prec(task, {"alpha": 0.3, "eta": 0.08, "theta": 0.05}, 0)
+    z = predict_prec(model, task["test"]["events"], task["test"]["query"])
+    assert z.shape == (8, 64) and np.isfinite(z).all()
+    assert model["W_out"].shape == (64, 133)
+    assert counts["readout_forward_macs"] == 32 * 64 * 133
+
+
 def test_metric_perfect_prediction():
     y = np.zeros((2, 5), dtype=np.float32)
     y[0, [0, 2]] = 1
