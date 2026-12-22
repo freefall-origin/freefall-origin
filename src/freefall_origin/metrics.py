@@ -29,6 +29,17 @@ def bce_from_logits(logits: np.ndarray, Y: np.ndarray) -> float:
     return float(-(Y * np.log(p + 1e-9) + (1.0 - Y) * np.log(1.0 - p + 1e-9)).mean())
 
 
+def evaluate_binary_bits(logits: np.ndarray, Y: np.ndarray) -> dict[str, float]:
+    """Per-bit threshold metrics for targets with non-constant bit counts (e.g. XOR)."""
+    Yb = Y > 0.5
+    pred = logits > 0.0
+    return {
+        "bit_accuracy": float((pred == Yb).mean()),
+        "exact_pattern": float((pred == Yb).all(axis=1).mean()),
+        "bce": bce_from_logits(logits, Y),
+    }
+
+
 def evaluate_codeword_predictions(next_state_pred: np.ndarray, patterns: np.ndarray, Y: np.ndarray) -> dict[str, float]:
     """Metrics for predictors that output a whole codeword (one next state)."""
     P = (patterns[next_state_pred] > 0.5)

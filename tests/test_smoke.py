@@ -7,8 +7,14 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from freefall_origin.generator import StreamConfig, generate_stream, make_patterns, random_cycle_mapping
-from freefall_origin.metrics import binary_metrics
+from freefall_origin.generator import (
+    StreamConfig,
+    generate_drift_stream,
+    generate_stream,
+    make_patterns,
+    random_cycle_mapping,
+)
+from freefall_origin.metrics import binary_metrics, evaluate_binary_bits
 from freefall_origin.pgpan import evaluate_params, run_local_delta
 
 
@@ -54,3 +60,17 @@ def test_metric_perfect_prediction():
     y[1, [1, 3]] = 1
     m = binary_metrics(y.copy(), y, k=2)
     assert np.isclose(m["f1"], 1.0) and m["pattern_acc"] == 1.0
+
+
+def test_drift_generator_and_binary_bit_metrics():
+    patterns = make_patterns(K=8, D=32, s=4, seed=7)
+    a = random_cycle_mapping(K=8, seed=8)
+    b = random_cycle_mapping(K=8, seed=9)
+    d = generate_drift_stream(patterns, a, b, n_steps=200, ramp_start=50, ramp_end=150,
+                              p_drop=0.1, p_add=0.01, p_jump=0.1, seed=10)
+    assert d["X"].shape == (200, 32) and d["Y"].shape == (200, 32)
+    assert np.all(d["alpha"][:50] == 0.0) and np.all(d["alpha"][150:] == 1.0)
+    assert np.all(d["Y"].sum(axis=1) == 4)
+    m = evaluate_binary_bits(np.array([[8.0, -8.0], [8.0, -8.0]], dtype=np.float32),
+                             np.array([[1.0, 0.0], [1.0, 0.0]], dtype=np.float32))
+    assert np.isclose(m["bit_accuracy"], 1.0) and m["exact_pattern"] == 1.0 and m["bce"] < 0.001

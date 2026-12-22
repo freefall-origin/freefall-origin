@@ -16,11 +16,13 @@ def train_torch_model(
     batch_size: int = 256,
     seed: int = 0,
     threads: int = 2,
+    metric: str = "topk",
 ) -> dict:
     """Train a dense linear or one-hidden-layer ReLU MLP with Adam + BCE.
 
     Both models have approximately the same parameter count as the PG-PAN
-    matrix when D=128 and hidden=64.
+    matrix when D=128 and hidden=64. `metric="bits"` reports per-bit threshold
+    metrics instead of top-k sparse-pattern metrics.
     """
     import torch
     import torch.nn as nn
@@ -54,9 +56,12 @@ def train_torch_model(
     model.eval()
     with torch.no_grad():
         z = model(xte).numpy()
-    from .metrics import binary_metrics, bce_from_logits
-    out = binary_metrics(z, Yte)
-    out["bce"] = bce_from_logits(z, Yte)
+    from .metrics import binary_metrics, bce_from_logits, evaluate_binary_bits
+    if metric == "bits":
+        out = evaluate_binary_bits(z, Yte)
+    else:
+        out = binary_metrics(z, Yte)
+        out["bce"] = bce_from_logits(z, Yte)
     out["wall_seconds"] = float(wall)
     out["epochs"] = int(epochs)
     out["params"] = int(sum(p.numel() for p in model.parameters()))

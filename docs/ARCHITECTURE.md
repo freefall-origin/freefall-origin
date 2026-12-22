@@ -40,7 +40,7 @@ There is one matrix `W` (D x D) and one bias vector `b` (D). The same matrix sto
 
 ## Planned (unvalidated) multiple-layer form
 
-A future PG-PAN block would contain several predictive layers. Each layer would predict its own next state from sparse events arriving from the layer below and from lateral/recurrent associations. Residual events would be the only signals passed upward and the only signals gating local updates. Eligibility traces would provide temporal credit assignment. None of that multi-layer system is implemented or evaluated in v0.1.
+A future PG-PAN block would contain several predictive layers. Each layer would predict its own next state from sparse events arriving from the layer below and from lateral/recurrent associations. Residual events would be the only signals passed upward and the only signals gating local updates. Eligibility traces would provide temporal credit assignment. None of that multi-layer system is implemented or evaluated through v0.4.
 
 ## Not claimed
 

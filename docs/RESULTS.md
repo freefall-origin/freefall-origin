@@ -1,6 +1,6 @@
 # Experiment protocols and results
 
-All experiments are CPU-only, deterministic given seeds, and use synthetic sparse event streams. Code lives in `experiments/`; raw outputs and generated tables live in `results/`.
+All experiments are CPU-only and deterministic given seeds. E1–E5 use synthetic sparse event streams; E6 adds one natural eventized task (scikit-learn 8×8 handwritten digits). Code lives in `experiments/`; raw outputs and generated tables live in `results/`.
 
 ## Shared generator
 
@@ -118,6 +118,101 @@ Interpretation:
 
 **E4 conclusion:** the only robust remaining effects are (i) one-pass local learning without backprop reaches roughly the same accuracy plateau as tuned dense Adam on this synthetic task, (ii) residual gating reduces writes relative to the ungated local learner while slightly improving F1 and worsening calibration, and (iii) the gate reopens and speeds recovery after a rule switch (E2). No sample-efficiency, wall-time, practical-write, energy, or natural-task advantage over tuned dense baselines remains. A narrow mechanism study, not an efficiency architecture.
 
+### E5 — Stress tests and negative controls
+
+Protocol fixed before running held-out seeds 301–305:
+
+- **Capacity/load sweep (D=128):** `(K, s)` in `(24,8)`, `(48,8)`, `(96,8)`, `(24,16)`, `(24,32)`; 25k train / 5k test. Local learner uses E4-selected `η=0.01`, `θ∈{0, 0.05}`; one-pass dense Adam uses `lr=0.035` (reused from E4, not retuned per config); exact Bayes predictor reported as a reference.
+- **Multiple abrupt switches:** five random-cycle mappings of 10,000 steps each (50,000 total), block 500, `η=0.05`, `θ∈{0, 0.05, 0.10}`. Recovery = first post-switch 500-step block reaching 90% of the last 3,000-step pre-switch F1.
+- **Gradual drift:** linear ramp from mapping A to B over steps 5,000–25,000 of a 30,000-step stream; same `η` and `θ`; 3,000-step blocks.
+- **Non-additive negative control:** D=16 uniform bits, target `y_j = x_j XOR x_{j+1 mod 16}`; 30k train / 5k test; local `η=0.05`, `θ∈{0, 0.05}` vs 20-epoch dense linear and MLP-64 (`lr=0.01`).
+
+**E5a — Capacity/load sweep (mean over n=5):**
+
+| K / active bits | Bayes PA | Local θ=.05 F1 | Local PA | Local BCE | Linear F1 | MLP F1 | MLP PA | MLP BCE | Gate write cut vs ungated |
+|---|---|---|---|---|---|---|---|---|---|
+| 24 / 8 | 0.8545 | 0.8608 ± 0.0097 | 0.8360 | 0.0910 | 0.8602 | 0.8608 | 0.8395 | 0.0780 | 3.27× |
+| 48 / 8 | 0.8524 | 0.8470 ± 0.0065 | 0.7645 | 0.0988 | 0.8459 | 0.8437 | 0.7584 | 0.0905 | 2.56× |
+| 96 / 8 | 0.8471 | 0.7816 ± 0.0055 | 0.4782 | 0.1200 | 0.7820 | 0.6964 | 0.2321 | 0.1252 | 2.01× |
+| 24 / 16 | 0.8572 | 0.8743 ± 0.0066 | 0.8456 | 0.1407 | 0.8740 | 0.8747 | 0.8513 | 0.1334 | 2.31× |
+| 24 / 32 | 0.8567 | 0.8913 ± 0.0047 | 0.8289 | 0.2186 | 0.8911 | 0.8924 | 0.8555 | 0.2113 | 1.58× |
+
+**E5b — Five abrupt switches per stream (4 switches × 5 seeds = 20):**
+
+| Theta | Recovered | Mean recovery step | First post-block F1 | Last post F1 | Pre F1 | Total train edges | Edge cut vs ungated | Peak abs err/pre |
+|---|---|---|---|---|---|---|---|---|
+| 0.00 | 20/20 | 1,450 | 0.206 | 0.859 | 0.863 | 61.4M | 1.00× | 2.62 |
+| 0.05 | 20/20 | 1,075 | 0.270 | 0.860 | 0.863 | 13.5M | 4.54× | 1.95 |
+| 0.10 | 20/20 | 1,000 | 0.323 | 0.860 | 0.863 | 9.3M | 6.63× | 1.60 |
+
+**E5c — Gradual drift from mapping A to B (mean over n=5):**
+
+| Theta | Pre F1 | Ramp mean F1 | Ramp min F1 | Post F1 | Peak abs err/pre | Edges/block pre / ramp / post | Pre-edge cut vs ungated |
+|---|---|---|---|---|---|---|---|
+| 0.00 | 0.860 | 0.651 | 0.472 | 0.859 | 1.84 | 615k / 613k / 617k | 1.00× |
+| 0.05 | 0.860 | 0.654 | 0.472 | 0.859 | 1.58 | 134k / 156k / 122k | 4.58× |
+| 0.10 | 0.860 | 0.655 | 0.471 | 0.859 | 1.40 | 91k / 117k / 85k | 6.73× |
+
+**E5d — Non-additive XOR negative control (mean over n=5):**
+
+| Model | Per-bit accuracy | Exact pattern | BCE |
+|---|---|---|---|
+| PG-PAN local, θ=0.00 | 0.5015 ± 0.0055 | 0.0000 | 0.7239 |
+| PG-PAN local, θ=0.05 | 0.5015 ± 0.0055 | 0.0000 | 0.7239 |
+| Dense linear, 20 epochs | 0.5017 ± 0.0017 | 0.0000 | 0.6939 |
+| Dense MLP-64, 20 epochs | 1.0000 ± 0.0000 | 1.0000 | 0.0001 |
+
+Interpretation:
+
+- **No accuracy advantage appears under load.** Gated local tracks dense one-pass linear almost exactly on F1 at every setting (paired differences are tiny). At K=96 both linear models degrade to F1 ≈0.78 and pattern accuracy ≈0.48, while the reused-lr one-pass MLP degrades further (F1 0.70, PA 0.23); the Bayes pattern accuracy is ~0.85. Because dense lr was not re-tuned per config, this does not establish a PG-PAN accuracy win over a properly tuned MLP at high load.
+- **Gate write savings shrink with active load.** Relative to ungated local, writes fall 3.27× at the base setting, 2.01× at K=96, and only 1.58× at 24 active bits. At low load gated local has worse BCE than dense baselines; at K=96 BCE is similar (0.120 vs 0.125).
+- **Multiple switches: recovery benefit and large write cut survive.** All learners recover after all 20 switches. The gate at θ=0.10 recovers in 1,000 steps on average vs 1,450 ungated, starts from a higher first post-switch F1 (0.323 vs 0.206), has a smaller error spike (1.60× vs 2.62× pre-switch), and makes 6.63× fewer edge updates over the full stream (θ=0.05: 4.54×, 1,075 steps).
+- **Gradual drift: gate cuts writes and overshoot, not accuracy.** All θ values follow the same accuracy trajectory (pre 0.860, ramp mean ~0.65, ramp minimum ~0.47, post 0.859). The gate keeps write rates 3.2–6.7× below ungated while reducing peak error overshoot (1.40–1.58× vs 1.84×).
+- **Non-additive control fails as expected.** Local learning and dense linear sit at chance (50% bit accuracy, BCE 0.69–0.72) because XOR is not linearly separable. A dense MLP-64 solves it perfectly (100%). PG-PAN's single-layer linear predictor cannot represent interactions; the gate does not change that.
+
+**E5 verdict:** the narrow mechanism observation is robust on additive sparse-event streams: relative to *ungated local learning*, the residual gate cuts writes, reduces error overshoot, and speeds recovery across repeated abrupt switches and gradual drift. It still shows no accuracy or calibration advantage over tuned dense backpropagation, and it fails a basic non-additive task. E6 (natural eventized task) is the remaining bounded test before the pre-committed pivot decision.
+
+### E6 — Natural eventized task: handwritten digits
+
+Protocol (final v3, fixed before held-out seeds 601–605):
+
+- **Natural data:** `sklearn.datasets.load_digits()` — the UCI handwritten-digits collection bundled with scikit-learn (1,797 8×8 grayscale images, labels 0–9). No third-party data files are redistributed in this repository.
+- **Eventization (proxy):** per image, the 16 highest-intensity pixels fire as binary events in a 128-dimensional vector (first 64 dimensions are pixels, remaining 64 are zero). This converts static natural images into sparse pixel-event patterns; it is not a real event-camera dataset.
+- **Target:** fixed random 8-of-128 sparse binary class code per digit (code seed 9001). Metrics are top-8 pattern F1, exact code/pattern accuracy, and BCE.
+- **Splits:** stratified 75/25 train/test per seed (1,347 train / 450 test), training stream order shuffled. Dev seeds 0–2 selected local `η∈{0.01,0.02,0.05,0.1}`, `θ∈{0,0.05,0.1,0.2}` and dense Adam `batch∈{8,32,128,256}`, `lr∈{0.003,0.01,0.03,0.1}` for both linear and MLP-64. Selection: local `η=0.05, θ=0.05`; dense linear and MLP-64 both `batch=8, lr=0.03`. Held-out seeds 601–605 are report-only.
+- **Models:** PG-PAN local 128×128 (16,512 parameters); dense linear 128→128 (16,512); dense MLP-64 128→64→128 (16,576). All see one pass over the same 1,347 training examples.
+
+**E6a — Tuned one-pass comparison (mean ± SD, n=5):**
+
+| Model | Params | Samples | Test F1 | Exact pattern acc. | Test BCE | Train wall s |
+|---|---|---|---|---|---|---|
+| PG-PAN local (η=.05, θ=.05) | 16,512 | 1 pass (1,347) | 0.8519 ± 0.0090 | 0.5756 ± 0.0089 | 0.0793 ± 0.0018 | 0.145 |
+| Dense linear, tuned one-pass (batch 8, lr .03) | 16,512 | 1 pass (1,347) | 0.8571 ± 0.0097 | 0.6018 ± 0.0258 | 0.0575 ± 0.0021 | 0.147 |
+| Dense MLP-64, tuned one-pass (batch 8, lr .03) | 16,576 | 1 pass (1,347) | 0.8811 ± 0.0215 | 0.7427 ± 0.0325 | 0.0432 ± 0.0051 | 0.206 |
+
+**E6b — Matched-budget comparisons (mean over n=5):**
+
+| Model / budget | Params | Train samples | Test F1 | Exact pattern acc. | Test BCE | Train wall s |
+|---|---|---|---|---|---|---|
+| PG-PAN local (full pass) | 16,512 | 1,347 | 0.8519 ± 0.0090 | 0.5756 ± 0.0089 | 0.0793 ± 0.0018 | 0.145 |
+| Dense linear, compute-matched | 16,512 | 56 | 0.3778 ± 0.0315 | 0.0262 ± 0.0169 | 0.1929 ± 0.0017 | 0.007 |
+| Dense MLP-64, compute-matched | 16,576 | 56 | 0.2276 ± 0.0144 | 0.0000 ± 0.0000 | 0.2332 ± 0.0167 | 0.010 |
+| Dense linear, wall-matched | 16,512 | 1,315 | 0.8568 ± 0.0146 | 0.6036 ± 0.0242 | 0.0582 ± 0.0026 | 0.145 |
+| Dense MLP-64, wall-matched | 16,576 | 945 | 0.8397 ± 0.0242 | 0.6351 ± 0.0408 | 0.0560 ± 0.0074 | 0.148 |
+
+Protocol amendments (preserved): v1 fixed dense batch size at 256, which allowed only 6 optimizer steps per pass; dev seeds showed severe underfitting (dense F1 ≈0.27–0.47 vs local 0.85). Its held-out run (seeds 401–405) is saved in `results/e6_v1_fixed_batch256_results.json`. v2 tuned batch/lr on dev seeds but used epoch-checkpoint wall matching, which could not fit a full batch-8 epoch into the local wall time; its held-out run (seeds 501–505) is saved in `results/e6_v2_batch_tuned_results.json`. Final v3 uses fresh held-out seeds 601–605 and defines wall-matched dense training as the largest training prefix fitting the local wall time.
+
+Interpretation:
+
+- **No accuracy or calibration advantage on the natural task.** Tuned one-pass dense linear matches or slightly exceeds local on F1 (0.8571 vs 0.8519, paired p=0.30), exact pattern accuracy (0.6018 vs 0.5756, p=0.098), and BCE (0.0575 vs 0.0793, p<1e-5). Tuned one-pass dense MLP-64 is clearly better: F1 +0.0291 (p=0.010), pattern accuracy +0.1671 (p=0.00013), BCE −0.0361 (p=3e-5).
+- **No wall-clock advantage.** Local one-pass training takes 0.145 s, essentially the same as tuned dense linear (0.147 s) and faster than dense MLP-64 (0.206 s, ~1.4×). The large dense wall cost relative to E4 came from using small batches (169 optimizer steps) to make one pass effective on a small dataset.
+- **Compute matching is not practical compute.** Local counted forward MACs are 2.76M; the same counted budget gives dense models only 56 examples, yielding F1 0.38 (linear) / 0.23 (MLP) at 0.007–0.010 s. As in E4, the sparse MAC counter excludes output evaluation and Python overhead, and dense batching is far more efficient per FLOP.
+- **Wall-matched results are mixed, not a local win.** With ~0.145 s, dense linear completes 1,315/1,347 examples and matches/beats local on all three metrics (F1 0.8568, PA 0.6036, BCE 0.0582). Dense MLP-64 completes 945 examples: F1 0.8397 is not significantly below local (p=0.23), while pattern accuracy (0.6351 vs 0.5756, p=0.032) and BCE (0.0560 vs 0.0793, p=0.001) are better.
+- **Write accounting remains comparator-dependent.** Local makes 0.826M edge updates vs ~2.79M parameter-value writes for dense batch-8 Adam (169 steps × 16,512), but dense batch-256 Adam would make only ~99k parameter writes. Vectorized dense writes and per-sample gate writes are not equivalent units; no practical write advantage over tuned dense training is established.
+- **Task limitations.** The eventization is a proxy applied to static 8×8 images, not real event-camera or sparse temporal data; the task has only 10 classes, 450 test examples per seed, and arbitrary sparse class codes. It is a small natural-data check, not a vision benchmark.
+
+**E6 verdict:** on the bounded natural eventized task, PG-PAN shows no accuracy, calibration, or wall-clock advantage over tuned dense baselines; dense MLP-64 is significantly better on accuracy and calibration, and compute-matched dense underfitting reflects the known limits of the sparse MAC counter. Combined with E4 and E5, the pre-committed falsification gate is not passed: PG-PAN is not advanced as a scaling architecture or backprop alternative. The program pivots to the next hypotheses (H05/H07) per `ROADMAP.md` and vault `FINAL_ASSESSMENT.md`.
+
 ## Reproduce
 
 ```powershell
@@ -125,6 +220,8 @@ python experiments/run_e1_prediction.py
 python experiments/run_e2_switch.py
 python experiments/run_e3_robustness.py
 python experiments/run_e4_fairness.py
+python experiments/run_e5_stress.py
+python experiments/run_e6_natural.py
 python experiments/summarize.py
 python tests/run_tests.py
 ```

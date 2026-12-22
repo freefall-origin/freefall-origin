@@ -1,12 +1,12 @@
 # FreeFall Origin — PG-PAN minimal prototype
 
-**Status:** research prototype · **Version:** 0.2.0 · **License:** Apache-2.0 (code) / CC-BY-4.0 (docs)
+**Status:** research prototype · **Version:** 0.4.0 · **License:** Apache-2.0 (code) / CC-BY-4.0 (docs)
 
 FreeFall Origin is an open research program investigating computational foundations for artificial intelligence that are not simply another Transformer, scaled language model, or minor neural-network variant. This repository contains a minimal, reproducible prototype and its fairness tests.
 
 It tests one narrow principle: **precision-gated predictive associative computation** (working name **PG-PAN**). A sparse event vector is mapped to predictions through a local predictive matrix; a unit emits a weight update only when its prediction error exceeds a threshold. Memory and computation share the same matrix. There is no backpropagation, no separate optimizer state, and no deep error transport.
 
-> **Honest scope (updated after E4).** This is not a validated general AI architecture and it has **no demonstrated efficiency advantage over tuned dense backpropagation baselines**. On a synthetic sparse-event prediction task, a one-pass dense Adam baseline with a development-tuned learning rate matches or slightly beats PG-PAN, is better calibrated, and is over an order of magnitude faster in CPU wall time. See [docs/RESULTS.md](docs/RESULTS.md) and [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+> **Honest scope (final after E4/E5/E6).** This is not a validated general AI architecture and it has **no demonstrated accuracy or efficiency advantage over tuned dense backpropagation baselines**. On a synthetic sparse-event prediction task, a tuned one-pass dense Adam baseline matches or slightly beats PG-PAN, is better calibrated, and is over an order of magnitude faster in CPU wall time. Stress tests show the gate robustly cuts writes and speeds recovery *relative to ungated local learning*, but not against tuned dense baselines, and the linear predictor fails a non-additive XOR control. On a bounded natural eventized handwritten-digit task (E6), tuned one-pass dense linear and MLP-64 baselines beat or match PG-PAN on accuracy/calibration with no decisive wall-time disadvantage. See [docs/RESULTS.md](docs/RESULTS.md), [docs/ASSESSMENT.md](docs/ASSESSMENT.md), and [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Latest fairness result — E4 (held-out seeds, n = 5)
 
@@ -29,11 +29,38 @@ What this shows, including the negative result:
 
 The earlier Cycle 0 comparison against 20-epoch dense baselines (PG-PAN F1 0.8595 vs MLP 0.8610; 13.3× counted forward-MAC reduction) is preserved in [docs/RESULTS.md](docs/RESULTS.md) for reproducibility, but it is not evidence of sample or practical efficiency. E4 supersedes that interpretation.
 
+## Latest stress result — E5 (held-out seeds 301–305, n = 5)
+
+Four pre-declared stress tests: capacity/load sweep at D=128, five abrupt rule switches per stream, gradual A→B drift, and a non-additive XOR control.
+
+- **Capacity/load:** gated local matches one-pass dense linear on F1 across all `(K, active bits)` settings; no accuracy advantage. At K=96 all linear one-pass learners drop to PA ≈0.48 vs Bayes ≈0.85. The gate's write cut vs ungated local shrinks from 3.27× (24 states, 8 active) to 1.58× (24 states, 32 active) and 2.01× at K=96.
+- **Five abrupt switches (20 switches total):** all learners recover. Gated local at θ=0.10 recovers in 1,000 steps on average vs 1,450 ungated, has higher first post-switch F1 (0.323 vs 0.206), lower error spike (1.60× vs 2.62× pre-switch), and makes 6.63× fewer edge updates over the 50k stream (θ=0.05: 4.54×).
+- **Gradual drift:** all thresholds follow the same accuracy trajectory (pre 0.860, ramp min ≈0.47, post 0.859). The gate cuts writes (4.58–6.73× pre-drift) and lowers peak error overshoot (1.40–1.58× vs 1.84×) but does not improve accuracy.
+- **XOR negative control:** local and dense linear models stay at chance (50.2% per-bit accuracy, BCE 0.69–0.72); dense MLP-64 reaches 100%. The single-layer linear predictor cannot represent non-additive interactions.
+
+**E5 conclusion:** the gate's write-saving and switch-recovery behavior is robust relative to *ungated local learning* on additive sparse streams. It remains uncompetitive with tuned dense backpropagation and fails non-additive tasks.
+
+## Final bounded test — E6 natural eventized task (held-out seeds 601–605, n = 5)
+
+**Task:** scikit-learn's bundled UCI handwritten digits (1,797 8×8 images). Each image is eventized by firing its 16 highest-intensity pixels as a sparse 16-of-128 input; targets are fixed 8-of-128 sparse class codes (10 digit classes). Stratified 75/25 train/test split per seed; dev seeds 0–2 selected local `η=0.05, θ=0.05` and dense Adam `batch=8, lr=0.03`.
+
+| Model (one pass, ~16.5k params) | Test F1 | Exact pattern acc. | Test BCE | Train wall |
+|---|---|---|---|---|
+| PG-PAN local | 0.8519 ± 0.0090 | 0.5756 ± 0.0089 | 0.0793 ± 0.0018 | 0.145 s |
+| Dense linear, tuned | 0.8571 ± 0.0097 | 0.6018 ± 0.0258 | 0.0575 ± 0.0021 | 0.147 s |
+| Dense MLP-64, tuned | 0.8811 ± 0.0215 | 0.7427 ± 0.0325 | 0.0432 ± 0.0051 | 0.206 s |
+
+- **Negative result.** Tuned dense MLP-64 is significantly better than PG-PAN on F1 (paired p=0.010), exact pattern accuracy (p=0.00013), and BCE (p=3e-5); dense linear matches or slightly exceeds local on all three (p=0.30 / 0.098 / <1e-5 for local-minus-dense). Local has no wall-clock advantage (0.145 s vs 0.147–0.206 s).
+- **Matched budgets.** Matching local's 2.76M counted forward MACs leaves dense baselines only 56 examples (F1 0.38 linear / 0.23 MLP, 0.007–0.010 s). Matching local's ~0.145 s wall time lets dense linear see 1,315/1,347 examples (F1 0.857, PA 0.604) and dense MLP-64 see 945 examples (F1 0.840, PA 0.635, BCE 0.056), again showing no local win.
+- **Protocol amendments.** Early E6 variants that under-trained dense baselines (fixed batch 256) or used epoch-only wall matching are preserved in `results/e6_v1_fixed_batch256_results.json` and `results/e6_v2_batch_tuned_results.json`; final results use fresh held-out seeds 601–605. See [docs/RESULTS.md](docs/RESULTS.md).
+
+**Overall decision after E6:** the bounded falsification cycle did not find a robust advantage over tuned dense baselines. PG-PAN is retained as a transparent mechanism study (one-pass local learning plateau; gate cuts local writes and speeds recovery vs ungated local learning), not advanced as a scaling architecture or backprop replacement. The research program pivots to the next hypotheses (H05/H07) per [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/ASSESSMENT.md](docs/ASSESSMENT.md).
+
 ## Repository map
 
 ```
 src/freefall_origin/      Generator, PG-PAN learner, dense baselines, metrics
-experiments/              E1–E4 scripts and table generator
+experiments/              E1–E6 scripts and table generator
 results/                  Raw JSON outputs + generated tables.md
 docs/                     Architecture, math, protocol, results, limitations, assessment
 tests/                    Fast smoke tests
@@ -41,7 +68,7 @@ tests/                    Fast smoke tests
 
 ## Reproduce
 
-Requires Python ≥3.10 with `numpy`, `scipy`, `torch` (CPU is sufficient).
+Requires Python ≥3.10 with `numpy`, `scipy`, `torch`, and (for E6) `scikit-learn` (CPU is sufficient).
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -50,6 +77,8 @@ python experiments/run_e1_prediction.py
 python experiments/run_e2_switch.py
 python experiments/run_e3_robustness.py
 python experiments/run_e4_fairness.py
+python experiments/run_e5_stress.py
+python experiments/run_e6_natural.py
 python experiments/summarize.py
 ```
 
@@ -57,10 +86,10 @@ Total runtime on a laptop CPU is a few minutes. All seeds and hyperparameters ar
 
 ## What is stable, experimental, or unvalidated
 
-- **Stable:** data generator, metrics, PG-PAN learner, baseline scripts, experiment outputs, and the E4 negative fairness findings in this repository.
-- **Experimental:** the gate threshold rule, its write-saving effect relative to ungated local learning, and its transient reopening after a rule switch on synthetic event streams.
-- **Not demonstrated:** an accuracy, sample-efficiency, wall-clock, write, energy, or hardware advantage over tuned dense backpropagation; vision, language, speech, reinforcement learning, natural datasets, or any claim of general intelligence.
-- **Open questions:** stress tests across capacity/overlap and multiple or gradual shifts (E5), a natural eventized task (E6), exact theory of the dead-zone calibration trade-off, deeper local stacks, and hardware realization.
+- **Stable:** data generator, metrics, PG-PAN learner, baseline scripts, stress-test generators, natural-task script, experiment outputs, and the E4–E6 negative findings in this repository.
+- **Experimental:** the gate threshold rule and its write-saving/recovery effects relative to ungated local learning across synthetic shifts.
+- **Not demonstrated:** an accuracy, sample-efficiency, wall-clock, write, energy, or hardware advantage over tuned dense backpropagation; non-additive composition, vision, language, speech, reinforcement learning, or any claim of general intelligence.
+- **Open questions / next steps:** E6 is negative for PG-PAN as a scaling bet; next is the planned pivot to H05/H07, plus theory of the dead-zone calibration trade-off, deeper local stacks, and hardware realization if revisited.
 
 ## Citation
 
@@ -69,7 +98,7 @@ Total runtime on a laptop CPU is a few minutes. All seeds and hyperparameters ar
   title  = {FreeFall Origin: PG-PAN Minimal Prototype},
   author = {{FreeFall Origin contributors}},
   year   = {2026},
-  note   = {Open research prototype, version 0.2.0},
+  note   = {Open research prototype, version 0.4.0},
   url    = {https://github.com/freefall-origin/freefall-origin}
 }
 ```

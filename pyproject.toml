@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "freefall-origin"
-version = "0.2.0"
+version = "0.4.0"
 description = "PG-PAN minimal prototype for precision-gated predictive associative computation"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
@@ -12,6 +12,7 @@ dependencies = ["numpy>=1.26", "scipy>=1.11"]
 
 [project.optional-dependencies]
 baselines = ["torch>=2.0"]
+natural = ["torch>=2.0", "scikit-learn>=1.3"]
 dev = ["pytest>=7.0"]
 
 [tool.setuptools.packages.find]

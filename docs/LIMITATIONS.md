@@ -4,10 +4,11 @@ The prototype is deliberately small. The following limitations bound every claim
 
 ## Task and data
 
-- All experiments use one synthetic sparse-event generator: 24 states, 8-of-128 codewords, independent cue drop/add noise, and a first-order transition map with random jumps. It is not a natural dataset.
-- The generator is additive and first-order; higher-order temporal dependencies, compositional structure, and natural signal statistics are untested.
+- All synthetic experiments use one generator family: additive sparse-event streams with cue drop/add noise and first-order random-cycle mappings. It is not a natural dataset.
+- The generator is additive and first-order; higher-order temporal dependencies and compositional structure are not representable by the linear predictor. E5's XOR control confirms that local and dense linear models stay at chance (50.2% bit accuracy) while an MLP-64 reaches 100%.
+- E3 varies only corruption probabilities from the same generator. E5 varies capacity/load, switch frequency, and gradual drift, but still inside the synthetic generator family.
+- E6 adds one natural-data check: scikit-learn's bundled UCI 8×8 handwritten digits (1,797 images) converted to 16-of-128 binary pixel events. The eventization is a proxy applied to static images, not real event-camera or temporal sparse data; there are only 10 classes, 450 test examples per seed, arbitrary sparse class codes, and n=5 seeds. It is not a vision benchmark.
 - Training supplies the clean next pattern as a target. This is a supervised prediction setup, not purely unsupervised predictive coding.
-- E3 varies only corruption probabilities from the same generator. It does not test transfer to new tasks, symbols, or distributions.
 
 ## Model
 
@@ -26,8 +27,10 @@ The prototype is deliberately small. The following limitations bound every claim
 
 ## Experimental comparison
 
+- E6 is a single small natural eventized task. Its dense baselines were tuned over batch size and lr on dev seeds 0–2, and two earlier E6 protocol variants (fixed batch 256; epoch-checkpoint wall matching) are preserved but superseded. The final held-out seeds 601–605 are fresh, but the task itself was designed during the project and is not a leaderboard benchmark.
+- E1–E5 use synthetic streams; E6 is the only natural-data check and uses a proxy eventization.
 - E1 dense baselines use 20 epochs of Adam while PG-PAN makes one pass. E4 closed this gap with development-seed-tuned one-pass dense Adam baselines (lr 0.035): tuned one-pass linear (F1 0.8604, pattern accuracy 0.8341) and MLP-64 (F1 0.8612, 0.8401) match or slightly beat PG-PAN (selected θ=0.05, η=0.01: F1 0.8610, 0.8364; primary θ=0.05, η=0.05: F1 0.8595, 0.8284). PG-PAN has no demonstrated sample-efficiency advantage.
-- Write accounting depends on the comparator. Gating cuts edge writes 3.3–4.6× relative to the ungated local learner, but a dense one-pass minibatch Adam baseline (batch 256, 98 steps) performs ~1.62M parameter-value writes per pass (~4.85M including both Adam moment buffers), fewer scalar writes than PG-PAN's 6.64M–9.40M edge updates. Any "write advantage" claim is limited to sparsity inside the local per-sample learner and does not compare favorably to minibatch Adam.
+- Write accounting depends on the comparator. Gating cuts edge writes 3.27× at base load relative to the ungated local learner, shrinking to 1.58× at high active-bit load (E5); across five abrupt switches it cuts total edges 4.54–6.63×, and 4.58–6.73× pre-drift under gradual drift (E5). However, a dense one-pass minibatch Adam baseline (batch 256, 98 steps) performs ~1.62M parameter-value writes per pass (~4.85M including both Adam moment buffers), fewer scalar writes than PG-PAN's 6.64M–9.40M edge updates. On E6, local makes ~0.826M edge updates vs ~2.79M parameter writes for the tuned batch-8 dense baseline, but dense batch-256 would make only ~99k parameter writes. Any "write advantage" claim is limited to sparsity inside the local per-sample learner, depends on the comparator, and is not established against tuned dense minibatch training.
 - E4's dense baselines were tuned on development seeds 0–2 and evaluated on seeds 101–105, so the tuning is fair on these streams. It remains only one task family and one set of baseline architectures.
 - We did not implement or benchmark modern Hopfield networks, hyperdimensional computing, spiking neural networks, reservoir computers, or other alternative architectures on this task. Prior-art claims are therefore limited to the external literature reviewed.
 - Only two dense backprop baselines, one task family, and five held-out seeds per experiment are reported. The paired differences are statistically detectable partly because the same seeds are reused; small absolute effects should not be over-interpreted.
@@ -35,7 +38,9 @@ The prototype is deliberately small. The following limitations bound every claim
 
 ## Adaptation and continual learning
 
-- E2 uses a single abrupt rule switch and a single recovery threshold (90% of pre-switch F1). It is not a general continual-learning benchmark: no long task sequence, no forgetting measure over many tasks, no natural distribution shift.
+- E5 shows the write-saving and recovery effects survive five abrupt switches (4.54–6.63× fewer total edge updates; mean recovery 1,000–1,075 vs 1,450 steps) and gradual drift (4.58–6.73× fewer pre-drift edge updates; lower error overshoot), relative to ungated local learning. It also shows the gate write cut shrinks with active-bit load (3.27× at 8 active bits to 1.58× at 32) and that all one-pass learners degrade sharply at K=96 states (PA ≈0.48 vs Bayes ≈0.85).
+- E5's capacity sweep reuses E4-selected hyperparameters (`η=0.01`, dense `lr=0.035`) across all load settings rather than re-tuning per config; this is a protocol choice, not a per-config optimum. Dense MLP performance at K=96 in particular may reflect the reused one-pass learning rate and should not be read as a PG-PAN accuracy win.
+- E2 and E5 test only hard switches or linear drift in a first-order transition map. They are not general continual-learning benchmarks: no long natural task sequence, no forgetting measure over many tasks, and no natural distribution shift.
 - Recovery resolution is bounded by the 500-step evaluation block. The 1,000-step vs 1,500-step difference across all five seeds is suggestive, not a precise adaptation-time law.
 - No safety or failure detection guarantees are offered. A learner can adapt to harmful changes as readily as to benign ones.
 
@@ -48,4 +53,4 @@ The prototype is deliberately small. The following limitations bound every claim
 ## Novelty and interpretation
 
 - The mechanism is a combination of known ingredients: local delta/Hebbian learning, sparse event-driven computation, predictive coding, and error-gated plasticity. It is not claimed as a new fundamental computational principle.
-- The valid narrow claim after E4 is a mechanism observation: on this controlled task, one-pass local learning reaches roughly the same accuracy plateau as tuned one-pass dense Adam without backprop; a residual threshold cuts local writes relative to ungated local learning and speeds recovery after a rule switch, at a measurable calibration cost. E4 removes any claim of sample-efficiency or practical efficiency advantage over tuned dense baselines. It does not show that PG-PAN is a viable replacement for deep learning.
+- The valid narrow claim after E6 is a mechanism observation: on controlled additive sparse-event streams, one-pass local learning reaches roughly the same accuracy plateau as tuned one-pass dense Adam without backprop; a residual threshold cuts local writes relative to ungated local learning, reduces error overshoot, and speeds recovery across abrupt switches and gradual drift, at a measurable calibration cost. E4 removes any claim of sample-efficiency or practical efficiency advantage over tuned dense baselines; E5 finds no accuracy advantage under load or drift and confirms failure on non-additive XOR; E6 finds tuned dense linear/MLP match or beat PG-PAN on the natural eventized digit task with no decisive wall-time penalty. PG-PAN is not shown to be a viable replacement for deep learning, and the program pivots to H05/H07 rather than scaling it.

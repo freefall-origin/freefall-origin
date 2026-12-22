@@ -5,15 +5,33 @@ updated: 2026-12-22
 tags: [freefall-origin, assessment]
 ---
 
-# Scientific Assessment — after Cycle 1 (E4 fairness test)
+# Scientific Assessment — after E6 (bounded falsification cycle complete)
 
 **Links:** [[README]] · [[RESULTS]] · [[FAILURES]] · [[ROADMAP]]
 
-## Verdict after E4
+## Verdict after E6
 
-E4 removes the efficiency interpretation of Cycle 0. On the same synthetic sparse-event task, development-tuned one-pass dense Adam baselines match or slightly beat PG-PAN on accuracy, are clearly better calibrated, and run about 12–16× faster in measured CPU wall time. PG-PAN's only surviving measured effects are mechanism-level: one-pass local learning reaches roughly the same accuracy plateau without backprop, residual gating reduces writes relative to the *ungated local learner* (3.3–4.6×) at a small accuracy benefit and a calibration cost, and the gate transiently opens and speeds recovery after a rule switch.
+E4 removes the efficiency interpretation of Cycle 0. On the synthetic sparse-event task, development-tuned one-pass dense Adam baselines match or slightly beat PG-PAN on accuracy, are clearly better calibrated, and run about 12–16× faster in measured CPU wall time. E5 stress-tests the surviving mechanism observation on held-out seeds 301–305: the gate's write-saving, lower-overshoot, and faster-recovery effects survive repeated abrupt switches and gradual drift **relative to ungated local learning**, but not relative to tuned dense baselines, shrink under active-bit load, and fail a non-additive XOR control (local and dense linear stay at 50% bit accuracy; MLP-64 reaches 100%).
 
-The project still has **not** produced a general AI architecture, a natural-task advantage, a deep local-learning system, or an energy/hardware measurement. The classification is now: **new combination of known principles, with a reproducible mechanism observation on a synthetic task — not a demonstrated efficiency advantage over tuned dense baselines.**
+E6 closes the bounded natural-data test on eventized handwritten digits (held-out seeds 601–605). Tuned one-pass dense linear (F1 0.8571, PA 0.6018, BCE 0.0575) and MLP-64 (F1 0.8811, PA 0.7427, BCE 0.0432) match or beat PG-PAN local (F1 0.8519, PA 0.5756, BCE 0.0793); MLP differences are statistically significant (F1 p=0.010, PA p=0.00013, BCE p=3e-5). Local training takes 0.145 s vs 0.147 s (dense linear) and 0.206 s (dense MLP). Wall-matched dense linear (1,315 examples) matches/beats local on all three metrics; wall-matched dense MLP (945 examples) has similar F1 but better PA/BCE. Compute-matched dense underfits, reflecting the same sparse-counter limitation seen in E4.
+
+The project has **not** produced a general AI architecture, a natural-task advantage, a deep local-learning system, or an energy/hardware measurement. The final classification is: **new combination of known principles, with a reproducible mechanism observation on synthetic additive streams — falsified as an accuracy or efficiency advantage over tuned dense baselines, including on one bounded natural eventized task.** Per the pre-committed gate, the program pivots to H05/H07 rather than scaling PG-PAN.
+
+## Evidence after E6 (n=5 held-out seeds 601–605)
+
+- **Task:** sklearn bundled UCI handwritten digits (8×8), each image eventized to 16-of-128 binary pixels; fixed random 8-of-128 sparse digit-class codes; stratified 75/25 split per seed. Dev seeds 0–2 selected local `η=0.05, θ=0.05` and dense `batch=8, lr=0.03`.
+- **Tuned one-pass:** local F1 0.8519 ± 0.0090, PA 0.5756 ± 0.0089, BCE 0.0793 ± 0.0018; dense linear F1 0.8571 ± 0.0097, PA 0.6018 ± 0.0258, BCE 0.0575 ± 0.0021; dense MLP-64 F1 0.8811 ± 0.0215, PA 0.7427 ± 0.0325, BCE 0.0432 ± 0.0051.
+- **Paired local-minus-dense:** linear F1 −0.0052 (p=0.30), PA −0.0262 (p=0.098), BCE +0.0218 (p<1e-5); MLP F1 −0.0291 (p=0.010), PA −0.1671 (p=0.00013), BCE +0.0361 (p=3e-5).
+- **Wall time:** local 0.145 s vs dense linear 0.147 s and MLP 0.206 s.
+- **Matched budgets:** local counted forward MACs 2.76M; compute-matched dense sees 56 examples (F1 0.378 linear / 0.228 MLP, 0.007–0.010 s). Wall-matched dense linear sees 1,315 examples (F1 0.8568, PA 0.6036, BCE 0.0582); wall-matched dense MLP sees 945 examples (F1 0.8397, PA 0.6351, BCE 0.0560).
+- **Protocol amendments:** v1 fixed batch 256/6 optimizer steps (underfit; seeds 401–405) and v2 used epoch-checkpoint wall matching (could not fit one batch-8 epoch; seeds 501–505). Both JSONs are preserved; final v3 uses fresh held-out seeds 601–605 and prefix wall matching.
+
+## Evidence after E5 (n=5 held-out seeds 301–305)
+
+- **Capacity/load:** gated local matches one-pass dense linear F1 at every `(K, s)` setting; no accuracy advantage. At K=96 all linear one-pass models drop to F1 ≈0.78 and PA ≈0.48 vs Bayes PA ≈0.85 (the reused-lr MLP falls to F1 0.70/PA 0.23, but dense lr was not re-tuned per config). Gate write cut vs ungated local shrinks from 3.27× at 24 states/8 active to 2.01× at 96 states and 1.58× at 24 states/32 active.
+- **Five abrupt switches (20 total):** all learners recover. Gated local recovers in 1,000 steps at θ=0.10 (1,075 at θ=0.05) vs 1,450 ungated; first post-switch F1 is 0.323 vs 0.206; peak error spike is 1.60× vs 2.62× pre-switch; total edge updates are 9.3M vs 61.4M (6.63× cut; θ=0.05: 13.5M, 4.54×).
+- **Gradual drift:** accuracy trajectories are identical across θ (pre 0.860, ramp min ≈0.47, post 0.859); the gate cuts pre-drift edge updates 4.58–6.73× and lowers peak error overshoot (1.40–1.58× vs 1.84×).
+- **XOR control:** PG-PAN and dense linear are at chance (bit accuracy 0.5015–0.5017, BCE 0.69–0.72); dense MLP-64 reaches 1.000 bit accuracy/exact pattern. Single-layer linear prediction cannot represent non-additive interactions.
 
 ## Evidence after E4 (n=5 held-out seeds 101–105)
 
@@ -30,19 +48,22 @@ The project still has **not** produced a general AI architecture, a natural-task
 ## Earlier evidence that still stands
 
 - The gate opens transiently after an unannounced rule switch and recovers in 1,000 steps vs 1,500 ungated in all five E2 seeds, with ~5× fewer writes post-switch.
-- Code, seeds, raw JSON, Bayes oracle, negative results, and limitations are public and reproducible (4/4 smoke tests; all experiments CPU-only).
+- Code, seeds, raw JSON, Bayes oracle, negative results, and limitations are public and reproducible (5/5 smoke tests; all experiments CPU-only).
 - Prior-art classification is unchanged: predictive-coding associative memories, sparse Hebbian continual learning, recall-gated plasticity, and event-sparse HDC already exist; no priority claim is made.
 
 ## Evidence against overclaiming
 
 - No sample-efficiency advantage over tuned one-pass dense baselines; no wall-clock advantage (dense is much faster at this scale); no established write advantage over minibatch Adam; no energy or hardware measurement.
-- Calibration is worse than both dense baselines and worse than the ungated local learner.
-- Dense output evaluation and dense `W` storage remain; natural data, deep stacks, compositional generalization, non-additive targets, and long temporal dependencies are untested.
-- E3 still shows a large gap to the exact Bayes reference under heavy noise.
+- Calibration is worse than both dense baselines and worse than the ungated local learner at the base task.
+- Dense output evaluation and dense `W` storage remain; natural data, deep stacks, compositional generalization, non-additive targets, and long temporal dependencies are untested; the E5 XOR control fails as predicted.
+- E3 still shows a large gap to the exact Bayes reference under heavy noise; E5 shows the same at high K (96 states), where all one-pass learners are far below Bayes.
+- E5 shares the same additive synthetic generator family and reuses E4 hyperparameters across the load sweep, so it does not establish robustness outside that family or optimality of dense baselines at every load.
+- E6 uses static 8×8 handwritten digit images converted to sparse pixel events (top-16 pixels); it is a proxy eventization, not real event-camera or temporal sparse-event data. It has only 10 classes, 450 test examples per seed, arbitrary class codes, and n=5 seeds. The dense batch-size/lr grid and wall-matching definition were amended after dev-only diagnostics, with fresh held-out seeds used for the final result.
+- Compute-matched dense baselines use an analytic forward+backward MAC estimate; the sparse local counter excludes output evaluation, sigmoid/update, and Python overhead. Dense batch execution is far more efficient per counted FLOP, so this comparison is not a practical-compute win.
 
 ## Decision
 
-**Continue only as a bounded falsification cycle, not as a scaling bet.** Run the remaining pre-registered stress tests (E5: capacity/overlap, multiple or gradual switches, adversarial/XOR-like negative controls) and one natural eventized task (E6) to determine whether the local-gate mechanism shows any robust advantage outside this synthetic additive setting. Do not present PG-PAN as an efficient alternative to backpropagation on current evidence. If E5/E6 show no advantage that survives fair baselines, publish the negative report and pivot to H05/H07. See [[ROADMAP]] gates G1–G3.
+**Bounded falsification cycle complete — pivot to H05/H07.** E5 and E6 are complete. No robust advantage over tuned dense baselines survived on synthetic stress tests or the natural eventized digit task; the only surviving effects are narrow, comparator-internal mechanism observations relative to ungated local learning on synthetic additive streams (plus the E2/E5 gate recovery behavior). PG-PAN is not presented as an efficient alternative to backpropagation or as a scaling architecture. Publish the negative/mechanism report and move to the next hypotheses (H05: relational/hyperdimensional associative computation; H07: morphogenetic/developmental associative automata) as allowed by [[ROADMAP]].
 
 ## History: Cycle 0 assessment (superseded on efficiency claims)
 

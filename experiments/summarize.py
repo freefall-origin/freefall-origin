@@ -338,10 +338,231 @@ def summarize_e4() -> tuple[dict, str]:
     return summary, table_text
 
 
+def summarize_e5() -> tuple[dict, str]:
+    p = json.loads((RES / "e5_results.json").read_text(encoding="utf-8"))
+    out: dict = {"config": p["config"], "capacity": {}, "switches": {}, "drift": {}, "xor": {}}
+
+    def agg(vals):
+        m, s = ms(vals)
+        return {"mean": m, "sd": s}
+
+    cap = p["capacity"]
+    cap_rows = []
+    for name in cap[0]["configs"]:
+        recs = [r["configs"][name] for r in cap]
+        l0 = [r["local"]["0.0"] for r in recs]
+        l5 = [r["local"]["0.05"] for r in recs]
+        li = [r["dense_one_pass"]["linear"] for r in recs]
+        mp = [r["dense_one_pass"]["mlp64"] for r in recs]
+        d = {"K": recs[0]["K"], "s": recs[0]["s"], "bayes_pattern_acc": agg([r["bayes"]["pattern_acc"] for r in recs]),
+             "local_theta_0.0": {"f1": agg([x["test"]["f1"] for x in l0]),
+                                "pattern_acc": agg([x["test"]["pattern_acc"] for x in l0]),
+                                "bce": agg([x["test"]["bce"] for x in l0]),
+                                "edge_updates": agg([x["train"]["edge_updates"] for x in l0]),
+                                "forward_macs": agg([x["train"]["forward_macs"] for x in l0])},
+             "local_theta_0.05": {"f1": agg([x["test"]["f1"] for x in l5]),
+                                 "pattern_acc": agg([x["test"]["pattern_acc"] for x in l5]),
+                                 "bce": agg([x["test"]["bce"] for x in l5]),
+                                 "edge_updates": agg([x["train"]["edge_updates"] for x in l5]),
+                                 "forward_macs": agg([x["train"]["forward_macs"] for x in l5])},
+             "dense_linear_one_pass": {"f1": agg([x["f1"] for x in li]),
+                                       "pattern_acc": agg([x["pattern_acc"] for x in li]),
+                                       "bce": agg([x["bce"] for x in li]),
+                                       "wall_seconds": agg([x["wall_seconds"] for x in li])},
+             "dense_mlp64_one_pass": {"f1": agg([x["f1"] for x in mp]),
+                                      "pattern_acc": agg([x["pattern_acc"] for x in mp]),
+                                      "bce": agg([x["bce"] for x in mp]),
+                                      "wall_seconds": agg([x["wall_seconds"] for x in mp])},
+             "gate_write_reduction_vs_ungated_local": float(np.mean([a["train"]["edge_updates"] / b["train"]["edge_updates"] for a, b in zip(l0, l5)])),
+             "paired_local_theta_0.05_minus_mlp_f1": paired([x["test"]["f1"] for x in l5], [x["f1"] for x in mp]),
+             "paired_local_theta_0.05_minus_mlp_pattern_acc": paired([x["test"]["pattern_acc"] for x in l5], [x["pattern_acc"] for x in mp])}
+        out["capacity"][name] = d
+        cap_rows.append([
+            f"{d['K']}/{d['s']}", f"{d['bayes_pattern_acc']['mean']:.4f}",
+            f"{d['local_theta_0.05']['f1']['mean']:.4f} +/- {d['local_theta_0.05']['f1']['sd']:.4f}",
+            f"{d['local_theta_0.05']['pattern_acc']['mean']:.4f}",
+            f"{d['local_theta_0.05']['bce']['mean']:.4f}",
+            f"{d['dense_linear_one_pass']['f1']['mean']:.4f}",
+            f"{d['dense_mlp64_one_pass']['f1']['mean']:.4f}",
+            f"{d['dense_mlp64_one_pass']['pattern_acc']['mean']:.4f}",
+            f"{d['dense_mlp64_one_pass']['bce']['mean']:.4f}",
+            f"{d['gate_write_reduction_vs_ungated_local']:.2f}x",
+        ])
+    table_cap = md_table(["K / active bits", "Bayes PA", "Local .05 F1", "Local .05 PA", "Local .05 BCE",
+                          "Linear F1", "MLP F1", "MLP PA", "MLP BCE", "Gate write cut vs ungated"], cap_rows)
+
+    sw_rows = []
+    base_sw_edges = None
+    for th in ["0.0", "0.05", "0.1"]:
+        runs = [r["theta"][th] for r in p["switches"]]
+        sums = [x["summary"] for x in runs]
+        switches = [s for su in sums for s in su["switches"]]
+        rec = [s["recovery_step"] for s in switches if s["recovery_step"] is not None]
+        d = {"switch_count": len(switches), "recovered_count": len(rec),
+             "recovery_fraction": len(rec) / len(switches),
+             "mean_recovery_step": agg(rec) if rec else {"mean": None, "sd": None},
+             "pre_f1": agg([s["pre_f1"] for s in switches]),
+             "first_post_f1": agg([s["first_post_block_f1"] for s in switches]),
+             "last_post_f1": agg([s["last_post_f1"] for s in switches]),
+             "write_ratio_pre_over_post": agg([s["write_ratio_pre_over_post"] for s in switches]),
+             "peak_abs_error_over_pre": agg([s["peak_abs_error_over_pre"] for s in switches]),
+             "total_wall_seconds": agg([x["total_wall_seconds"] for x in runs]),
+             "total_edge_updates": agg([x["total_edge_updates"] for x in runs])}
+        if th == "0.0":
+            base_sw_edges = d["total_edge_updates"]["mean"]
+        d["total_edge_cut_vs_ungated"] = float(base_sw_edges / d["total_edge_updates"]["mean"])
+        out["switches"][th] = d
+        sw_rows.append([th, f"{len(rec)}/{len(switches)}",
+                        f"{d['mean_recovery_step']['mean']:.0f}" if rec else "n/a",
+                        f"{d['first_post_f1']['mean']:.3f}", f"{d['last_post_f1']['mean']:.3f}",
+                        f"{d['pre_f1']['mean']:.3f}", f"{d['total_edge_updates']['mean']/1e6:.1f}M",
+                        f"{d['total_edge_cut_vs_ungated']:.2f}x",
+                        f"{d['peak_abs_error_over_pre']['mean']:.2f}"])
+    table_sw = md_table(["Theta", "Recovered", "Mean recovery step", "First post-block F1", "Last post F1",
+                         "Pre F1", "Total train edges", "Edge cut vs ungated", "Peak abs err/pre"], sw_rows)
+
+    dr_rows = []
+    base_pre_edges = None
+    for th in ["0.0", "0.05", "0.1"]:
+        runs = [r["theta"][th] for r in p["drift"]]
+        sums = [x["summary"] for x in runs]
+        d = {"pre_f1": agg([x["pre_f1"] for x in sums]),
+             "ramp_mean_f1": agg([x["ramp_mean_f1"] for x in sums]),
+             "ramp_min_f1": agg([x["ramp_min_f1"] for x in sums]),
+             "post_f1": agg([x["post_f1"] for x in sums]),
+             "ramp_min_over_pre": agg([x["ramp_min_over_pre"] for x in sums]),
+             "ramp_peak_abs_error_over_pre": agg([x["ramp_peak_abs_error_over_pre"] for x in sums]),
+             "pre_edges_per_block": agg([x["pre_edges_per_block"] for x in sums]),
+             "ramp_edges_per_block": agg([x["ramp_edges_per_block"] for x in sums]),
+             "post_edges_per_block": agg([x["post_edges_per_block"] for x in sums]),
+             "total_wall_seconds": agg([x["total_wall_seconds"] for x in runs])}
+        if th == "0.0":
+            base_pre_edges = d["pre_edges_per_block"]["mean"]
+            d["pre_edge_reduction_vs_ungated"] = 1.0
+        else:
+            d["pre_edge_reduction_vs_ungated"] = float(base_pre_edges / d["pre_edges_per_block"]["mean"])
+        out["drift"][th] = d
+        dr_rows.append([th, f"{d['pre_f1']['mean']:.3f}", f"{d['ramp_mean_f1']['mean']:.3f}",
+                        f"{d['ramp_min_f1']['mean']:.3f}", f"{d['post_f1']['mean']:.3f}",
+                        f"{d['ramp_peak_abs_error_over_pre']['mean']:.2f}",
+                        f"{d['pre_edges_per_block']['mean']/1e3:.0f}k / {d['ramp_edges_per_block']['mean']/1e3:.0f}k / {d['post_edges_per_block']['mean']/1e3:.0f}k",
+                        f"{d['pre_edge_reduction_vs_ungated']:.2f}x"])
+    table_dr = md_table(["Theta", "Pre F1", "Ramp mean F1", "Ramp min F1", "Post F1", "Peak abs err/pre",
+                         "Edges/block pre / ramp / post", "Pre-edge cut vs ungated"], dr_rows)
+
+    xor = p["xor"]
+    xr_rows = []
+    for label, getter in [
+        ("PG-PAN local theta=0.0", lambda r: r["local"]["0.0"]["test"]),
+        ("PG-PAN local theta=0.05", lambda r: r["local"]["0.05"]["test"]),
+        ("Dense linear, 20 epochs", lambda r: r["dense"]["linear_20ep"]),
+        ("Dense MLP-64, 20 epochs", lambda r: r["dense"]["mlp64_20ep"]),
+    ]:
+        vals = [getter(r) for r in xor]
+        d = {"bit_accuracy": agg([x["bit_accuracy"] for x in vals]),
+             "exact_pattern": agg([x["exact_pattern"] for x in vals]),
+             "bce": agg([x["bce"] for x in vals])}
+        key = label.replace(" ", "_")
+        out["xor"][key] = d
+        xr_rows.append([label, f"{d['bit_accuracy']['mean']:.4f} +/- {d['bit_accuracy']['sd']:.4f}",
+                        f"{d['exact_pattern']['mean']:.4f}", f"{d['bce']['mean']:.4f}"])
+    table_xor = md_table(["Model", "Per-bit accuracy", "Exact pattern", "BCE"], xr_rows)
+
+    total_sw = ["### E5a - Capacity/load sweep (mean over n=5)",
+                "", table_cap, "### E5b - Five abrupt switches per stream (4 switches x 5 seeds = 20)",
+                "", table_sw, "### E5c - Gradual drift from mapping A to B (3,000-step blocks)",
+                "", table_dr, "### E5d - Non-additive XOR negative control",
+                "", table_xor]
+    return out, "\n".join(total_sw)
+
+
+def summarize_e6() -> tuple[dict, str]:
+    p = json.loads((RES / "e6_results.json").read_text(encoding="utf-8"))
+    recs = p["records"]
+
+    def agg(vals):
+        m, s = ms(vals)
+        return {"mean": m, "sd": s}
+
+    summary = {"config": p["config"], "selection": p["selection"], "dev_selection_summary": p["dev_selection_summary"], "models": {}, "paired": {}}
+    specs = [
+        ("local_selected", lambda r: r["local"]["test"], lambda r: r["local"]["train"], 1),
+        ("dense_linear_one_pass", lambda r: r["dense_one_pass"]["linear_adam"], None, 1),
+        ("dense_mlp64_one_pass", lambda r: r["dense_one_pass"]["mlp64_adam"], None, 1),
+    ]
+    for key, test_fn, train_fn, _ in specs:
+        vals = [test_fn(r) for r in recs]
+        d = {"f1": agg([x["f1"] for x in vals]),
+             "pattern_acc": agg([x["pattern_acc"] for x in vals]),
+             "bce": agg([x["bce"] for x in vals])}
+        if train_fn is not None:
+            d["train_wall_seconds"] = agg([train_fn(r)["wall_seconds"] for r in recs])
+            d["edge_updates"] = agg([train_fn(r)["edge_updates"] for r in recs])
+            d["forward_macs"] = agg([train_fn(r)["forward_macs"] for r in recs])
+            d["params"] = 128 * 128 + 128
+            d["samples_seen"] = 1
+        else:
+            d["train_wall_seconds"] = agg([x["wall_seconds"] for x in vals])
+            d["params"] = agg([x["params"] for x in vals])["mean"]
+            d["samples_seen"] = agg([x["samples_seen"] for x in vals])["mean"]
+        summary["models"][key] = d
+
+    lp = [r["local"]["test"] for r in recs]
+    dl = [r["dense_one_pass"]["linear_adam"] for r in recs]
+    dm = [r["dense_one_pass"]["mlp64_adam"] for r in recs]
+    wl = [r["wall_matched"]["linear_adam"] for r in recs]
+    wm = [r["wall_matched"]["mlp64_adam"] for r in recs]
+    cl = [r["compute_matched"]["linear_adam"] for r in recs]
+    cm = [r["compute_matched"]["mlp64_adam"] for r in recs]
+    for metric in ["f1", "pattern_acc", "bce"]:
+        summary["paired"][f"local_minus_linear_{metric}"] = paired([x[metric] for x in lp], [x[metric] for x in dl])
+        summary["paired"][f"local_minus_mlp_{metric}"] = paired([x[metric] for x in lp], [x[metric] for x in dm])
+        summary["paired"][f"local_minus_wall_matched_linear_{metric}"] = paired([x[metric] for x in lp], [x[metric] for x in wl])
+        summary["paired"][f"local_minus_wall_matched_mlp_{metric}"] = paired([x[metric] for x in lp], [x[metric] for x in wm])
+
+    def row(label, vals, wall, params, samples):
+        return [label, str(params), str(samples),
+                f"{ms([x['f1'] for x in vals])[0]:.4f} ± {ms([x['f1'] for x in vals])[1]:.4f}",
+                f"{ms([x['pattern_acc'] for x in vals])[0]:.4f} ± {ms([x['pattern_acc'] for x in vals])[1]:.4f}",
+                f"{ms([x['bce'] for x in vals])[0]:.4f} ± {ms([x['bce'] for x in vals])[1]:.4f}",
+                f"{ms(wall)[0]:.3f}"]
+
+    main_rows = [
+        row("PG-PAN local (selected eta=.05, theta=.05)", lp, [r["local"]["train"]["wall_seconds"] for r in recs], "16,512", "1 pass (1,347)"),
+        row("Dense linear, tuned one-pass (batch 8, lr .03)", dl, [x["wall_seconds"] for x in dl], "16,512", "1 pass (1,347)"),
+        row("Dense MLP-64, tuned one-pass (batch 8, lr .03)", dm, [x["wall_seconds"] for x in dm], "16,576", "1 pass (1,347)"),
+    ]
+    table1 = md_table(["Model", "Params", "Samples", "Test F1", "Exact pattern acc.", "Test BCE", "Train wall s"], main_rows)
+
+    budget_rows = [
+        row("PG-PAN local (full pass)", lp, [r["local"]["train"]["wall_seconds"] for r in recs], "16,512", "1,347"),
+        row("Dense linear, compute-matched", cl, [x["wall_seconds"] for x in cl], "16,512", f"{np.mean([x['samples_budget'] for x in cl]):.0f}"),
+        row("Dense MLP-64, compute-matched", cm, [x["wall_seconds"] for x in cm], "16,576", f"{np.mean([x['samples_budget'] for x in cm]):.0f}"),
+        row("Dense linear, wall-matched", wl, [x["wall_seconds"] for x in wl], "16,512", f"{np.mean([x['samples_budget'] for x in wl]):.0f}"),
+        row("Dense MLP-64, wall-matched", wm, [x["wall_seconds"] for x in wm], "16,576", f"{np.mean([x['samples_budget'] for x in wm]):.0f}"),
+    ]
+    table2 = md_table(["Model / budget", "Params", "Train samples", "Test F1", "Exact pattern acc.", "Test BCE", "Train wall s"], budget_rows)
+    summary["budgets"] = {
+        "compute_matched": {"linear_samples": agg([x["samples_budget"] for x in cl]),
+                            "mlp_samples": agg([x["samples_budget"] for x in cm]),
+                            "linear": {k: agg([x[k] for x in cl]) for k in ["f1", "pattern_acc", "bce", "wall_seconds"]},
+                            "mlp": {k: agg([x[k] for x in cm]) for k in ["f1", "pattern_acc", "bce", "wall_seconds"]}},
+        "wall_matched": {"linear_samples": agg([x["samples_budget"] for x in wl]),
+                         "mlp_samples": agg([x["samples_budget"] for x in wm]),
+                         "linear": {k: agg([x[k] for x in wl]) for k in ["f1", "pattern_acc", "bce", "wall_seconds"]},
+                         "mlp": {k: agg([x[k] for x in wm]) for k in ["f1", "pattern_acc", "bce", "wall_seconds"]}},
+        "local_edge_updates": agg([r["local"]["train"]["edge_updates"] for r in recs]),
+        "local_forward_macs": agg([r["local"]["train"]["forward_macs"] for r in recs]),
+    }
+    text = ("### E6 - Natural eventized handwritten digits (n=5 held-out seeds 601-605)\n\n" + table1
+            + "\n### E6 - Matched-budget comparisons\n\n" + table2)
+    return summary, text
+
+
 def main() -> None:
     e1, t1 = summarize_e1(); e2, t2 = summarize_e2(); e3, t3 = summarize_e3()
-    e4, t4 = summarize_e4()
-    summary = {"e1": e1, "e2": e2, "e3": e3, "e4": e4}
+    e4, t4 = summarize_e4(); e5, t5 = summarize_e5(); e6, t6 = summarize_e6()
+    summary = {"e1": e1, "e2": e2, "e3": e3, "e4": e4, "e5": e5, "e6": e6}
     (RES / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     md = (
         "# Result Tables (generated from JSON; do not edit by hand)\n\n"
@@ -349,7 +570,9 @@ def main() -> None:
         "## E1 — Sparse event-transition prediction (25k train, 5k test)\n\n" + t1 + "\n"
         "## E2 — Rule switch at step 15,000 (500-step blocks)\n\n" + t2 + "\n"
         "## E3 — Corruption generalization\n\n" + t3 + "\n"
-        "## E4 — Fairness, one-pass baselines, and matched budgets\n\n" + t4
+        "## E4 - Fairness, one-pass baselines, and matched budgets\n\n" + t4 + "\n"
+        "## E5 - Stress tests and negative controls\n\n" + t5 + "\n"
+        "## E6 - Natural eventized handwritten digits\n\n" + t6 + "\n"
     )
     (RES / "tables.md").write_text(md, encoding="utf-8")
     print("wrote summary.json and tables.md")

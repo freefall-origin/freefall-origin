@@ -71,6 +71,53 @@ def generate_stream(patterns: np.ndarray, nxt: np.ndarray, cfg: StreamConfig) ->
     return {"X": x, "Y": y, "state": state, "next_state": next_state}
 
 
+def generate_drift_stream(
+    patterns: np.ndarray,
+    nxt_a: np.ndarray,
+    nxt_b: np.ndarray,
+    n_steps: int,
+    ramp_start: int,
+    ramp_end: int,
+    p_drop: float,
+    p_add: float,
+    p_jump: float,
+    seed: int,
+) -> dict[str, np.ndarray]:
+    """Generate a stream whose transition map drifts linearly from A to B.
+
+    For step t, alpha_t = clip((t - ramp_start) / (ramp_end - ramp_start), 0, 1).
+    With probability alpha_t the deterministic successor comes from mapping B,
+    otherwise from mapping A; with probability p_jump the next state is uniform.
+    Cue corruption and targets follow the same rules as generate_stream().
+    """
+    if ramp_end <= ramp_start:
+        raise ValueError("require ramp_end > ramp_start")
+    rng = np.random.default_rng(seed)
+    K, D = patterns.shape
+    x = np.empty((n_steps, D), dtype=np.float32)
+    y = np.empty((n_steps, D), dtype=np.float32)
+    alpha = np.empty(n_steps, dtype=np.float32)
+    state = np.empty(n_steps, dtype=np.int64)
+    next_state = np.empty(n_steps, dtype=np.int64)
+    s = int(rng.integers(K))
+    for t in range(n_steps):
+        cue = patterns[s].copy()
+        keep = rng.random(D) > p_drop
+        cue *= keep
+        add = (rng.random(D) < p_add) & (patterns[s] == 0)
+        cue += add
+        a = float(np.clip((t - ramp_start) / (ramp_end - ramp_start), 0.0, 1.0))
+        base = nxt_b[s] if rng.random() < a else nxt_a[s]
+        s2 = int(rng.integers(K)) if rng.random() < p_jump else int(base)
+        x[t] = cue
+        y[t] = patterns[s2]
+        alpha[t] = a
+        state[t] = s
+        next_state[t] = s2
+        s = s2
+    return {"X": x, "Y": y, "state": state, "next_state": next_state, "alpha": alpha}
+
+
 def transition_matrix(nxt: np.ndarray, p_jump: float) -> np.ndarray:
     K = len(nxt)
     T = np.full((K, K), p_jump / K, dtype=np.float64)
