@@ -57,12 +57,14 @@ The prototype is deliberately small. The following limitations bound every claim
 - Wall/CPU times come from a shared laptop host and vary with load. R0 mitigates this with isolated child processes, an unmeasured warm-up, repeated trials, and medians with raw spreads, but a final gate `pass` needs a quiet/dedicated environment and more repetitions.
 - Absolute process peak RSS includes loaded runtimes/imports (NumPy/SciPy/scikit-learn vs PyTorch): R0's 167 MB (local) vs 577 MB (dense) gap is dominated by runtime footprint, while training RSS deltas were 0.14–0.28 MB and model bytes ~66 kB for all three. Report absolute peak RSS next to RSS delta, model bytes, and environment metadata.
 - Logical forward-MAC and update-write counters are self-reported, exclude overhead, and are not physically equivalent across stacks (E4/E6). They are supporting descriptors, not physical compute or energy.
-- Capability parity must pass before resource ratios are interpreted; missing or unmeasured axes yield `incomplete`, never `pass`. No candidate architecture or frontier-relevant capability has been tested under the Cycle 3 gate yet.
+- Capability parity must pass before resource ratios are interpreted; missing or unmeasured axes yield `incomplete`, never `pass`. The only candidate tested under the Cycle 3 harness so far is H08 RHEM, a narrow exact-codeword synthetic mechanism: it survives the Stage 1 screen rule but fails the strict 80% gate, and no frontier-relevant capability has been tested under the gate.
 
-## Cycle 3 Stage 1 limits (H05/H07 screens)
+## Cycle 3 Stage 1 limits (H05/H07/H08 screens)
 
 - H05 dense baselines failed the unseen role–filler split (test pairs disjoint from train), so parity is weak and the task is a toy proxy; the candidate also failed the pre-registered inference-timing rule.
-- H07 PREC was a one-pass gated readout with a small pre-registered tuning grid; it matched GRU but not MLP. Windows `process_time()` has ~15.6 ms granularity, so sub-15 ms inference CPU is noisy/zero; wall time and energy caveats apply. Neither candidate survived; no language/compiler claim.
+- H07 PREC was a one-pass gated readout with a small pre-registered tuning grid; it matched GRU but not MLP.
+- H08 RHEM is engineered for PREC-1's exact 4-of-64 codewords and decodes them by exact packed-key lookup; it is not a general classifier/reasoner, has no noisy/partial-input handling yet, and its phase/holographic mechanism overlaps known HRR/VSA/phase-coding prior art. The codebook-aware dense baseline is fairer than raw MLP but grid-limited (~0.975 F1). RHEM survives the Stage 1 rule on the synthetic task but still fails the strict 80% gate on inference wall (ratio 0.454), parameters/model bytes (0.407), and quantized inference CPU; energy is unmeasured. It is a narrow mechanism signal requiring Stage 2 scaling, noisy-input, and varied-task tests before any general claim.
+- Windows `process_time()` has ~15.6 ms granularity, so sub-15 ms inference CPU is noisy/zero; wall time and energy caveats apply. No language/compiler claim is made.
 
 ## Novelty and interpretation
 

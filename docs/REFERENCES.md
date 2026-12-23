@@ -22,6 +22,10 @@ Identifiers below were returned or verified through the research MCP servers (ar
 10. Kanerva, P. (2009). *Hyperdimensional Computing: An Introduction to Computing in Distributed Representation with High-Dimensional Random Vectors.* Cognitive Computation 1(2), 139–159. DOI 10.1007/s12559-009-9009-8.
 11. Kleyko, D., et al. (2022). *A Survey on Hyperdimensional Computing aka Vector Symbolic Architectures, Part I.* ACM Computing Surveys 55, 1–40. DOI 10.1145/3538531.
 12. Kleyko, D., et al. (2023). *A Survey on Hyperdimensional Computing aka Vector Symbolic Architectures, Part II.* ACM Computing Surveys. DOI 10.1145/3558000.
+12a. Kelly, M. A., et al. (2013). *Encoding structure in holographic reduced representations.* DOI 10.1037/a0030301. (Verified via OpenAlex.)
+12b. Schlegel, K., et al. (2021). *A comparison of vector symbolic architectures.* Artificial Intelligence Review. DOI 10.1007/s10462-021-10110-3. arXiv:2001.11797.
+12c. Ganesan, A., et al. (2021). *Learning with Holographic Reduced Representations.* arXiv:2109.02157. DOI 10.48550/arxiv.2109.02157.
+12d. Saklakov, D. V. (2025). *Phase-Coded Memory and Morphological Resonance: A Next-Generation Retrieval-Augmented Generator Architecture.* arXiv:2511.11848. DOI 10.48550/arxiv.2511.11848. (Preprint; phase-coded memory context only.)
 
 ## Predictive coding, local learning, and surprise gating
 

@@ -10,15 +10,16 @@ It tests one narrow principle: **precision-gated predictive associative computat
 
 ## Current cycle (post-v0.4.0) — Cycle 3: 80% less of everything at matched capability
 
-After the negative E4–E6 bounded falsification cycle, the program pivots away from scaling PG-PAN and opens **Cycle 3** under a stricter target: at matched or greater capability, a candidate architecture should use **≤20% of a tuned conventional baseline on every measured resource axis** (≥80% reduction across the board), with a new language/compiler/hardware mapping if that is what it takes. This is a target and pre-registered plan, not a result: no candidate has been tested yet.
+After the negative E4–E6 bounded falsification cycle, the program pivots away from scaling PG-PAN and opens **Cycle 3** under a stricter target: at matched or greater capability, a candidate architecture should use **≤20% of a tuned conventional baseline on every measured resource axis** (≥80% reduction across the board), with a new language/compiler/hardware mapping if that is what it takes.
 
 - Pre-registered plan and gate rules: [`docs/CYCLE3_PLAN.md`](docs/CYCLE3_PLAN.md)
 - Resource-complete harness: `src/freefall_origin/resources.py` (wall/CPU time, sampled RSS, logical counters, unmeasured-axis reasons, and gate evaluation)
 - Stage 0 baseline calibration: [`docs/RESULTS.md`](docs/RESULTS.md), `results/r0_resource_profile.json`
-- Stage 1 H05/H07 screens (both killed; no survivor): [`docs/STAGE1_RESULTS.md`](docs/STAGE1_RESULTS.md)
+- Stage 1 results: [`docs/STAGE1_RESULTS.md`](docs/STAGE1_RESULTS.md). H05 RVSEE and H07 PREC were killed. **H08 RHEM** (`docs/STAGE1_PROTOCOL_H08.md`, fresh held-out seeds 711–715) is a **narrow synthetic-task Stage 1 survivor**: fixed phase-interference memory with sparse WTA readout, no training scenes, F1/PA **1.000** vs codebook-aware dense MLP-64 **0.9749** and raw MLP-64 **0.8755**, 12,288 model bytes, 1.636 µs/sample, 68 MB peak RSS. It still **fails the strict 80% gate** on inference wall (ratio 0.454), inference CPU (quantized), parameters/model bytes (0.407); energy is unmeasured. No general/intelligence claim; next is Stage 2 scaling/noisy-input/varied-task testing.
 
 ```powershell
 python experiments/run_resource_profile.py   # R0 calibration of existing E6 baselines
+python experiments/run_h08_rhem.py           # H08 RHEM Stage 1 screen (fresh held-out 711-715)
 ```
 
 ## Latest fairness result — E4 (held-out seeds, n = 5)
@@ -105,7 +106,7 @@ Total runtime on a laptop CPU is a few minutes. All seeds and hyperparameters ar
 - **Stable:** data generator, metrics, PG-PAN learner, baseline scripts, stress-test generators, natural-task script, experiment outputs, and the E4–E6 negative findings in this repository.
 - **Experimental:** the gate threshold rule and its write-saving/recovery effects relative to ungated local learning across synthetic shifts.
 - **Not demonstrated:** an accuracy, sample-efficiency, wall-clock, write, energy, or hardware advantage over tuned dense backpropagation; non-additive composition, vision, language, speech, reinforcement learning, or any claim of general intelligence.
-- **Open questions / next steps:** Stage 1 H05/H07 screens both failed their pre-registered checks (RVSEE toy retrieval worked but failed the inference-timing rule/toy-proxy caveat; PREC failed capability parity). Next: design a revised, pre-registered screen with a fairer compositional baseline or a stronger PREC readout before any scaling/language work.
+- **Open questions / next steps:** H08 RHEM is the first Stage 1 survivor (narrow exact-codeword PREC-1 signal: F1/PA 1.000, 12 kB, 0 training scenes, 1.636 µs/sample) but still fails the strict 80% gate on inference/model-size axes and has no noisy-input or scaling evidence yet. Next: Stage 2 scaling (≥3 sizes/dimensions, multiple seeds), noisy/partial-codeword robustness, and varied tasks against tuned baselines before any language/compiler or frontier work.
 
 ## Citation
 

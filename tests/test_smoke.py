@@ -150,6 +150,20 @@ def test_prec_reservoir_and_readout_shapes():
     assert counts["readout_forward_macs"] == 32 * 64 * 133
 
 
+def test_rhem_exact_recall_and_model_bytes():
+    from freefall_origin.prec import make_prec_task
+    from freefall_origin.rhem import fit_rhem, predict_rhem, rhem_resource_counts
+    task = make_prec_task(0, n_train=32, n_test=16)
+    model = fit_rhem(task, 0)
+    z = predict_rhem(model, task["test"]["events"], task["test"]["query"])
+    assert z.shape == (16, 64)
+    m = binary_metrics(z, task["test"]["Y"])
+    assert m["f1"] > 0.999 and m["pattern_acc"] == 1.0
+    rc = rhem_resource_counts(model, task)
+    assert rc["parameters"] == 3072 and rc["model_bytes"] == 12288
+    assert rc["training_examples"] == 0 and rc["training_data_bytes"] == 0
+
+
 def test_metric_perfect_prediction():
     y = np.zeros((2, 5), dtype=np.float32)
     y[0, [0, 2]] = 1
