@@ -164,6 +164,41 @@ def test_rhem_exact_recall_and_model_bytes():
     assert rc["training_examples"] == 0 and rc["training_data_bytes"] == 0
 
 
+def test_rhem2_field_recall_equivalence_and_bytes():
+    from freefall_origin.rhem2 import (make_prec2_task, fit_rhem2, rhem2_field_scores,
+                                        predict_rhem2, rhem2_resource_counts)
+    task = make_prec2_task(30, C=12, D=64, S=4, T=4, n_events=4, n_train=32, n_test=16)
+    model = fit_rhem2(task, 30)
+    z = predict_rhem2(model, task["test"]["events"], task["test"]["query"])
+    m = binary_metrics(z, task["test"]["Y"])
+    assert z.shape == (16, 64) and m["f1"] > 0.999 and m["pattern_acc"] == 1.0
+    rc = rhem2_resource_counts(model, task)
+    assert rc["parameters"] == 1792 and rc["model_bytes"] == 7168
+    assert rc["training_examples"] == 0 and rc["training_data_bytes"] == 0
+    W, Cc = model["W"], model["C"]
+    K = np.einsum("tqj,sj,cj->tqsc", W, Cc, Cc, optimize=True)
+    scores = rhem2_field_scores(model, task["test"]["events"], task["test"]["query"])
+    clean = task["test"]["clean_events"]
+    ev_syms = np.einsum("ntd,sd->nts", clean, Cc).argmax(axis=2)
+    ref = np.zeros_like(scores)
+    for i in range(len(clean)):
+        q = int(task["test"]["query"][i].argmax())
+        for t in range(clean.shape[1]):
+            if clean[i, t].sum() > 0:
+                ref[i] += K[t, q, ev_syms[i, t], :]
+    assert np.allclose(scores, ref, atol=1e-3)
+
+
+def test_rhem2_noise_and_irregular_slots():
+    from freefall_origin.rhem2 import make_prec2_task, fit_rhem2, predict_rhem2
+    task = make_prec2_task(30, C=12, D=64, S=4, T=8, n_events=4,
+                           noise={"mode": "erase", "p": 0.25}, n_train=32, n_test=16)
+    model = fit_rhem2(task, 30)
+    z = predict_rhem2(model, task["test"]["events"], task["test"]["query"])
+    assert z.shape == (16, 64) and np.isfinite(z).all()
+    assert binary_metrics(z, task["test"]["Y"])["f1"] > 0.8
+
+
 def test_metric_perfect_prediction():
     y = np.zeros((2, 5), dtype=np.float32)
     y[0, [0, 2]] = 1

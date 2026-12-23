@@ -1,0 +1,16 @@
+# FFL v0.1 example: H08 Stage 2 RHEM-F (field-readout phase memory).
+# Stage 2 declared shapes for S0; held-out task uses N=400 test trials.
+shapes = {"B": 4, "T": 4, "C": 12, "D": 64, "N": 400}
+params = ["codebook"]
+codebook: f32[C, D]
+W: f32[T, T, D]
+
+# theta ~ Uniform(0, 2*pi) with rng seed; W[t,q,j] = mean_b cos(theta[b,t,j]-theta[b,q,j])
+def synth_W(seed: i64) -> f32[T, T, D]:
+    return phase_kernel(seed, B, T, D)
+
+# field_j(q) = sum_t W[t,q,j]*x_t[j]; scores = field @ codebook^T; WTA hard +/-8 spike logits
+def predict(events: f32[N, T, D], query: f32[N, T], W: f32[T, T, D], codebook: f32[C, D]) -> f32[N, D]:
+    field = field_recall(W, events, query)
+    scores = matmul(field, transpose(codebook))
+    return wta_logits(scores, codebook, gain=16.0, offset=8.0)
