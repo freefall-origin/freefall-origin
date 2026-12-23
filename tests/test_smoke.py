@@ -303,3 +303,92 @@ def test_h13_baseline_shapes_tiny():
     assert np.isfinite(hb.gen_reference_ce("gen_mlp", gm, task, shortest))
     gl = hb.GenLookup().fit(gen_train)
     assert len(gl.predict(task)) == 336
+
+
+def test_h14_causalworld_shapes_and_oracle():
+    import math
+    from freefall_origin import causalworld as cw
+    assert cw.SEEDS_DEV == [50, 51, 52]
+    assert cw.SEEDS_HELD == [741, 742, 743, 744, 745]
+    assert len(cw.ALL_SPLIT_NAMES) == 8
+    tr = cw.make_train(50)
+    assert tr["samples"].shape == (48, 4000, 5)
+    assert tr["queries"]["n_queries"] == 480
+    assert np.max(np.abs(tr["queries"]["targets"].sum(axis=1) - 1.0)) < 1e-9
+    sizes = {
+        "seen_graphs": 480, "unseen_graphs": 320, "deep_chains": 320,
+        "unseen_queries": 640, "confounded": 320, "renamed_unseen": 320,
+        "gen_unseen": 320, "gen_renamed": 320,
+    }
+    for name, size in sizes.items():
+        te = cw.make_eval_split(name, 50, train_task=tr)
+        assert te["n_queries"] == size, (name, te["n_queries"])
+        assert te["targets"].shape == (size, 32)
+        assert np.max(np.abs(te["targets"].sum(axis=1) - 1.0)) < 1e-9
+        active = (te["interventions"] >= 0).sum(axis=1)
+        if name == "unseen_queries":
+            assert np.all(active == 2)
+        elif name not in ("seen_graphs",):
+            assert np.all(active == 1)
+    assert cw.feature_flat(tr["queries"]).shape == (480, 75)
+    assert cw.feature_seq(tr["queries"]).shape == (480, 6, 13)
+    assert math.ceil(480 / 256) == 2
+
+
+def test_h14_lcc_fit_predict_and_ablations():
+    from freefall_origin import causalworld as cw, lcc
+    tr = cw.make_train(50)
+    model, info = lcc.fit_lcc(tr)
+    assert info["parameters"] == 22 and info["model_bytes"] == 176
+    assert info["training_examples"] == 192000
+    assert info["logical_update_writes"] == 960022
+    rc = lcc.resource_counts(model)
+    assert rc["logical_forward_macs"] == 0 and rc["model_bytes"] == 176
+    for name in cw.EXEC_SPLIT_NAMES:
+        te = cw.make_eval_split(name, 50, train_task=tr)
+        pred = lcc.predict_lcc(model, te)
+        met = lcc.dist_metrics(pred, te["targets"])
+        assert pred.shape == (te["n_queries"], 32)
+        assert np.allclose(pred.sum(axis=1), 1.0, atol=1e-9)
+        assert met["dist_acc"] >= 0.95, (name, met)
+    ug = cw.make_eval_split("unseen_graphs", 50, train_task=tr)
+    cf = cw.make_eval_split("confounded", 50, train_task=tr)
+    unit = lcc.unit_deletion_ablation(model, ug)
+    assert unit["mean_drop"] >= 0.20 and unit["n_types_drop_ge_0.10"] >= 5
+    comp = lcc.composition_off_ablation(model, ug)
+    assert comp["dist_acc_drop"] >= 0.30
+    cond = lcc.conditioning_ablation(model, cf)
+    assert cond["mean_tv_increase"] >= 0.05 and cond["dist_acc_drop"] >= 0.10
+    gen = cw.make_eval_split("gen_unseen", 50, train_task=tr)
+    q = lcc.predict_lcc(model, gen)
+    assert lcc.validity_rate(q, gen["targets"], 50) >= 0.80
+
+
+def test_h14_baselines_fit_and_predict_smoke():
+    import math
+    from freefall_origin import causalworld as cw, lcc, h14_baselines as hb
+    tr = cw.make_train(50)
+    te = cw.make_eval_split("seen_graphs", 50, train_task=tr)
+    steps_per_epoch = math.ceil(len(tr["queries"]["types"]) / hb.DENSE_BATCH)
+    cfgs = {
+        "dense_mlp": {"hidden": 32, "lr": 0.003, "epochs": 2},
+        "dense_gru": {"hidden": 32, "lr": 0.003, "epochs": 2},
+        "tiny_transformer": {"d_model": 32, "lr": 0.003, "epochs": 2},
+    }
+    for kind, cfg in cfgs.items():
+        model, info = hb.fit_baseline(kind, tr, cfg, 50)
+        pred = hb.predict_baseline(kind, model, te)
+        assert pred.shape == (480, 32)
+        assert np.allclose(pred.sum(axis=1), 1.0, atol=1e-6)
+        assert info["params"] > 0 and info["steps"] == 2 * steps_per_epoch
+        counts = hb.logical_counts(kind, info, tr, te)
+        assert counts["logical_forward_macs"] > 0
+        assert counts["logical_update_writes"] == info["steps"] * info["params"] * 3
+    for kind in hb.MEMORIZERS:
+        model, info = hb.fit_baseline(kind, tr, {}, 50)
+        pred = hb.predict_baseline(kind, model, te)
+        assert pred.shape == (480, 32)
+        if kind == "lookup_exact":
+            assert lcc.dist_metrics(pred, te["targets"])["dist_acc"] == 1.0
+        counts = hb.logical_counts(kind, info, tr, te)
+        assert counts["logical_forward_macs"] == 0
