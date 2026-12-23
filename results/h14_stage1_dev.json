@@ -1,0 +1,761 @@
+{
+  "experiment": "H14_LCC_stage1_dev",
+  "protocol": "docs/STAGE1_PROTOCOL_H14.md",
+  "protocol_commit": "8a262b7d8de6590977e8697306422ddf267481c1",
+  "seeds_dev": [
+    50,
+    51,
+    52
+  ],
+  "candidate_dev_sanity": {
+    "50": {
+      "seen_graphs": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.0031317692706134483,
+        "max_tv": 0.0058739171869314375
+      },
+      "unseen_graphs": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.0031477453628788897,
+        "max_tv": 0.005977618128366139
+      },
+      "deep_chains": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.0025925386661366837,
+        "max_tv": 0.003526936749126312
+      },
+      "unseen_queries": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.002658275770623362,
+        "max_tv": 0.005718060006758051
+      },
+      "confounded": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.0032582389369243264,
+        "max_tv": 0.005258084971527103
+      },
+      "renamed_unseen": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.00333279977257176,
+        "max_tv": 0.008535881648715857
+      },
+      "gen_unseen": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.0031221885762123106,
+        "max_tv": 0.005977618128366063,
+        "validity_rate": 0.9669921875
+      },
+      "gen_renamed": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.003217516032618653,
+        "max_tv": 0.0063336020387392295,
+        "validity_rate": 0.96767578125
+      }
+    },
+    "51": {
+      "seen_graphs": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.002374260654268162,
+        "max_tv": 0.006436998512718615
+      },
+      "unseen_graphs": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.0025510462430778343,
+        "max_tv": 0.005844840214142329
+      },
+      "deep_chains": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.0018255196527553852,
+        "max_tv": 0.003264010233843815
+      },
+      "unseen_queries": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.0019589260524242496,
+        "max_tv": 0.005974415983031089
+      },
+      "confounded": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.002730375475594616,
+        "max_tv": 0.006118220116400995
+      },
+      "renamed_unseen": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.002547073910622014,
+        "max_tv": 0.008666075968919176
+      },
+      "gen_unseen": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.002702024745177939,
+        "max_tv": 0.00946629816344578,
+        "validity_rate": 0.96611328125
+      },
+      "gen_renamed": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.002750778096366748,
+        "max_tv": 0.0086660759689192,
+        "validity_rate": 0.9677734375
+      }
+    },
+    "52": {
+      "seen_graphs": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.00228509143045788,
+        "max_tv": 0.007632976820184019
+      },
+      "unseen_graphs": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.002696079097372342,
+        "max_tv": 0.010684277594047682
+      },
+      "deep_chains": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.0018103389794277512,
+        "max_tv": 0.0028346596360543782
+      },
+      "unseen_queries": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.0020194671349578275,
+        "max_tv": 0.007228602691841659
+      },
+      "confounded": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.0026656360262700823,
+        "max_tv": 0.006437691496479533
+      },
+      "renamed_unseen": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.002415151347484595,
+        "max_tv": 0.006582879427229356
+      },
+      "gen_unseen": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.002467492940076048,
+        "max_tv": 0.008156290481331827,
+        "validity_rate": 0.966845703125
+      },
+      "gen_renamed": {
+        "dist_acc": 1.0,
+        "mean_tv": 0.0029417146450160863,
+        "max_tv": 0.007183655161833706,
+        "validity_rate": 0.969140625
+      }
+    }
+  },
+  "ablation_dev": {
+    "unit_deletion": {
+      "per_type_mean_drop": {
+        "root_low": 0.61875,
+        "root_high": 0.5333333333333333,
+        "copy": 0.5750000000000001,
+        "not": 0.5020833333333333,
+        "and": 0.23958333333333334,
+        "or": 0.3145833333333333,
+        "xor": 0.32083333333333336,
+        "nand": 0.22916666666666666
+      },
+      "mean_drop": 0.41666666666666674,
+      "n_types_drop_ge_0.10": 8,
+      "gate": {
+        "mean_drop_min": 0.2,
+        "types_min": 5,
+        "type_drop_min": 0.1,
+        "passed": true
+      }
+    },
+    "composition_off": {
+      "mean_dist_acc_drop": 0.9979166666666667,
+      "gate": {
+        "min": 0.3,
+        "passed": true
+      }
+    },
+    "conditioning": {
+      "mean_tv_increase": 0.23402090707939324,
+      "mean_dist_acc_drop": 0.5864583333333333,
+      "gate": {
+        "tv_increase_min": 0.05,
+        "dist_acc_drop_min": 0.1,
+        "passed": true
+      }
+    },
+    "all_passed": true
+  },
+  "grid": {
+    "dense_mlp": [
+      {
+        "config": {
+          "hidden": 32,
+          "lr": 0.001,
+          "epochs": 100
+        },
+        "mean_exec_dist_acc": 0.0,
+        "mean_exec_tv": 0.6401199417531025,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.6961621898922384,
+        "mean_seen_dist_acc": 0.0,
+        "params": 4544,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.6936800989652161,
+          0.7058379468966525,
+          0.6889685238148466
+        ]
+      },
+      {
+        "config": {
+          "hidden": 32,
+          "lr": 0.001,
+          "epochs": 300
+        },
+        "mean_exec_dist_acc": 0.00034722222222222224,
+        "mean_exec_tv": 0.610625035693071,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7057715795728993,
+        "mean_seen_dist_acc": 0.0020833333333333333,
+        "params": 4544,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.6959269697565731,
+          0.7169472405880184,
+          0.7044405283741062
+        ]
+      },
+      {
+        "config": {
+          "hidden": 32,
+          "lr": 0.003,
+          "epochs": 100
+        },
+        "mean_exec_dist_acc": 0.0,
+        "mean_exec_tv": 0.6100189686332533,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7027903668293697,
+        "mean_seen_dist_acc": 0.0,
+        "params": 4544,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.6874855410565293,
+          0.7153488695117319,
+          0.705536689919848
+        ]
+      },
+      {
+        "config": {
+          "hidden": 32,
+          "lr": 0.003,
+          "epochs": 300
+        },
+        "mean_exec_dist_acc": 0.003211805555555556,
+        "mean_exec_tv": 0.6180890810059348,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7189804579959906,
+        "mean_seen_dist_acc": 0.01875,
+        "params": 4544,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.7183149688814148,
+          0.7233399243775255,
+          0.7152864807290313
+        ]
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "lr": 0.001,
+          "epochs": 100
+        },
+        "mean_exec_dist_acc": 0.0,
+        "mean_exec_tv": 0.6017683483974817,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.6778034881952912,
+        "mean_seen_dist_acc": 0.0,
+        "params": 11104,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.6698560300512961,
+          0.6950079180322299,
+          0.6685465165023474
+        ]
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "lr": 0.001,
+          "epochs": 300
+        },
+        "mean_exec_dist_acc": 0.002980324074074074,
+        "mean_exec_tv": 0.5926199368235887,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.6832945469763346,
+        "mean_seen_dist_acc": 0.01736111111111111,
+        "params": 11104,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.6774687080604933,
+          0.6990101787456441,
+          0.6734047541228665
+        ]
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "lr": 0.003,
+          "epochs": 100
+        },
+        "mean_exec_dist_acc": 0.0016782407407407406,
+        "mean_exec_tv": 0.591563367872515,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.6838743111790105,
+        "mean_seen_dist_acc": 0.009027777777777779,
+        "params": 11104,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.6719185269252199,
+          0.7008615682498766,
+          0.6788428383619352
+        ]
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "lr": 0.003,
+          "epochs": 300
+        },
+        "mean_exec_dist_acc": 0.033825231481481484,
+        "mean_exec_tv": 0.5987073350186374,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.6948736218347994,
+        "mean_seen_dist_acc": 0.20138888888888892,
+        "params": 11104,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.6797208225766851,
+          0.7220728634245059,
+          0.6828271795032068
+        ]
+      }
+    ],
+    "dense_gru": [
+      {
+        "config": {
+          "hidden": 32,
+          "lr": 0.001,
+          "epochs": 100
+        },
+        "mean_exec_dist_acc": 0.0,
+        "mean_exec_tv": 0.7205997654496488,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7384022049942743,
+        "mean_seen_dist_acc": 0.0,
+        "params": 5568,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.7171140909567446,
+          0.7590657362010943,
+          0.7390267878249842
+        ]
+      },
+      {
+        "config": {
+          "hidden": 32,
+          "lr": 0.001,
+          "epochs": 300
+        },
+        "mean_exec_dist_acc": 0.0,
+        "mean_exec_tv": 0.6370880060548811,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7061473119524925,
+        "mean_seen_dist_acc": 0.0,
+        "params": 5568,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.6821024085834428,
+          0.738130222852928,
+          0.698209304421107
+        ]
+      },
+      {
+        "config": {
+          "hidden": 32,
+          "lr": 0.003,
+          "epochs": 100
+        },
+        "mean_exec_dist_acc": 0.0,
+        "mean_exec_tv": 0.6380921616214411,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7145888672124961,
+        "mean_seen_dist_acc": 0.0,
+        "params": 5568,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.6923653412460739,
+          0.7437086178100134,
+          0.7076926425814012
+        ]
+      },
+      {
+        "config": {
+          "hidden": 32,
+          "lr": 0.003,
+          "epochs": 300
+        },
+        "mean_exec_dist_acc": 0.0025462962962962965,
+        "mean_exec_tv": 0.6307990516456378,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7349743315062541,
+        "mean_seen_dist_acc": 0.015277777777777779,
+        "params": 5568,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.7220257399756601,
+          0.7710873006884111,
+          0.7118099538546911
+        ]
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "lr": 0.001,
+          "epochs": 100
+        },
+        "mean_exec_dist_acc": 0.0,
+        "mean_exec_tv": 0.6756910418486144,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7166432467472189,
+        "mean_seen_dist_acc": 0.0,
+        "params": 17248,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.6999000522725243,
+          0.738877024774581,
+          0.7111526631945516
+        ]
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "lr": 0.001,
+          "epochs": 300
+        },
+        "mean_exec_dist_acc": 0.0002314814814814815,
+        "mean_exec_tv": 0.613949557869326,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7064093756376199,
+        "mean_seen_dist_acc": 0.001388888888888889,
+        "params": 17248,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.6963016859471562,
+          0.7326191147129519,
+          0.6903073262527515
+        ]
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "lr": 0.003,
+          "epochs": 100
+        },
+        "mean_exec_dist_acc": 0.0002025462962962963,
+        "mean_exec_tv": 0.6124144308012258,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7006198995077463,
+        "mean_seen_dist_acc": 0.0006944444444444445,
+        "params": 17248,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.6833106672086348,
+          0.7313844827864071,
+          0.6871645485281971
+        ]
+      },
+      {
+        "config": {
+          "hidden": 64,
+          "lr": 0.003,
+          "epochs": 300
+        },
+        "mean_exec_dist_acc": 0.08446180555555555,
+        "mean_exec_tv": 0.609203468735742,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7262198752667613,
+        "mean_seen_dist_acc": 0.50625,
+        "params": 17248,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.70726898477063,
+          0.7576306996800988,
+          0.7137599413495554
+        ]
+      }
+    ],
+    "tiny_transformer": [
+      {
+        "config": {
+          "d_model": 32,
+          "lr": 0.001,
+          "epochs": 100
+        },
+        "mean_exec_dist_acc": 0.0,
+        "mean_exec_tv": 0.7063625941942901,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7345833470821882,
+        "mean_seen_dist_acc": 0.0,
+        "params": 10240,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.6799151446835827,
+          0.7648441008448613,
+          0.7589907957181208
+        ]
+      },
+      {
+        "config": {
+          "d_model": 32,
+          "lr": 0.001,
+          "epochs": 300
+        },
+        "mean_exec_dist_acc": 0.0005787037037037038,
+        "mean_exec_tv": 0.6336275148298514,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7163501018533477,
+        "mean_seen_dist_acc": 0.003472222222222222,
+        "params": 10240,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.6956508073462075,
+          0.7365370177298065,
+          0.7168624804840291
+        ]
+      },
+      {
+        "config": {
+          "d_model": 32,
+          "lr": 0.003,
+          "epochs": 100
+        },
+        "mean_exec_dist_acc": 0.00034722222222222224,
+        "mean_exec_tv": 0.6347976677155703,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7141186431730189,
+        "mean_seen_dist_acc": 0.0020833333333333333,
+        "params": 10240,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.6772421014751668,
+          0.73779213004634,
+          0.7273216979975501
+        ]
+      },
+      {
+        "config": {
+          "d_model": 32,
+          "lr": 0.003,
+          "epochs": 300
+        },
+        "mean_exec_dist_acc": 0.006944444444444444,
+        "mean_exec_tv": 0.623670593319537,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7383557529591762,
+        "mean_seen_dist_acc": 0.041666666666666664,
+        "params": 10240,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.7001932400078708,
+          0.7544552421161131,
+          0.7604187767535444
+        ]
+      },
+      {
+        "config": {
+          "d_model": 64,
+          "lr": 0.001,
+          "epochs": 100
+        },
+        "mean_exec_dist_acc": 0.0,
+        "mean_exec_tv": 0.6401966235485544,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7132297421432017,
+        "mean_seen_dist_acc": 0.0,
+        "params": 36832,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.7068964464968459,
+          0.7364494076268743,
+          0.696343372305885
+        ]
+      },
+      {
+        "config": {
+          "d_model": 64,
+          "lr": 0.001,
+          "epochs": 300
+        },
+        "mean_exec_dist_acc": 0.011111111111111112,
+        "mean_exec_tv": 0.6203476286114706,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7288944105521882,
+        "mean_seen_dist_acc": 0.06666666666666667,
+        "params": 36832,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.7341815846394961,
+          0.730115316361113,
+          0.7223863306559555
+        ]
+      },
+      {
+        "config": {
+          "d_model": 64,
+          "lr": 0.003,
+          "epochs": 100
+        },
+        "mean_exec_dist_acc": 0.0024305555555555556,
+        "mean_exec_tv": 0.6237300900195231,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7202778009888599,
+        "mean_seen_dist_acc": 0.014583333333333332,
+        "params": 36832,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.6963719686106804,
+          0.7520747359547573,
+          0.7123866984011418
+        ]
+      },
+      {
+        "config": {
+          "d_model": 64,
+          "lr": 0.003,
+          "epochs": 300
+        },
+        "mean_exec_dist_acc": 0.02685185185185185,
+        "mean_exec_tv": 0.6136971690289169,
+        "mean_unseen_dist_acc": 0.0,
+        "mean_unseen_tv": 0.7227690026772065,
+        "mean_seen_dist_acc": 0.1611111111111111,
+        "params": 36832,
+        "per_seed_unseen_dist_acc": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "per_seed_unseen_tv": [
+          0.7109943353660576,
+          0.7469693029114902,
+          0.7103433697540714
+        ]
+      }
+    ]
+  },
+  "selections": {
+    "dense_mlp": {
+      "hidden": 64,
+      "lr": 0.003,
+      "epochs": 300
+    },
+    "dense_gru": {
+      "hidden": 64,
+      "lr": 0.003,
+      "epochs": 300
+    },
+    "tiny_transformer": {
+      "d_model": 64,
+      "lr": 0.003,
+      "epochs": 300
+    }
+  },
+  "note": "Dev-only tuning sanity (seeds 50-52); not a held-out capability result. Dense config selected by highest dev mean dist_acc over the 6 EXEC splits, tie-break lower dev mean TV, then fewer epochs/smaller width. Selections frozen before held-out 741-745."
+}

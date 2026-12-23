@@ -184,19 +184,24 @@ def dev_tune():
     for kind in DENSE_FAMILIES:
         rows = []
         for cfg in grid[kind]:
-            ug_acc, ug_tv, seen_acc = [], [], []
+            ex_acc, ex_tv, ug_acc, ug_tv, seen_acc = [], [], [], [], []
             last_info: dict[str, Any] | None = None
             for s in SEEDS_DEV:
                 train, splits = bundles[s]
                 model, info = hb.fit_baseline(kind, train, cfg, s)
                 last_info = info
-                p_ug = hb.predict_baseline(kind, model, splits["unseen_graphs"])
-                p_seen = hb.predict_baseline(kind, model, splits["seen_graphs"])
-                m_ug = lcc.dist_metrics(p_ug, splits["unseen_graphs"]["targets"], TV_TOL)
-                m_seen = lcc.dist_metrics(p_seen, splits["seen_graphs"]["targets"], TV_TOL)
-                ug_acc.append(m_ug["dist_acc"]); ug_tv.append(m_ug["mean_tv"]); seen_acc.append(m_seen["dist_acc"])
+                for split in EXEC_SPLITS:
+                    p = hb.predict_baseline(kind, model, splits[split])
+                    met = lcc.dist_metrics(p, splits[split]["targets"], TV_TOL)
+                    ex_acc.append(met["dist_acc"]); ex_tv.append(met["mean_tv"])
+                    if split == "unseen_graphs":
+                        ug_acc.append(met["dist_acc"]); ug_tv.append(met["mean_tv"])
+                    elif split == "seen_graphs":
+                        seen_acc.append(met["dist_acc"])
             row = {
                 "config": cfg,
+                "mean_exec_dist_acc": float(np.mean(ex_acc)),
+                "mean_exec_tv": float(np.mean(ex_tv)),
                 "mean_unseen_dist_acc": float(np.mean(ug_acc)),
                 "mean_unseen_tv": float(np.mean(ug_tv)),
                 "mean_seen_dist_acc": float(np.mean(seen_acc)),
@@ -205,13 +210,13 @@ def dev_tune():
                 "per_seed_unseen_tv": ug_tv,
             }
             rows.append(row)
-            print(f"dev grid {kind:16s} {cfg}: unseen_acc={row['mean_unseen_dist_acc']:.4f} "
-                  f"unseen_tv={row['mean_unseen_tv']:.4f} seen_acc={row['mean_seen_dist_acc']:.4f}", flush=True)
+            print(f"dev grid {kind:16s} {cfg}: exec_acc={row['mean_exec_dist_acc']:.4f} "
+                  f"exec_tv={row['mean_exec_tv']:.4f} seen_acc={row['mean_seen_dist_acc']:.4f}", flush=True)
         best = max(
             rows,
             key=lambda r: (
-                round(r["mean_unseen_dist_acc"], 9),
-                -r["mean_unseen_tv"],
+                round(r["mean_exec_dist_acc"], 9),
+                -r["mean_exec_tv"],
                 -r["config"]["epochs"],
                 -int(r["config"].get("hidden", r["config"].get("d_model", 0))),
             ),
@@ -229,7 +234,7 @@ def dev_tune():
         "ablation_dev": _ablation_summary(ablation_records),
         "grid": grid_rows,
         "selections": selections,
-        "note": "Dev-only tuning sanity (seeds 50-52); not a held-out capability result. Selections frozen before held-out 741-745.",
+        "note": "Dev-only tuning sanity (seeds 50-52); not a held-out capability result. Dense config selected by highest dev mean dist_acc over the 6 EXEC splits, tie-break lower dev mean TV, then fewer epochs/smaller width. Selections frozen before held-out 741-745.",
     }
     out = ROOT / "results" / "h14_stage1_dev.json"
     out.write_text(json.dumps(payload, indent=2), encoding="utf-8")

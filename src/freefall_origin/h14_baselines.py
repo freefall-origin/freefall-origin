@@ -14,7 +14,7 @@ from .causalworld import (
     N_STATES, N_TYPES, N_VARS, feature_flat, feature_seq,
 )
 
-DENSE_BATCH = 256
+DENSE_BATCH = 128
 DENSE_THREADS = 1
 TORCH_SEED_BASE = 9_250_000
 DENSE_FAMILIES = ["dense_mlp", "dense_gru", "tiny_transformer"]
