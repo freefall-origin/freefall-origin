@@ -158,6 +158,166 @@ def evaluate_model(model: nn.Module, data: dict[str, Any],
     }
 
 
+@torch.no_grad()
+def greedy_exact_accuracy(model: nn.Module, data: dict[str, Any],
+                          batch_size: int = 128) -> float:
+    """Greedy-decode exact accuracy (no loss); used by unit-deletion ablations."""
+    model.eval()
+    src_np = data["src"]
+    tgt_np = data["tgt"]
+    n = len(src_np)
+    exact_ok = 0
+    for start in range(0, n, batch_size):
+        sl = slice(start, min(start + batch_size, n))
+        src = torch.from_numpy(src_np[sl]).long()
+        tgt = torch.from_numpy(tgt_np[sl]).long()
+        memory = model.encode(src)
+        pad_mask = src.eq(PAD)
+        ys = torch.full((src.size(0), 1), BOS, dtype=torch.long)
+        max_new = int(tgt.size(1))
+        finished = torch.zeros(src.size(0), dtype=torch.bool)
+        for _ in range(max_new):
+            out = model.decode(memory, ys, pad_mask)
+            nxt = out[:, -1, :].argmax(dim=-1)
+            ys = torch.cat([ys, nxt.unsqueeze(1)], dim=1)
+            finished |= nxt.eq(EOS)
+            if bool(finished.all()):
+                break
+        for i in range(src.size(0)):
+            pred_ids = ys[i, 1:].tolist()
+            gold_ids = tgt[i].tolist()
+            if EOS in pred_ids:
+                pred_ids = pred_ids[: pred_ids.index(EOS)]
+            gold = gold_ids[: gold_ids.index(EOS)] if EOS in gold_ids else [
+                g for g in gold_ids if g != PAD]
+            if pred_ids == gold:
+                exact_ok += 1
+    return float(exact_ok / max(n, 1))
+
+
+@torch.no_grad()
+def collect_encoder_representations(model: nn.Module, data: dict[str, Any],
+                                    batch_size: int = 128) -> np.ndarray:
+    """Pooled encoder representation per example: mean over non-pad tokens."""
+    model.eval()
+    src_np = data["src"]
+    out = []
+    for start in range(0, len(src_np), batch_size):
+        src = torch.from_numpy(src_np[start:start + batch_size]).long()
+        memory = model.encode(src)
+        if memory.dim() == 3:
+            mask = src.ne(PAD).unsqueeze(-1).to(memory.dtype)
+            pooled = (memory * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1.0)
+        elif memory.dim() == 2:
+            pooled = memory
+        else:
+            raise ValueError(f"unexpected encoder shape {tuple(memory.shape)}")
+        out.append(pooled.cpu().numpy())
+    return np.concatenate(out, axis=0)
+
+
+def linear_probe_accuracy(train_x: np.ndarray, train_y: np.ndarray,
+                          eval_x: np.ndarray, eval_y: np.ndarray, *,
+                          ridge: float = 1.0) -> dict[str, Any]:
+    """Standardized linear ridge probe; fit on train, score on eval.
+
+    Closed-form NumPy ridge classifier (no sklearn dependency): one-hot
+    regression with an unpenalized bias; prediction is argmax of linear scores.
+    """
+    train_y = np.asarray(train_y, dtype=np.int64)
+    eval_y = np.asarray(eval_y, dtype=np.int64)
+    classes = np.unique(train_y)
+    out: dict[str, Any] = {
+        "accuracy": None, "coverage": 0.0, "n_train": int(len(train_y)),
+        "n_eval": int(len(eval_y)), "n_classes": int(len(classes)),
+        "n_eval_used": 0, "probe_type": "ridge_linear", "ridge": float(ridge),
+    }
+    if len(classes) < 2:
+        return out
+    eval_mask = np.isin(eval_y, classes)
+    if not bool(eval_mask.any()):
+        return out
+    train_x = np.asarray(train_x, dtype=np.float64)
+    eval_x = np.asarray(eval_x, dtype=np.float64)
+    mu = train_x.mean(axis=0)
+    sd = train_x.std(axis=0)
+    sd = np.where(sd < 1e-8, 1.0, sd)
+    xtr = (train_x - mu) / sd
+    xev = (eval_x[eval_mask] - mu) / sd
+    a_tr = np.concatenate([xtr, np.ones((len(xtr), 1))], axis=1)
+    a_ev = np.concatenate([xev, np.ones((len(xev), 1))], axis=1)
+    y_onehot = np.zeros((len(xtr), len(classes)), dtype=np.float64)
+    for j, c in enumerate(classes):
+        y_onehot[train_y == c, j] = 1.0
+    reg = np.eye(a_tr.shape[1]) * float(ridge)
+    reg[-1, -1] = 0.0
+    w = np.linalg.solve(a_tr.T @ a_tr + reg, a_tr.T @ y_onehot)
+    pred = classes[np.argmax(a_ev @ w, axis=1)]
+    out.update({
+        "accuracy": float((pred == eval_y[eval_mask]).mean()),
+        "coverage": float(eval_mask.mean()),
+        "n_eval_used": int(eval_mask.sum()),
+    })
+    return out
+
+
+def _unit_probe_target(model: nn.Module) -> tuple[nn.Module, str]:
+    if isinstance(model, Seq2SeqMLP):
+        return model.net[0], "mlp_hidden"
+    if isinstance(model, Seq2SeqTransformer):
+        return model.enc.layers[0].linear1, "encoder_ff"
+    raise TypeError(f"unsupported model type {type(model)!r}")
+
+
+def unit_deletion_ablation(model: nn.Module, data: dict[str, Any],
+                           batch_size: int = 128,
+                           max_units: int | None = None) -> dict[str, Any]:
+    """Zero each hidden unit in the MLP hidden layer / encoder FF layer in turn."""
+    layer, kind = _unit_probe_target(model)
+    n_units = int(layer.out_features)
+    n_test = n_units if max_units is None else min(n_units, int(max_units))
+    base = greedy_exact_accuracy(model, data, batch_size)
+    drops: list[float] = []
+    state: dict[str, int | None] = {"unit": None}
+
+    def hook(module: nn.Module, inputs: Any, output: torch.Tensor) -> torch.Tensor:
+        del module, inputs
+        idx = state["unit"]
+        if idx is None:
+            return output
+        y = output.clone()
+        if y.dim() == 3:
+            y[..., idx] = 0.0
+        elif y.dim() == 2:
+            y[:, idx] = 0.0
+        else:
+            raise ValueError(f"unexpected hook output shape {tuple(y.shape)}")
+        return y
+
+    handle = layer.register_forward_hook(hook)
+    try:
+        for i in range(n_test):
+            state["unit"] = i
+            acc = greedy_exact_accuracy(model, data, batch_size)
+            drops.append(float(base - acc))
+        state["unit"] = None
+    finally:
+        state["unit"] = None
+        handle.remove()
+    arr = np.asarray(drops, dtype=float)
+    top = np.argsort(-arr)[:5]
+    return {
+        "unit_kind": kind, "layer_out_features": n_units,
+        "n_units_tested": n_test, "baseline_exact_acc": float(base),
+        "mean_drop": float(arr.mean()), "max_drop": float(arr.max()),
+        "min_drop": float(arr.min()),
+        "n_units_drop_gt_0": int((arr > 0.0).sum()),
+        "n_units_drop_ge_0.05": int((arr >= 0.05).sum()),
+        "top_units": [{"unit": int(i), "drop": float(arr[i])} for i in top],
+        "informative": bool(base >= 0.50),
+    }
+
+
 def train_fcll_model(kind: str, train_data: dict[str, Any],
                      eval_sets: dict[str, dict[str, Any]], cfg: dict[str, Any],
                      seed: int) -> tuple[nn.Module, dict[str, Any]]:

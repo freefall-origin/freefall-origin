@@ -1,0 +1,13 @@
+[dev] std/tiny_transformer/seed60: wall=9.50s seen_auc=0.799 eval={'seen': 0.922, 'near': 0.156, 'extrap': 0.109, 'renamed': 0.938} probe={'seen': 0.922, 'near': 0.5, 'extrap': 0.641, 'renamed': 0.906}
+[dev] std/tiny_transformer/seed61: wall=13.63s seen_auc=0.852 eval={'seen': 0.906, 'near': 0.188, 'extrap': 0.047, 'renamed': 0.875} probe={'seen': 0.922, 'near': 0.734, 'extrap': 0.438, 'renamed': 0.906}
+[dev] std/tiny_transformer/seed62: wall=14.59s seen_auc=0.785 eval={'seen': 0.891, 'near': 0.125, 'extrap': 0.016, 'renamed': 0.891} probe={'seen': 0.938, 'near': 0.594, 'extrap': 0.531, 'renamed': 0.953}
+[dev] std/dense_mlp/seed60: wall=3.22s seen_auc=0.758 eval={'seen': 0.812, 'near': 0.156, 'extrap': 0.047, 'renamed': 0.812} probe={'seen': 0.844, 'near': 0.562, 'extrap': 0.531, 'renamed': 0.844}
+[dev] std/dense_mlp/seed61: wall=3.04s seen_auc=0.818 eval={'seen': 0.859, 'near': 0.188, 'extrap': 0.016, 'renamed': 0.781} probe={'seen': 0.891, 'near': 0.734, 'extrap': 0.594, 'renamed': 0.891}
+[dev] std/dense_mlp/seed62: wall=2.93s seen_auc=0.777 eval={'seen': 0.844, 'near': 0.141, 'extrap': 0.062, 'renamed': 0.844} probe={'seen': 0.844, 'near': 0.594, 'extrap': 0.578, 'renamed': 0.891}
+[dev] cover/tiny_transformer/seed60: wall=14.48s seen_auc=0.718 eval={'seen': 0.875, 'near': 0.391, 'extrap': 0.172, 'renamed': 0.891} probe={'seen': 0.953, 'near': 0.641, 'extrap': 0.656, 'renamed': 0.906}
+[dev] cover/tiny_transformer/seed61: wall=12.12s seen_auc=0.757 eval={'seen': 0.812, 'near': 0.266, 'extrap': 0.156, 'renamed': 0.844} probe={'seen': 0.906, 'near': 0.766, 'extrap': 0.609, 'renamed': 0.891}
+[dev] cover/tiny_transformer/seed62: wall=11.41s seen_auc=0.684 eval={'seen': 0.812, 'near': 0.25, 'extrap': 0.156, 'renamed': 0.844} probe={'seen': 0.859, 'near': 0.609, 'extrap': 0.531, 'renamed': 0.891}
+[dev] cover/dense_mlp/seed60: wall=3.43s seen_auc=0.701 eval={'seen': 0.797, 'near': 0.344, 'extrap': 0.125, 'renamed': 0.75} probe={'seen': 0.906, 'near': 0.656, 'extrap': 0.609, 'renamed': 0.906}
+[dev] cover/dense_mlp/seed61: wall=3.38s seen_auc=0.770 eval={'seen': 0.875, 'near': 0.359, 'extrap': 0.156, 'renamed': 0.812} probe={'seen': 0.859, 'near': 0.719, 'extrap': 0.578, 'renamed': 0.859}
+[dev] cover/dense_mlp/seed62: wall=4.15s seen_auc=0.701 eval={'seen': 0.797, 'near': 0.266, 'extrap': 0.109, 'renamed': 0.797} probe={'seen': 0.859, 'near': 0.656, 'extrap': 0.578, 'renamed': 0.906}
+wrote C:\OB-yove\YOVE\FreeFall Origin\freefall-origin\results\fcll_stage1_dev.json in 168.5s

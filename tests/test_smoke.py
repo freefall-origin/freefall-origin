@@ -464,3 +464,42 @@ def test_fcll_baselines_smoke():
             assert np.isfinite(met["loss"])
         assert fb.steps_to_threshold(info["history"], "eval", 0.0) == 0
         assert fb.steps_to_threshold(info["history"], "eval", 2.0) is None
+
+
+def test_fcll_diagnostics_probe_and_unit_ablation():
+    from freefall_origin import fcll, fcll_baselines as fb
+    tr = fcll.make_rule_induction_data(60, "train", n_episodes=16, k_demos=2)
+    ev = {
+        "eval": fcll.make_rule_induction_data(60, "eval", n_episodes=8, k_demos=2),
+        fcll.HELD_RULE_SPLIT: fcll.make_rule_induction_data(
+            60, fcll.HELD_RULE_SPLIT, n_episodes=8, k_demos=2),
+    }
+    cfg = {
+        "epochs": 2, "batch_size": 8, "lr": 0.01, "d_model": 8, "nhead": 2,
+        "ff": 8, "layers": 1, "hidden": 8, "max_len": 64, "threads": 1,
+    }
+    for kind in fb.MODEL_KINDS:
+        model, _ = fb.train_fcll_model(kind, tr, {"eval": ev["eval"]}, cfg, 60)
+        base = fb.greedy_exact_accuracy(model, ev["eval"])
+        full = fb.evaluate_model(model, ev["eval"])
+        assert np.isclose(base, full["exact_acc"])
+        xtr = fb.collect_encoder_representations(model, tr)
+        xev = fb.collect_encoder_representations(model, ev["eval"])
+        assert xtr.shape == (16, 8) and xev.shape == (8, 8)
+        probe = fb.linear_probe_accuracy(xtr, tr["tgt"][:, 0], xev, ev["eval"]["tgt"][:, 0])
+        assert probe["accuracy"] is None or 0.0 <= probe["accuracy"] <= 1.0
+        assert 0.0 <= probe["coverage"] <= 1.0
+        abl = fb.unit_deletion_ablation(model, ev["eval"], max_units=4)
+        assert abl["n_units_tested"] == 4 and abl["layer_out_features"] == 8
+        assert abl["unit_kind"] in {"mlp_hidden", "encoder_ff"}
+        assert -1.0 <= abl["mean_drop"] <= 1.0 and 0.0 <= abl["max_drop"] <= 1.0
+        assert fb.greedy_exact_accuracy(model, ev["eval"]) == base
+
+
+def test_fcll_command_extrap_depth_data():
+    from freefall_origin import fcll
+    d = fcll.make_command_data(60, "extrap_depth", n_examples=16, depths=(5,))
+    assert d["src"].shape[0] == 16 and set(d["depths"]) == {5}
+    assert d["tgt"].shape[1] >= 2 and np.all((d["tgt"] == fcll.EOS).any(axis=1))
+    again = fcll.make_command_data(60, "extrap_depth", n_examples=16, depths=(5,))
+    assert np.array_equal(d["src"], again["src"]) and np.array_equal(d["tgt"], again["tgt"])

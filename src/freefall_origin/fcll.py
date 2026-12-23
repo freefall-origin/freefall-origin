@@ -256,7 +256,8 @@ def _sample_command_expr(rng: np.random.Generator, depth: int, words: list[str],
 def make_command_data(seed: int, split: str = "train", n_examples: int = 512,
                       depths: tuple[int, ...] = (0, 1, 2), renamed: bool = False,
                       offset: int = 0) -> dict[str, Any]:
-    split_offsets = {"train": 0, "seen_depth": 1, "unseen_depth": 2, "renamed_words": 3}
+    split_offsets = {"train": 0, "seen_depth": 1, "unseen_depth": 2, "renamed_words": 3,
+                     "extrap_depth": 4}
     rng = np.random.default_rng(BASE_COMMAND + int(seed) * 100 + split_offsets.get(split, 9) + offset)
     vocab = command_vocab()
     words = list(COMMAND_WORDS)
