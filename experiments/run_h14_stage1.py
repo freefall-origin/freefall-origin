@@ -513,7 +513,10 @@ def heldout_run():
         for axis in PHYSICAL_AXES:
             physical[axis] = ratios_robust_timing.get(axis) if axis in TIMING_AXES else ratios_mean.get(axis)
         big = any(v is not None and v <= (1.0 / 1.5) + 1e-12 for v in physical.values())
-        cap_ok = bool(parity[split]["passed"])
+        if split in GEN_SPLITS:
+            cap_ok = bool(gen[split]["passed"])
+        else:
+            cap_ok = bool(parity[split]["passed"])
         base_vec = {axis: (bs["resources"][axis]["mean"] if bs["resources"][axis] else None) for axis in RESOURCE_AXES}
         cand_vec = {axis: (cs["resources"][axis]["mean"] if cs["resources"][axis] else None) for axis in RESOURCE_AXES}
         cand_vec["unmeasured_reasons"] = {
