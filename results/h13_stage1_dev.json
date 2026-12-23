@@ -1,0 +1,4206 @@
+{
+  "experiment": "H13_GCPC_stage1_dev_tuning",
+  "protocol": "docs/STAGE1_PROTOCOL_H13.md",
+  "protocol_commit": "3e35fe1a46219ebd6b1ef50171dc80859e891b57",
+  "implementation_commit": "27d8c6f2129f2ef801f86a871913d7494f19855b",
+  "seeds_dev": [
+    40,
+    41,
+    42
+  ],
+  "dev_selection_rule": "highest mean dev primary metric; tie-break lower mean dev CE (EXEC: CE on dev Y; GEN: teacher-forced CE of oracle-shortest reference program)",
+  "candidate_dev_records": [
+    {
+      "seed": 40,
+      "exec": {
+        "seen_primitives": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "seen_pairs": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "unseen_pairs": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "triples": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "length4": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "length5": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "renamed_unseen_pairs": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        }
+      },
+      "gen": {
+        "gen_unseen": {
+          "n": 336,
+          "validity_rate": 1.0,
+          "novelty_rate": 1.0,
+          "mean_generated_length": 2.9285714285714284,
+          "exact_shortest_rate": 1.0,
+          "n_valid": 336,
+          "n_novel": 336,
+          "reference_ce": null
+        },
+        "gen_renamed": {
+          "n": 336,
+          "validity_rate": 1.0,
+          "novelty_rate": 1.0,
+          "mean_generated_length": 2.9285714285714284,
+          "exact_shortest_rate": 1.0,
+          "n_valid": 336,
+          "n_novel": 336,
+          "reference_ce": null
+        }
+      },
+      "ablations": {
+        "unit_deletion": {
+          "per_op": [
+            {
+              "op": 0,
+              "n_probes": 448,
+              "full_acc": 1.0,
+              "ablated_acc": 0.12946428571428573,
+              "drop": 0.8705357142857143
+            },
+            {
+              "op": 1,
+              "n_probes": 368,
+              "full_acc": 1.0,
+              "ablated_acc": 0.03260869565217391,
+              "drop": 0.967391304347826
+            },
+            {
+              "op": 2,
+              "n_probes": 464,
+              "full_acc": 1.0,
+              "ablated_acc": 0.11422413793103449,
+              "drop": 0.8857758620689655
+            },
+            {
+              "op": 3,
+              "n_probes": 448,
+              "full_acc": 1.0,
+              "ablated_acc": 0.21428571428571427,
+              "drop": 0.7857142857142857
+            },
+            {
+              "op": 4,
+              "n_probes": 416,
+              "full_acc": 1.0,
+              "ablated_acc": 0.06490384615384616,
+              "drop": 0.9350961538461539
+            },
+            {
+              "op": 5,
+              "n_probes": 448,
+              "full_acc": 1.0,
+              "ablated_acc": 0.046875,
+              "drop": 0.953125
+            }
+          ],
+          "mean_drop": 0.899606386710491,
+          "n_ge_0.10": 6,
+          "gate_mean_ge_0.20": true,
+          "gate_5of6_ge_0.10": true,
+          "gate_pass": true
+        },
+        "no_growth": {
+          "full_acc": 1.0,
+          "no_growth_acc": 0.8958333333333334,
+          "drop": 0.10416666666666663,
+          "gate_drop_ge_0.10": true
+        },
+        "composition_off": {
+          "full_acc": 1.0,
+          "composition_off_acc": 0.06076388888888889,
+          "drop": 0.9392361111111112,
+          "gate_drop_ge_0.30": true
+        },
+        "all_gates_pass": true
+      },
+      "unit_fit": {
+        "splits": [
+          null,
+          null,
+          null,
+          null,
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "vote_increments": 7922,
+        "stored_entries": 36
+      },
+      "exec_counts": {
+        "logical_forward_macs": 0.0,
+        "logical_update_writes": 7958,
+        "parameters": 36,
+        "model_bytes": 36,
+        "training_examples": 1536,
+        "training_data_bytes": 172032
+      },
+      "gen_counts": {
+        "logical_forward_macs": 0.0,
+        "logical_update_writes": 681,
+        "parameters": 168,
+        "model_bytes": 168,
+        "training_examples": 576,
+        "training_data_bytes": 64512
+      }
+    },
+    {
+      "seed": 41,
+      "exec": {
+        "seen_primitives": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "seen_pairs": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "unseen_pairs": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "triples": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "length4": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "length5": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "renamed_unseen_pairs": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        }
+      },
+      "gen": {
+        "gen_unseen": {
+          "n": 336,
+          "validity_rate": 1.0,
+          "novelty_rate": 1.0,
+          "mean_generated_length": 2.9285714285714284,
+          "exact_shortest_rate": 1.0,
+          "n_valid": 336,
+          "n_novel": 336,
+          "reference_ce": null
+        },
+        "gen_renamed": {
+          "n": 336,
+          "validity_rate": 1.0,
+          "novelty_rate": 1.0,
+          "mean_generated_length": 2.9285714285714284,
+          "exact_shortest_rate": 1.0,
+          "n_valid": 336,
+          "n_novel": 336,
+          "reference_ce": null
+        }
+      },
+      "ablations": {
+        "unit_deletion": {
+          "per_op": [
+            {
+              "op": 0,
+              "n_probes": 480,
+              "full_acc": 1.0,
+              "ablated_acc": 0.14583333333333334,
+              "drop": 0.8541666666666666
+            },
+            {
+              "op": 1,
+              "n_probes": 416,
+              "full_acc": 1.0,
+              "ablated_acc": 0.06971153846153846,
+              "drop": 0.9302884615384616
+            },
+            {
+              "op": 2,
+              "n_probes": 400,
+              "full_acc": 1.0,
+              "ablated_acc": 0.14,
+              "drop": 0.86
+            },
+            {
+              "op": 3,
+              "n_probes": 432,
+              "full_acc": 1.0,
+              "ablated_acc": 0.3773148148148148,
+              "drop": 0.6226851851851851
+            },
+            {
+              "op": 4,
+              "n_probes": 432,
+              "full_acc": 1.0,
+              "ablated_acc": 0.08564814814814815,
+              "drop": 0.9143518518518519
+            },
+            {
+              "op": 5,
+              "n_probes": 432,
+              "full_acc": 1.0,
+              "ablated_acc": 0.023148148148148147,
+              "drop": 0.9768518518518519
+            }
+          ],
+          "mean_drop": 0.8597240028490029,
+          "n_ge_0.10": 6,
+          "gate_mean_ge_0.20": true,
+          "gate_5of6_ge_0.10": true,
+          "gate_pass": true
+        },
+        "no_growth": {
+          "full_acc": 1.0,
+          "no_growth_acc": 0.8975694444444444,
+          "drop": 0.10243055555555558,
+          "gate_drop_ge_0.10": true
+        },
+        "composition_off": {
+          "full_acc": 1.0,
+          "composition_off_acc": 0.09027777777777778,
+          "drop": 0.9097222222222222,
+          "gate_drop_ge_0.30": true
+        },
+        "all_gates_pass": true
+      },
+      "unit_fit": {
+        "splits": [
+          null,
+          null,
+          null,
+          null,
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "vote_increments": 8162,
+        "stored_entries": 36
+      },
+      "exec_counts": {
+        "logical_forward_macs": 0.0,
+        "logical_update_writes": 8198,
+        "parameters": 36,
+        "model_bytes": 36,
+        "training_examples": 1536,
+        "training_data_bytes": 172032
+      },
+      "gen_counts": {
+        "logical_forward_macs": 0.0,
+        "logical_update_writes": 681,
+        "parameters": 168,
+        "model_bytes": 168,
+        "training_examples": 576,
+        "training_data_bytes": 64512
+      }
+    },
+    {
+      "seed": 42,
+      "exec": {
+        "seen_primitives": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "seen_pairs": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "unseen_pairs": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "triples": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "length4": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "length5": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        },
+        "renamed_unseen_pairs": {
+          "exact_acc": 1.0,
+          "per_token_acc": 1.0
+        }
+      },
+      "gen": {
+        "gen_unseen": {
+          "n": 336,
+          "validity_rate": 1.0,
+          "novelty_rate": 1.0,
+          "mean_generated_length": 2.9285714285714284,
+          "exact_shortest_rate": 1.0,
+          "n_valid": 336,
+          "n_novel": 336,
+          "reference_ce": null
+        },
+        "gen_renamed": {
+          "n": 336,
+          "validity_rate": 1.0,
+          "novelty_rate": 1.0,
+          "mean_generated_length": 2.9285714285714284,
+          "exact_shortest_rate": 1.0,
+          "n_valid": 336,
+          "n_novel": 336,
+          "reference_ce": null
+        }
+      },
+      "ablations": {
+        "unit_deletion": {
+          "per_op": [
+            {
+              "op": 0,
+              "n_probes": 448,
+              "full_acc": 1.0,
+              "ablated_acc": 0.12723214285714285,
+              "drop": 0.8727678571428572
+            },
+            {
+              "op": 1,
+              "n_probes": 384,
+              "full_acc": 1.0,
+              "ablated_acc": 0.036458333333333336,
+              "drop": 0.9635416666666666
+            },
+            {
+              "op": 2,
+              "n_probes": 464,
+              "full_acc": 1.0,
+              "ablated_acc": 0.12284482758620689,
+              "drop": 0.8771551724137931
+            },
+            {
+              "op": 3,
+              "n_probes": 416,
+              "full_acc": 1.0,
+              "ablated_acc": 0.3125,
+              "drop": 0.6875
+            },
+            {
+              "op": 4,
+              "n_probes": 448,
+              "full_acc": 1.0,
+              "ablated_acc": 0.07142857142857142,
+              "drop": 0.9285714285714286
+            },
+            {
+              "op": 5,
+              "n_probes": 496,
+              "full_acc": 1.0,
+              "ablated_acc": 0.03225806451612903,
+              "drop": 0.967741935483871
+            }
+          ],
+          "mean_drop": 0.8828796767131027,
+          "n_ge_0.10": 6,
+          "gate_mean_ge_0.20": true,
+          "gate_5of6_ge_0.10": true,
+          "gate_pass": true
+        },
+        "no_growth": {
+          "full_acc": 1.0,
+          "no_growth_acc": 0.8871527777777778,
+          "drop": 0.11284722222222221,
+          "gate_drop_ge_0.10": true
+        },
+        "composition_off": {
+          "full_acc": 1.0,
+          "composition_off_acc": 0.0798611111111111,
+          "drop": 0.9201388888888888,
+          "gate_drop_ge_0.30": true
+        },
+        "all_gates_pass": true
+      },
+      "unit_fit": {
+        "splits": [
+          null,
+          null,
+          null,
+          null,
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "vote_increments": 7928,
+        "stored_entries": 36
+      },
+      "exec_counts": {
+        "logical_forward_macs": 0.0,
+        "logical_update_writes": 7964,
+        "parameters": 36,
+        "model_bytes": 36,
+        "training_examples": 1536,
+        "training_data_bytes": 172032
+      },
+      "gen_counts": {
+        "logical_forward_macs": 0.0,
+        "logical_update_writes": 681,
+        "parameters": 168,
+        "model_bytes": 168,
+        "training_examples": 576,
+        "training_data_bytes": 64512
+      }
+    }
+  ],
+  "memorizer_dev": {
+    "exec": {
+      "40": {
+        "lookup_exact": {
+          "seen_primitives": {
+            "exact_acc": 0.23958333333333334,
+            "per_token_acc": 0.4075520833333333
+          },
+          "seen_pairs": {
+            "exact_acc": 0.203125,
+            "per_token_acc": 0.4058159722222222
+          },
+          "unseen_pairs": {
+            "exact_acc": 0.005208333333333333,
+            "per_token_acc": 0.2456597222222222
+          },
+          "triples": {
+            "exact_acc": 0.003472222222222222,
+            "per_token_acc": 0.24739583333333334
+          },
+          "length4": {
+            "exact_acc": 0.0,
+            "per_token_acc": 0.22265625
+          },
+          "length5": {
+            "exact_acc": 0.0026041666666666665,
+            "per_token_acc": 0.240234375
+          },
+          "renamed_unseen_pairs": {
+            "exact_acc": 0.001736111111111111,
+            "per_token_acc": 0.2361111111111111
+          }
+        },
+        "knn1": {
+          "seen_primitives": {
+            "exact_acc": 0.3125,
+            "per_token_acc": 0.7552083333333334
+          },
+          "seen_pairs": {
+            "exact_acc": 0.2881944444444444,
+            "per_token_acc": 0.6536458333333334
+          },
+          "unseen_pairs": {
+            "exact_acc": 0.24479166666666666,
+            "per_token_acc": 0.5060763888888888
+          },
+          "triples": {
+            "exact_acc": 0.09027777777777778,
+            "per_token_acc": 0.375
+          },
+          "length4": {
+            "exact_acc": 0.11979166666666667,
+            "per_token_acc": 0.4466145833333333
+          },
+          "length5": {
+            "exact_acc": 0.13020833333333334,
+            "per_token_acc": 0.38671875
+          },
+          "renamed_unseen_pairs": {
+            "exact_acc": 0.21354166666666666,
+            "per_token_acc": 0.4869791666666667
+          }
+        }
+      },
+      "41": {
+        "lookup_exact": {
+          "seen_primitives": {
+            "exact_acc": 0.203125,
+            "per_token_acc": 0.3958333333333333
+          },
+          "seen_pairs": {
+            "exact_acc": 0.2152777777777778,
+            "per_token_acc": 0.4058159722222222
+          },
+          "unseen_pairs": {
+            "exact_acc": 0.005208333333333333,
+            "per_token_acc": 0.2591145833333333
+          },
+          "triples": {
+            "exact_acc": 0.006944444444444444,
+            "per_token_acc": 0.22569444444444445
+          },
+          "length4": {
+            "exact_acc": 0.0026041666666666665,
+            "per_token_acc": 0.24739583333333334
+          },
+          "length5": {
+            "exact_acc": 0.0026041666666666665,
+            "per_token_acc": 0.2506510416666667
+          },
+          "renamed_unseen_pairs": {
+            "exact_acc": 0.001736111111111111,
+            "per_token_acc": 0.2400173611111111
+          }
+        },
+        "knn1": {
+          "seen_primitives": {
+            "exact_acc": 0.3177083333333333,
+            "per_token_acc": 0.7408854166666666
+          },
+          "seen_pairs": {
+            "exact_acc": 0.3055555555555556,
+            "per_token_acc": 0.6640625
+          },
+          "unseen_pairs": {
+            "exact_acc": 0.20833333333333334,
+            "per_token_acc": 0.4752604166666667
+          },
+          "triples": {
+            "exact_acc": 0.11458333333333333,
+            "per_token_acc": 0.3975694444444444
+          },
+          "length4": {
+            "exact_acc": 0.109375,
+            "per_token_acc": 0.4427083333333333
+          },
+          "length5": {
+            "exact_acc": 0.10416666666666667,
+            "per_token_acc": 0.400390625
+          },
+          "renamed_unseen_pairs": {
+            "exact_acc": 0.2152777777777778,
+            "per_token_acc": 0.4839409722222222
+          }
+        }
+      },
+      "42": {
+        "lookup_exact": {
+          "seen_primitives": {
+            "exact_acc": 0.2916666666666667,
+            "per_token_acc": 0.46484375
+          },
+          "seen_pairs": {
+            "exact_acc": 0.24305555555555555,
+            "per_token_acc": 0.4296875
+          },
+          "unseen_pairs": {
+            "exact_acc": 0.005208333333333333,
+            "per_token_acc": 0.2543402777777778
+          },
+          "triples": {
+            "exact_acc": 0.001736111111111111,
+            "per_token_acc": 0.2586805555555556
+          },
+          "length4": {
+            "exact_acc": 0.0078125,
+            "per_token_acc": 0.2591145833333333
+          },
+          "length5": {
+            "exact_acc": 0.005208333333333333,
+            "per_token_acc": 0.2578125
+          },
+          "renamed_unseen_pairs": {
+            "exact_acc": 0.006944444444444444,
+            "per_token_acc": 0.2521701388888889
+          }
+        },
+        "knn1": {
+          "seen_primitives": {
+            "exact_acc": 0.3854166666666667,
+            "per_token_acc": 0.7864583333333334
+          },
+          "seen_pairs": {
+            "exact_acc": 0.3090277777777778,
+            "per_token_acc": 0.6610243055555556
+          },
+          "unseen_pairs": {
+            "exact_acc": 0.2517361111111111,
+            "per_token_acc": 0.5230034722222222
+          },
+          "triples": {
+            "exact_acc": 0.08159722222222222,
+            "per_token_acc": 0.3567708333333333
+          },
+          "length4": {
+            "exact_acc": 0.1328125,
+            "per_token_acc": 0.4615885416666667
+          },
+          "length5": {
+            "exact_acc": 0.13802083333333334,
+            "per_token_acc": 0.41015625
+          },
+          "renamed_unseen_pairs": {
+            "exact_acc": 0.2604166666666667,
+            "per_token_acc": 0.5078125
+          }
+        }
+      }
+    },
+    "gen": {
+      "40": {
+        "gen_lookup": {
+          "gen_unseen": {
+            "n": 336,
+            "validity_rate": 0.0,
+            "novelty_rate": 0.0,
+            "mean_generated_length": 1.0,
+            "exact_shortest_rate": 0.0,
+            "n_valid": 0,
+            "n_novel": 0
+          },
+          "gen_renamed": {
+            "n": 336,
+            "validity_rate": 0.0,
+            "novelty_rate": 0.0,
+            "mean_generated_length": 1.0,
+            "exact_shortest_rate": 0.0,
+            "n_valid": 0,
+            "n_novel": 0
+          }
+        },
+        "gen_knn": {
+          "gen_unseen": {
+            "n": 336,
+            "validity_rate": 0.0,
+            "novelty_rate": 0.0,
+            "mean_generated_length": 1.1428571428571428,
+            "exact_shortest_rate": 0.0,
+            "n_valid": 0,
+            "n_novel": 0
+          },
+          "gen_renamed": {
+            "n": 336,
+            "validity_rate": 0.0,
+            "novelty_rate": 0.0,
+            "mean_generated_length": 1.1428571428571428,
+            "exact_shortest_rate": 0.0,
+            "n_valid": 0,
+            "n_novel": 0
+          }
+        }
+      },
+      "41": {
+        "gen_lookup": {
+          "gen_unseen": {
+            "n": 336,
+            "validity_rate": 0.0,
+            "novelty_rate": 0.0,
+            "mean_generated_length": 1.0,
+            "exact_shortest_rate": 0.0,
+            "n_valid": 0,
+            "n_novel": 0
+          },
+          "gen_renamed": {
+            "n": 336,
+            "validity_rate": 0.0,
+            "novelty_rate": 0.0,
+            "mean_generated_length": 1.0,
+            "exact_shortest_rate": 0.0,
+            "n_valid": 0,
+            "n_novel": 0
+          }
+        },
+        "gen_knn": {
+          "gen_unseen": {
+            "n": 336,
+            "validity_rate": 0.0,
+            "novelty_rate": 0.0,
+            "mean_generated_length": 1.1428571428571428,
+            "exact_shortest_rate": 0.0,
+            "n_valid": 0,
+            "n_novel": 0
+          },
+          "gen_renamed": {
+            "n": 336,
+            "validity_rate": 0.0,
+            "novelty_rate": 0.0,
+            "mean_generated_length": 1.1428571428571428,
+            "exact_shortest_rate": 0.0,
+            "n_valid": 0,
+            "n_novel": 0
+          }
+        }
+      },
+      "42": {
+        "gen_lookup": {
+          "gen_unseen": {
+            "n": 336,
+            "validity_rate": 0.0,
+            "novelty_rate": 0.0,
+            "mean_generated_length": 1.0,
+            "exact_shortest_rate": 0.0,
+            "n_valid": 0,
+            "n_novel": 0
+          },
+          "gen_renamed": {
+            "n": 336,
+            "validity_rate": 0.0,
+            "novelty_rate": 0.0,
+            "mean_generated_length": 1.0,
+            "exact_shortest_rate": 0.0,
+            "n_valid": 0,
+            "n_novel": 0
+          }
+        },
+        "gen_knn": {
+          "gen_unseen": {
+            "n": 336,
+            "validity_rate": 0.0,
+            "novelty_rate": 0.0,
+            "mean_generated_length": 1.1428571428571428,
+            "exact_shortest_rate": 0.0,
+            "n_valid": 0,
+            "n_novel": 0
+          },
+          "gen_renamed": {
+            "n": 336,
+            "validity_rate": 0.0,
+            "novelty_rate": 0.0,
+            "mean_generated_length": 1.1428571428571428,
+            "exact_shortest_rate": 0.0,
+            "n_valid": 0,
+            "n_novel": 0
+          }
+        }
+      }
+    }
+  },
+  "exec_grid_rows": [
+    {
+      "family": "dense_mlp",
+      "config_index": 0,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.23090277777777776,
+      "sd_exact_acc": 0.06213725752837944,
+      "mean_per_token_acc": 0.6905381944444443,
+      "mean_ce": 0.7572092016537985,
+      "sd_ce": 0.09091627094791901
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 0,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.31539351851851855,
+      "sd_exact_acc": 0.012559337045260813,
+      "mean_per_token_acc": 0.6961805555555555,
+      "mean_ce": 0.6242661277453104,
+      "sd_ce": 0.010881121167762646
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 0,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.22569444444444442,
+      "sd_exact_acc": 0.010842010413886102,
+      "mean_per_token_acc": 0.6358506944444443,
+      "mean_ce": 0.7666497230529785,
+      "sd_ce": 0.015782508597008887
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 0,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.031828703703703706,
+      "sd_exact_acc": 0.011559597427915612,
+      "mean_per_token_acc": 0.32913773148148145,
+      "mean_ce": 1.9904659986495972,
+      "sd_ce": 0.08071181730148194
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 0,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.11979166666666667,
+      "sd_exact_acc": 0.0068899773725640346,
+      "mean_per_token_acc": 0.5407986111111112,
+      "mean_ce": 1.0369483629862468,
+      "sd_ce": 0.03265895760920435
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 0,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.04340277777777778,
+      "sd_exact_acc": 0.007517581630073254,
+      "mean_per_token_acc": 0.3504774305555556,
+      "mean_ce": 1.8011633952458699,
+      "sd_ce": 0.12715032037098706
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 0,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.22743055555555555,
+      "sd_exact_acc": 0.018042195912175808,
+      "mean_per_token_acc": 0.6396122685185186,
+      "mean_ce": 0.7740838527679443,
+      "sd_ce": 0.03034266525872449
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 1,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.4774305555555555,
+      "sd_exact_acc": 0.08355006538552752,
+      "mean_per_token_acc": 0.78125,
+      "mean_ce": 0.5482390224933624,
+      "sd_ce": 0.09719276385950167
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 1,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.5133101851851851,
+      "sd_exact_acc": 0.023571078535204053,
+      "mean_per_token_acc": 0.7964409722222223,
+      "mean_ce": 0.4708449641863505,
+      "sd_ce": 0.023689830828996276
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 1,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.3333333333333333,
+      "sd_exact_acc": 0.02842136379122377,
+      "mean_per_token_acc": 0.7122395833333334,
+      "mean_ce": 0.6869335174560547,
+      "sd_ce": 0.03516972138153154
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 1,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.04282407407407407,
+      "sd_exact_acc": 0.006097021847715704,
+      "mean_per_token_acc": 0.3098958333333333,
+      "mean_ce": 2.589367469151815,
+      "sd_ce": 0.10070279030367275
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 1,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.15017361111111108,
+      "sd_exact_acc": 0.001503516326014645,
+      "mean_per_token_acc": 0.5325520833333334,
+      "mean_ce": 1.259596586227417,
+      "sd_ce": 0.04148174808412858
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 1,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.04079861111111111,
+      "sd_exact_acc": 0.012846049120615226,
+      "mean_per_token_acc": 0.32573784722222227,
+      "mean_ce": 2.3528188864390054,
+      "sd_ce": 0.13696102006709066
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 1,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.30497685185185186,
+      "sd_exact_acc": 0.016500668321045457,
+      "mean_per_token_acc": 0.6993634259259259,
+      "mean_ce": 0.7124070723851522,
+      "sd_ce": 0.025284321429049728
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 2,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.5399305555555555,
+      "sd_exact_acc": 0.07904550304050147,
+      "mean_per_token_acc": 0.8315972222222222,
+      "mean_ce": 0.44381383061408997,
+      "sd_ce": 0.06955418951121126
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 2,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.5734953703703703,
+      "sd_exact_acc": 0.039065714888281686,
+      "mean_per_token_acc": 0.8297164351851851,
+      "mean_ce": 0.41487083832422894,
+      "sd_ce": 0.04675987927418023
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 2,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.3767361111111111,
+      "sd_exact_acc": 0.04553776752987501,
+      "mean_per_token_acc": 0.7287326388888888,
+      "mean_ce": 0.7561743060747782,
+      "sd_ce": 0.11425114387272406
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 2,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.04340277777777777,
+      "sd_exact_acc": 0.015911721163041112,
+      "mean_per_token_acc": 0.3068576388888889,
+      "mean_ce": 3.211556911468506,
+      "sd_ce": 0.18656459077659568
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 2,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.16493055555555555,
+      "sd_exact_acc": 0.01988965145380139,
+      "mean_per_token_acc": 0.5269097222222223,
+      "mean_ce": 1.6502172549565632,
+      "sd_ce": 0.023985039961541714
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 2,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.048611111111111105,
+      "sd_exact_acc": 0.009145532771573556,
+      "mean_per_token_acc": 0.32074652777777773,
+      "mean_ce": 2.9659501711527505,
+      "sd_ce": 0.2653674021938442
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 2,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.3478009259259259,
+      "sd_exact_acc": 0.04984584324687234,
+      "mean_per_token_acc": 0.7038483796296298,
+      "mean_ce": 0.8027701179186503,
+      "sd_ce": 0.10441585885666096
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 3,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.689236111111111,
+      "sd_exact_acc": 0.06428301590824173,
+      "mean_per_token_acc": 0.8884548611111112,
+      "mean_ce": 0.32315627733866376,
+      "sd_ce": 0.04420977852172626
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 3,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.6666666666666666,
+      "sd_exact_acc": 0.020021810060192356,
+      "mean_per_token_acc": 0.8700810185185185,
+      "mean_ce": 0.3694213231404622,
+      "sd_ce": 0.03798466635387181
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 3,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.36689814814814814,
+      "sd_exact_acc": 0.04623838971166245,
+      "mean_per_token_acc": 0.7241030092592592,
+      "mean_ce": 1.015425205230713,
+      "sd_ce": 0.15165362482240408
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 3,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.0462962962962963,
+      "sd_exact_acc": 0.016500668321045433,
+      "mean_per_token_acc": 0.30671296296296297,
+      "mean_ce": 4.737913926442464,
+      "sd_ce": 0.2530704182852892
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 3,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.17361111111111108,
+      "sd_exact_acc": 0.012028130608117209,
+      "mean_per_token_acc": 0.5258246527777778,
+      "mean_ce": 2.4983888467152915,
+      "sd_ce": 0.1674132595821919
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 3,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.04774305555555556,
+      "sd_exact_acc": 0.009859215878125473,
+      "mean_per_token_acc": 0.3203125,
+      "mean_ce": 4.434580643971761,
+      "sd_ce": 0.39219560452198876
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 3,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.3489583333333333,
+      "sd_exact_acc": 0.02592566757477096,
+      "mean_per_token_acc": 0.7100694444444443,
+      "mean_ce": 1.0747716426849365,
+      "sd_ce": 0.07867235926603983
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 4,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.44965277777777785,
+      "sd_exact_acc": 0.05713362038855671,
+      "mean_per_token_acc": 0.7686631944444445,
+      "mean_ce": 0.5900811553001404,
+      "sd_ce": 0.05671936915059155
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 4,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.48726851851851843,
+      "sd_exact_acc": 0.02305391699889129,
+      "mean_per_token_acc": 0.7837094907407408,
+      "mean_ce": 0.4860682586828868,
+      "sd_ce": 0.0036827612759085396
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 4,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.34027777777777785,
+      "sd_exact_acc": 0.038075889235175894,
+      "mean_per_token_acc": 0.7141203703703703,
+      "mean_ce": 0.66841721534729,
+      "sd_ce": 0.017530129930175466
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 4,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.04224537037037037,
+      "sd_exact_acc": 0.008564032747076818,
+      "mean_per_token_acc": 0.3191550925925926,
+      "mean_ce": 2.2587791283925376,
+      "sd_ce": 0.1464417692908668
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 4,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.13194444444444445,
+      "sd_exact_acc": 0.018291065543147113,
+      "mean_per_token_acc": 0.5347222222222222,
+      "mean_ce": 1.1378905375798543,
+      "sd_ce": 0.03823376820417334
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 4,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.045138888888888895,
+      "sd_exact_acc": 0.012028130608117206,
+      "mean_per_token_acc": 0.3311631944444445,
+      "mean_ce": 2.0673484404881797,
+      "sd_ce": 0.11192013006107839
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 4,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.32349537037037035,
+      "sd_exact_acc": 0.02071241917612649,
+      "mean_per_token_acc": 0.7032696759259259,
+      "mean_ce": 0.6896436413129171,
+      "sd_ce": 0.016597104808292067
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 5,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.6354166666666666,
+      "sd_exact_acc": 0.037557825786083215,
+      "mean_per_token_acc": 0.8580729166666666,
+      "mean_ce": 0.3894510567188263,
+      "sd_ce": 0.029781436299415914
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 5,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.664351851851852,
+      "sd_exact_acc": 0.019123508844743405,
+      "mean_per_token_acc": 0.8644386574074074,
+      "mean_ce": 0.3388069272041321,
+      "sd_ce": 0.002811745324787858
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 5,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.42071759259259256,
+      "sd_exact_acc": 0.054689796395054446,
+      "mean_per_token_acc": 0.7455150462962963,
+      "mean_ce": 0.6782827774683634,
+      "sd_ce": 0.04564477450315298
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 5,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.0462962962962963,
+      "sd_exact_acc": 0.009561754422371702,
+      "mean_per_token_acc": 0.3107638888888889,
+      "mean_ce": 3.143639326095581,
+      "sd_ce": 0.18649022122869088
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 5,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.15711805555555555,
+      "sd_exact_acc": 0.01569717128474403,
+      "mean_per_token_acc": 0.5358072916666666,
+      "mean_ce": 1.5788342555363972,
+      "sd_ce": 0.08810335325145179
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 5,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.0546875,
+      "sd_exact_acc": 0.013531646934131853,
+      "mean_per_token_acc": 0.3244357638888889,
+      "mean_ce": 2.905165513356527,
+      "sd_ce": 0.12382023731796767
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 5,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.40046296296296297,
+      "sd_exact_acc": 0.01756248947395083,
+      "mean_per_token_acc": 0.7317708333333334,
+      "mean_ce": 0.7151841123898824,
+      "sd_ce": 0.00792919724261436
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 6,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.734375,
+      "sd_exact_acc": 0.05633673867912483,
+      "mean_per_token_acc": 0.904079861111111,
+      "mean_ce": 0.26801785826683044,
+      "sd_ce": 0.061396088236194815
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 6,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.7401620370370371,
+      "sd_exact_acc": 0.021983124899563118,
+      "mean_per_token_acc": 0.8972800925925926,
+      "mean_ce": 0.2663100063800812,
+      "sd_ce": 0.013386543093797398
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 6,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.41608796296296297,
+      "sd_exact_acc": 0.020345365545424696,
+      "mean_per_token_acc": 0.7442129629629629,
+      "mean_ce": 0.7777857581774393,
+      "sd_ce": 0.05197312810288094
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 6,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.05150462962962963,
+      "sd_exact_acc": 0.0130304748254603,
+      "mean_per_token_acc": 0.30844907407407407,
+      "mean_ce": 4.0859479904174805,
+      "sd_ce": 0.27612640573407704
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 6,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.18142361111111113,
+      "sd_exact_acc": 0.010524614282102548,
+      "mean_per_token_acc": 0.533203125,
+      "mean_ce": 2.1703526178995767,
+      "sd_ce": 0.15546730945227172
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 6,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.04861111111111111,
+      "sd_exact_acc": 0.010842010413886105,
+      "mean_per_token_acc": 0.3203125,
+      "mean_ce": 3.927109718322754,
+      "sd_ce": 0.3112809502534193
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 6,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.4236111111111111,
+      "sd_exact_acc": 0.009666257574357698,
+      "mean_per_token_acc": 0.7488425925925926,
+      "mean_ce": 0.7941176692644755,
+      "sd_ce": 0.09374474517657284
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 7,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.796875,
+      "sd_exact_acc": 0.039322054350368486,
+      "mean_per_token_acc": 0.9340277777777777,
+      "mean_ce": 0.19164135058720908,
+      "sd_ce": 0.03947121503504837
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 7,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.7881944444444445,
+      "sd_exact_acc": 0.018042195912175808,
+      "mean_per_token_acc": 0.9153645833333334,
+      "mean_ce": 0.24778170883655548,
+      "sd_ce": 0.02650000975788691
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 7,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.4322916666666667,
+      "sd_exact_acc": 0.025925667574770994,
+      "mean_per_token_acc": 0.7502893518518517,
+      "mean_ce": 1.0902597506841023,
+      "sd_ce": 0.05064412552078048
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 7,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.052662037037037035,
+      "sd_exact_acc": 0.013259767635867588,
+      "mean_per_token_acc": 0.30859375,
+      "mean_ce": 5.982115586598714,
+      "sd_ce": 0.33425557463644406
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 7,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.18229166666666666,
+      "sd_exact_acc": 0.004510548978043952,
+      "mean_per_token_acc": 0.5301649305555555,
+      "mean_ce": 3.227040449778239,
+      "sd_ce": 0.260807123412762
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 7,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.05121527777777778,
+      "sd_exact_acc": 0.015035163260146507,
+      "mean_per_token_acc": 0.3155381944444445,
+      "mean_ce": 5.764475027720134,
+      "sd_ce": 0.35436507098610975
+    },
+    {
+      "family": "dense_mlp",
+      "config_index": 7,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.41377314814814814,
+      "sd_exact_acc": 0.023571078535204053,
+      "mean_per_token_acc": 0.7411747685185186,
+      "mean_ce": 1.0976505676905315,
+      "sd_ce": 0.12737645517491106
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 0,
+      "config": {
+        "hidden": 32,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.05034722222222222,
+      "sd_exact_acc": 0.024613623053399,
+      "mean_per_token_acc": 0.49045138888888884,
+      "mean_ce": 1.0109901825586955,
+      "sd_ce": 0.05214437087855771
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 0,
+      "config": {
+        "hidden": 32,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.1574074074074074,
+      "sd_exact_acc": 0.025416888027775166,
+      "mean_per_token_acc": 0.6196469907407408,
+      "mean_ce": 0.8002020915349325,
+      "sd_ce": 0.030879995746663714
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 0,
+      "config": {
+        "hidden": 32,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.12094907407407407,
+      "sd_exact_acc": 0.005303907054347031,
+      "mean_per_token_acc": 0.5808738425925926,
+      "mean_ce": 0.8660785357157389,
+      "sd_ce": 0.006977025055255472
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 0,
+      "config": {
+        "hidden": 32,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.027777777777777776,
+      "sd_exact_acc": 0.012028130608117204,
+      "mean_per_token_acc": 0.40350115740740744,
+      "mean_ce": 1.2627136707305908,
+      "sd_ce": 0.05306300283153579
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 0,
+      "config": {
+        "hidden": 32,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.09027777777777778,
+      "sd_exact_acc": 0.015697171284744033,
+      "mean_per_token_acc": 0.5271267361111112,
+      "mean_ce": 0.9938706556955973,
+      "sd_ce": 0.06847182079539799
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 0,
+      "config": {
+        "hidden": 32,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.03211805555555555,
+      "sd_exact_acc": 0.007955860581520556,
+      "mean_per_token_acc": 0.4188368055555555,
+      "mean_ce": 1.2200618584950764,
+      "sd_ce": 0.0975124683385068
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 0,
+      "config": {
+        "hidden": 32,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.11805555555555554,
+      "sd_exact_acc": 0.009186636496752047,
+      "mean_per_token_acc": 0.5723379629629629,
+      "mean_ce": 0.8715658386548361,
+      "sd_ce": 0.006817196310361942
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 1,
+      "config": {
+        "hidden": 32,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.3055555555555556,
+      "sd_exact_acc": 0.021684020827772224,
+      "mean_per_token_acc": 0.7118055555555555,
+      "mean_ce": 0.6965813438097636,
+      "sd_ce": 0.061157362770027285
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 1,
+      "config": {
+        "hidden": 32,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.4739583333333333,
+      "sd_exact_acc": 0.04256128705601132,
+      "mean_per_token_acc": 0.7860243055555557,
+      "mean_ce": 0.5317432681719462,
+      "sd_ce": 0.049026816303351727
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 1,
+      "config": {
+        "hidden": 32,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.2332175925925926,
+      "sd_exact_acc": 0.02629124234166793,
+      "mean_per_token_acc": 0.6280381944444445,
+      "mean_ce": 0.9417633414268494,
+      "sd_ce": 0.10159438795513064
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 1,
+      "config": {
+        "hidden": 32,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.045717592592592594,
+      "sd_exact_acc": 0.014139805234803954,
+      "mean_per_token_acc": 0.33087384259259256,
+      "mean_ce": 2.1987858613332114,
+      "sd_ce": 0.0768399809792615
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 1,
+      "config": {
+        "hidden": 32,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.14496527777777776,
+      "sd_exact_acc": 0.023629613869472574,
+      "mean_per_token_acc": 0.5065104166666666,
+      "mean_ce": 1.3677364587783813,
+      "sd_ce": 0.12587561157236316
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 1,
+      "config": {
+        "hidden": 32,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.04861111111111111,
+      "sd_exact_acc": 0.010524614282102551,
+      "mean_per_token_acc": 0.3522135416666667,
+      "mean_ce": 2.092937151590983,
+      "sd_ce": 0.17773466756826695
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 1,
+      "config": {
+        "hidden": 32,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.23263888888888892,
+      "sd_exact_acc": 0.008680555555555552,
+      "mean_per_token_acc": 0.6179108796296297,
+      "mean_ce": 0.958888590335846,
+      "sd_ce": 0.10802932992509943
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 2,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.36284722222222227,
+      "sd_exact_acc": 0.03695103585727908,
+      "mean_per_token_acc": 0.7547743055555555,
+      "mean_ce": 0.5953858296076456,
+      "sd_ce": 0.01917351916967405
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 2,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.5798611111111112,
+      "sd_exact_acc": 0.0332591042719931,
+      "mean_per_token_acc": 0.8427372685185185,
+      "mean_ce": 0.42455893754959106,
+      "sd_ce": 0.008788662092556925
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 2,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.2002314814814815,
+      "sd_exact_acc": 0.05679852295053227,
+      "mean_per_token_acc": 0.5888310185185185,
+      "mean_ce": 1.2266889810562134,
+      "sd_ce": 0.17587214709357465
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 2,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.06770833333333333,
+      "sd_exact_acc": 0.011384441882468753,
+      "mean_per_token_acc": 0.34664351851851855,
+      "mean_ce": 2.3408614794413247,
+      "sd_ce": 0.23591866976225495
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 2,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.1527777777777778,
+      "sd_exact_acc": 0.02168402082777222,
+      "mean_per_token_acc": 0.5149739583333334,
+      "mean_ce": 1.5867909987767537,
+      "sd_ce": 0.06868175317033096
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 2,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.052083333333333336,
+      "sd_exact_acc": 0.018229166666666668,
+      "mean_per_token_acc": 0.3611111111111111,
+      "mean_ce": 2.234567165374756,
+      "sd_ce": 0.21946769198366875
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 2,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.19386574074074073,
+      "sd_exact_acc": 0.06771575220513924,
+      "mean_per_token_acc": 0.5759548611111112,
+      "mean_ce": 1.2462375958760579,
+      "sd_ce": 0.20045842254322402
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 3,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.579861111111111,
+      "sd_exact_acc": 0.054708164085377535,
+      "mean_per_token_acc": 0.85546875,
+      "mean_ce": 0.4554603894551595,
+      "sd_ce": 0.1255854409292158
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 3,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.7042824074074074,
+      "sd_exact_acc": 0.05038711701629684,
+      "mean_per_token_acc": 0.8927951388888888,
+      "mean_ce": 0.3468843797842662,
+      "sd_ce": 0.040989003759345874
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 3,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.22164351851851852,
+      "sd_exact_acc": 0.09528598556861284,
+      "mean_per_token_acc": 0.5956307870370371,
+      "mean_ce": 1.8015088240305583,
+      "sd_ce": 0.4184731969688718
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 3,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.057291666666666664,
+      "sd_exact_acc": 0.009666257574357675,
+      "mean_per_token_acc": 0.34027777777777773,
+      "mean_ce": 3.7273788452148438,
+      "sd_ce": 0.25095498511424197
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 3,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.1640625,
+      "sd_exact_acc": 0.05317858816839099,
+      "mean_per_token_acc": 0.5169270833333334,
+      "mean_ce": 2.471904198328654,
+      "sd_ce": 0.24413387944000348
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 3,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.06770833333333333,
+      "sd_exact_acc": 0.01584052742265161,
+      "mean_per_token_acc": 0.35959201388888884,
+      "mean_ce": 3.5417139530181885,
+      "sd_ce": 0.22278207788761978
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 3,
+      "config": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.22974537037037038,
+      "sd_exact_acc": 0.1096685508088925,
+      "mean_per_token_acc": 0.5956307870370371,
+      "mean_ce": 1.8235268592834473,
+      "sd_ce": 0.39543174116388197
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 4,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.26909722222222227,
+      "sd_exact_acc": 0.08355006538552752,
+      "mean_per_token_acc": 0.6961805555555557,
+      "mean_ce": 0.7055999239285787,
+      "sd_ce": 0.09666307026666478
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 4,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.5445601851851852,
+      "sd_exact_acc": 0.04285534393882778,
+      "mean_per_token_acc": 0.8213252314814815,
+      "mean_ce": 0.4815622667471568,
+      "sd_ce": 0.054093730754967595
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 4,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.23148148148148148,
+      "sd_exact_acc": 0.030583820050286602,
+      "mean_per_token_acc": 0.6166087962962963,
+      "mean_ce": 0.9390080372492472,
+      "sd_ce": 0.023980677437790563
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 4,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.04456018518518518,
+      "sd_exact_acc": 0.015657117197301715,
+      "mean_per_token_acc": 0.3514178240740741,
+      "mean_ce": 1.9376894235610962,
+      "sd_ce": 0.2535113012570092
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 4,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.1449652777777778,
+      "sd_exact_acc": 0.02214817851071714,
+      "mean_per_token_acc": 0.5210503472222222,
+      "mean_ce": 1.2654064893722534,
+      "sd_ce": 0.12198910123821115
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 4,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.044270833333333336,
+      "sd_exact_acc": 0.011933790872280834,
+      "mean_per_token_acc": 0.36566840277777773,
+      "mean_ce": 1.8173863490422566,
+      "sd_ce": 0.1285446727813781
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 4,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.23958333333333334,
+      "sd_exact_acc": 0.045138888888888895,
+      "mean_per_token_acc": 0.6199363425925926,
+      "mean_ce": 0.9167388280232748,
+      "sd_ce": 0.029806539640440863
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 5,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.638888888888889,
+      "sd_exact_acc": 0.05004699758819298,
+      "mean_per_token_acc": 0.8702256944444443,
+      "mean_ce": 0.3894856870174408,
+      "sd_ce": 0.07834356724467553
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 5,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.7540509259259259,
+      "sd_exact_acc": 0.04935972832532404,
+      "mean_per_token_acc": 0.9072627314814815,
+      "mean_ce": 0.28084778289000195,
+      "sd_ce": 0.04434648768767442
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 5,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.25636574074074076,
+      "sd_exact_acc": 0.02142767196941392,
+      "mean_per_token_acc": 0.6225405092592592,
+      "mean_ce": 1.3881256182988484,
+      "sd_ce": 0.026572470155277656
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 5,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.056712962962962965,
+      "sd_exact_acc": 0.008018753738744801,
+      "mean_per_token_acc": 0.3372395833333333,
+      "mean_ce": 3.375690142313639,
+      "sd_ce": 0.3270366874928296
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 5,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.15798611111111113,
+      "sd_exact_acc": 0.031394342569488067,
+      "mean_per_token_acc": 0.5145399305555555,
+      "mean_ce": 2.033281842867533,
+      "sd_ce": 0.1552064124081844
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 5,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.04774305555555556,
+      "sd_exact_acc": 0.011742837897976286,
+      "mean_per_token_acc": 0.3426649305555556,
+      "mean_ce": 3.132091999053955,
+      "sd_ce": 0.19638898260968415
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 5,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.25636574074074076,
+      "sd_exact_acc": 0.045083209961949824,
+      "mean_per_token_acc": 0.624710648148148,
+      "mean_ce": 1.369061271349589,
+      "sd_ce": 0.04744926787095254
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 6,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.6996527777777777,
+      "sd_exact_acc": 0.09804033266316321,
+      "mean_per_token_acc": 0.8940972222222223,
+      "mean_ce": 0.3166378190120061,
+      "sd_ce": 0.10860415584109999
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 6,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.773726851851852,
+      "sd_exact_acc": 0.05615811825906538,
+      "mean_per_token_acc": 0.9162326388888888,
+      "mean_ce": 0.26311618089675903,
+      "sd_ce": 0.064416482696543
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 6,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.2337962962962963,
+      "sd_exact_acc": 0.049542580383853,
+      "mean_per_token_acc": 0.6236979166666666,
+      "mean_ce": 1.6051692565282185,
+      "sd_ce": 0.15841071842581986
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 6,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.05960648148148148,
+      "sd_exact_acc": 0.010464780856496022,
+      "mean_per_token_acc": 0.33101851851851855,
+      "mean_ce": 3.9753670692443848,
+      "sd_ce": 0.3744221782043362
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 6,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.17881944444444445,
+      "sd_exact_acc": 0.04804199340979761,
+      "mean_per_token_acc": 0.529296875,
+      "mean_ce": 2.2214070161183677,
+      "sd_ce": 0.08695333007156703
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 6,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.04600694444444445,
+      "sd_exact_acc": 0.0015035163260146492,
+      "mean_per_token_acc": 0.3474392361111111,
+      "mean_ce": 3.5630308787027993,
+      "sd_ce": 0.2831655445590022
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 6,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.234375,
+      "sd_exact_acc": 0.04213423992885971,
+      "mean_per_token_acc": 0.6187789351851851,
+      "mean_ce": 1.5862938165664673,
+      "sd_ce": 0.21179392290389817
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 7,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.7152777777777777,
+      "sd_exact_acc": 0.09804033266316321,
+      "mean_per_token_acc": 0.9036458333333334,
+      "mean_ce": 0.29872264961401623,
+      "sd_ce": 0.11656349544101277
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 7,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.8003472222222223,
+      "sd_exact_acc": 0.05111955508449809,
+      "mean_per_token_acc": 0.9275173611111112,
+      "mean_ce": 0.2712999035914739,
+      "sd_ce": 0.06339186293247695
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 7,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.2505787037037037,
+      "sd_exact_acc": 0.047871775133411,
+      "mean_per_token_acc": 0.6239872685185186,
+      "mean_ce": 2.0608240365982056,
+      "sd_ce": 0.2187729600610608
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 7,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.06076388888888889,
+      "sd_exact_acc": 0.0060140653040586,
+      "mean_per_token_acc": 0.33810763888888884,
+      "mean_ce": 5.043283939361572,
+      "sd_ce": 0.48096553832782135
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 7,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.171875,
+      "sd_exact_acc": 0.04607241149206805,
+      "mean_per_token_acc": 0.5243055555555555,
+      "mean_ce": 2.8697310288747153,
+      "sd_ce": 0.06190817535773695
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 7,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.0546875,
+      "sd_exact_acc": 0.0026041666666666644,
+      "mean_per_token_acc": 0.35503472222222227,
+      "mean_ce": 4.491201718648274,
+      "sd_ce": 0.32201761112598315
+    },
+    {
+      "family": "dense_gru",
+      "config_index": 7,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.24421296296296294,
+      "sd_exact_acc": 0.0541915155491179,
+      "mean_per_token_acc": 0.6206597222222223,
+      "mean_ce": 2.0660998026529946,
+      "sd_ce": 0.2841903721134385
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 0,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.24479166666666666,
+      "sd_exact_acc": 0.02755990949025616,
+      "mean_per_token_acc": 0.7078993055555555,
+      "mean_ce": 0.5791116754213969,
+      "sd_ce": 0.07172884595079067
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 0,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.22222222222222224,
+      "sd_exact_acc": 0.02175340987177372,
+      "mean_per_token_acc": 0.6759259259259259,
+      "mean_ce": 0.6122783422470093,
+      "sd_ce": 0.04465091891476313
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 0,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.16145833333333334,
+      "sd_exact_acc": 0.03711381653894435,
+      "mean_per_token_acc": 0.6375868055555555,
+      "mean_ce": 0.7344284454981486,
+      "sd_ce": 0.0564849370558727
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 0,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.07638888888888888,
+      "sd_exact_acc": 0.02672709083045252,
+      "mean_per_token_acc": 0.5308159722222223,
+      "mean_ce": 1.1746318141619365,
+      "sd_ce": 0.1597691637828847
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 0,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.049479166666666664,
+      "sd_exact_acc": 0.011351299332137169,
+      "mean_per_token_acc": 0.5065104166666666,
+      "mean_ce": 1.2456504106521606,
+      "sd_ce": 0.10322299077359634
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 0,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.027777777777777776,
+      "sd_exact_acc": 0.007955860581520558,
+      "mean_per_token_acc": 0.44574652777777785,
+      "mean_ce": 1.3983368476231892,
+      "sd_ce": 0.014927015353784486
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 0,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.17476851851851852,
+      "sd_exact_acc": 0.024326214765027443,
+      "mean_per_token_acc": 0.6390335648148148,
+      "mean_ce": 0.7284194628397623,
+      "sd_ce": 0.037016830075411546
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 1,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.46527777777777785,
+      "sd_exact_acc": 0.07032857326572604,
+      "mean_per_token_acc": 0.8172743055555555,
+      "mean_ce": 0.3765772084395091,
+      "sd_ce": 0.07226465057293355
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 1,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.43402777777777773,
+      "sd_exact_acc": 0.07589407289720278,
+      "mean_per_token_acc": 0.7844328703703703,
+      "mean_ce": 0.42682889103889465,
+      "sd_ce": 0.08599778212652182
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 1,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.2986111111111111,
+      "sd_exact_acc": 0.07156063835251718,
+      "mean_per_token_acc": 0.6961805555555555,
+      "mean_ce": 0.7067622939745585,
+      "sd_ce": 0.11028346395120604
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 1,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.08854166666666667,
+      "sd_exact_acc": 0.021049228564205102,
+      "mean_per_token_acc": 0.5052083333333334,
+      "mean_ce": 1.6340487003326416,
+      "sd_ce": 0.28240049009848733
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 1,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.060763888888888895,
+      "sd_exact_acc": 0.02120970785220593,
+      "mean_per_token_acc": 0.4876302083333333,
+      "mean_ce": 1.6379294395446777,
+      "sd_ce": 0.2522432083821134
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 1,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.03732638888888889,
+      "sd_exact_acc": 0.010524614282102551,
+      "mean_per_token_acc": 0.41449652777777785,
+      "mean_ce": 1.8631037473678589,
+      "sd_ce": 0.1102874381594273
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 1,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.29050925925925924,
+      "sd_exact_acc": 0.04358756957789478,
+      "mean_per_token_acc": 0.6980613425925926,
+      "mean_ce": 0.700162390867869,
+      "sd_ce": 0.11022330638176324
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 2,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.5069444444444445,
+      "sd_exact_acc": 0.05004699758819298,
+      "mean_per_token_acc": 0.8246527777777777,
+      "mean_ce": 0.3510230282942454,
+      "sd_ce": 0.06070693117728798
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 2,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.4548611111111111,
+      "sd_exact_acc": 0.03388753697212349,
+      "mean_per_token_acc": 0.7980324074074074,
+      "mean_ce": 0.3954743842283885,
+      "sd_ce": 0.049813805919958994
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 2,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.29398148148148145,
+      "sd_exact_acc": 0.04627097108250156,
+      "mean_per_token_acc": 0.6928530092592592,
+      "mean_ce": 0.7274951736132304,
+      "sd_ce": 0.04498754608257554
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 2,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.09606481481481481,
+      "sd_exact_acc": 0.017390022223746204,
+      "mean_per_token_acc": 0.5082465277777778,
+      "mean_ce": 1.691423734029134,
+      "sd_ce": 0.30287093448790275
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 2,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.05555555555555555,
+      "sd_exact_acc": 0.01525902415906853,
+      "mean_per_token_acc": 0.4713541666666667,
+      "mean_ce": 1.7041018803914387,
+      "sd_ce": 0.30533115023752827
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 2,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.041666666666666664,
+      "sd_exact_acc": 0.009021097956087904,
+      "mean_per_token_acc": 0.42730034722222215,
+      "mean_ce": 1.784262736638387,
+      "sd_ce": 0.2709061490061169
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 2,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.2962962962962963,
+      "sd_exact_acc": 0.017390022223746197,
+      "mean_per_token_acc": 0.6967592592592592,
+      "mean_ce": 0.7107390960057577,
+      "sd_ce": 0.029055596420782898
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 3,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.8402777777777778,
+      "sd_exact_acc": 0.057370526534230214,
+      "mean_per_token_acc": 0.9457465277777778,
+      "mean_ce": 0.17058670272429785,
+      "sd_ce": 0.07318482302977578
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 3,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.8043981481481483,
+      "sd_exact_acc": 0.0676934931505067,
+      "mean_per_token_acc": 0.9321469907407408,
+      "mean_ce": 0.2021613816420237,
+      "sd_ce": 0.08779314829755662
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 3,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.41377314814814814,
+      "sd_exact_acc": 0.02911978154029891,
+      "mean_per_token_acc": 0.7436342592592592,
+      "mean_ce": 1.0620575149854024,
+      "sd_ce": 0.11161263561074089
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 3,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.07581018518518519,
+      "sd_exact_acc": 0.02634850101350049,
+      "mean_per_token_acc": 0.4620949074074074,
+      "mean_ce": 2.9922712643941245,
+      "sd_ce": 0.2975482280290364
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 3,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.04861111111111111,
+      "sd_exact_acc": 0.02348567579595258,
+      "mean_per_token_acc": 0.4346788194444445,
+      "mean_ce": 2.8646603425343833,
+      "sd_ce": 0.37136446166492537
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 3,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.01736111111111111,
+      "sd_exact_acc": 0.010524614282102551,
+      "mean_per_token_acc": 0.36740451388888884,
+      "mean_ce": 3.180281400680542,
+      "sd_ce": 0.20022012482731494
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 3,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.40972222222222227,
+      "sd_exact_acc": 0.020021810060192366,
+      "mean_per_token_acc": 0.7501446759259259,
+      "mean_ce": 1.0736492077509563,
+      "sd_ce": 0.08535853164196645
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 4,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.546875,
+      "sd_exact_acc": 0.028998772723073017,
+      "mean_per_token_acc": 0.82421875,
+      "mean_ce": 0.3789367477099101,
+      "sd_ce": 0.023081202515766525
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 4,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.4467592592592593,
+      "sd_exact_acc": 0.05162802530021053,
+      "mean_per_token_acc": 0.7744502314814815,
+      "mean_ce": 0.4580161968866984,
+      "sd_ce": 0.03885532209989537
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 4,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.27141203703703703,
+      "sd_exact_acc": 0.011559597427915602,
+      "mean_per_token_acc": 0.6666666666666666,
+      "mean_ce": 0.7466196219126383,
+      "sd_ce": 0.040416543232377346
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 4,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.0943287037037037,
+      "sd_exact_acc": 0.022658300868578576,
+      "mean_per_token_acc": 0.5256076388888888,
+      "mean_ce": 1.4075130224227905,
+      "sd_ce": 0.17264315446933334
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 4,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.05642361111111111,
+      "sd_exact_acc": 0.0123068115266995,
+      "mean_per_token_acc": 0.49197048611111116,
+      "mean_ce": 1.509395678838094,
+      "sd_ce": 0.17609822567936312
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 4,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.048611111111111105,
+      "sd_exact_acc": 0.017339396141873416,
+      "mean_per_token_acc": 0.46050347222222227,
+      "mean_ce": 1.4967461029688518,
+      "sd_ce": 0.07896741890526389
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 4,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.28182870370370366,
+      "sd_exact_acc": 0.025118674090521657,
+      "mean_per_token_acc": 0.6723090277777778,
+      "mean_ce": 0.7486270467440287,
+      "sd_ce": 0.04866176835726654
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 5,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.8663194444444445,
+      "sd_exact_acc": 0.05319983835432142,
+      "mean_per_token_acc": 0.9565972222222223,
+      "mean_ce": 0.1371134097377459,
+      "sd_ce": 0.062437583375955126
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 5,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.7951388888888888,
+      "sd_exact_acc": 0.021120703230202143,
+      "mean_per_token_acc": 0.9246238425925926,
+      "mean_ce": 0.22180821498235068,
+      "sd_ce": 0.014860765898331884
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 5,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.34953703703703703,
+      "sd_exact_acc": 0.06313177346212641,
+      "mean_per_token_acc": 0.6934317129629629,
+      "mean_ce": 1.1015231410662334,
+      "sd_ce": 0.1906795110089747
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 5,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.09606481481481481,
+      "sd_exact_acc": 0.016682332529397652,
+      "mean_per_token_acc": 0.49103009259259256,
+      "mean_ce": 2.243152697881063,
+      "sd_ce": 0.20257999323348788
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 5,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.05902777777777778,
+      "sd_exact_acc": 0.012306811526699504,
+      "mean_per_token_acc": 0.451171875,
+      "mean_ce": 2.3132837613423667,
+      "sd_ce": 0.1823234771087046
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 5,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.03645833333333333,
+      "sd_exact_acc": 0.02225000975343107,
+      "mean_per_token_acc": 0.419921875,
+      "mean_ce": 2.2372499306996665,
+      "sd_ce": 0.1704356782900937
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 5,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.34027777777777785,
+      "sd_exact_acc": 0.044635278236744576,
+      "mean_per_token_acc": 0.6846064814814815,
+      "mean_ce": 1.1090000867843628,
+      "sd_ce": 0.18684578268721147
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 6,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.7204861111111112,
+      "sd_exact_acc": 0.11982940226900968,
+      "mean_per_token_acc": 0.9010416666666666,
+      "mean_ce": 0.24942252039909363,
+      "sd_ce": 0.09037464497169845
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 6,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.7077546296296297,
+      "sd_exact_acc": 0.06679704891170533,
+      "mean_per_token_acc": 0.8893229166666666,
+      "mean_ce": 0.29831699033578235,
+      "sd_ce": 0.05994395609887189
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 6,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.2939814814814815,
+      "sd_exact_acc": 0.03871696454555031,
+      "mean_per_token_acc": 0.6592881944444445,
+      "mean_ce": 1.0994487206141155,
+      "sd_ce": 0.12006120993007424
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 6,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.08043981481481483,
+      "sd_exact_acc": 0.016131203547183275,
+      "mean_per_token_acc": 0.49725115740740744,
+      "mean_ce": 2.014361580212911,
+      "sd_ce": 0.2750584400999052
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 6,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.052951388888888895,
+      "sd_exact_acc": 0.009145532771573556,
+      "mean_per_token_acc": 0.4782986111111111,
+      "mean_ce": 2.0278155406316123,
+      "sd_ce": 0.14495193904416911
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 6,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.032986111111111105,
+      "sd_exact_acc": 0.0015035163260146492,
+      "mean_per_token_acc": 0.4147135416666667,
+      "mean_ce": 2.096159895261129,
+      "sd_ce": 0.13557002623114095
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 6,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.28414351851851855,
+      "sd_exact_acc": 0.05380077334433549,
+      "mean_per_token_acc": 0.6582754629629629,
+      "mean_ce": 1.1159863869349163,
+      "sd_ce": 0.14459143071294647
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 7,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "seen_primitives",
+      "mean_exact_acc": 0.9340277777777778,
+      "sd_exact_acc": 0.021049228564205085,
+      "mean_per_token_acc": 0.978732638888889,
+      "mean_ce": 0.06634327272574107,
+      "sd_ce": 0.0042564884221228125
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 7,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "seen_pairs",
+      "mean_exact_acc": 0.8848379629629629,
+      "sd_exact_acc": 0.01872533528630026,
+      "mean_per_token_acc": 0.9535590277777778,
+      "mean_ce": 0.15949342648188272,
+      "sd_ce": 0.023643927700014864
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 7,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "unseen_pairs",
+      "mean_exact_acc": 0.34259259259259256,
+      "sd_exact_acc": 0.12395071431092804,
+      "mean_per_token_acc": 0.6720196759259259,
+      "mean_ce": 1.791562517484029,
+      "sd_ce": 0.5248457271903524
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 7,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "triples",
+      "mean_exact_acc": 0.0908564814814815,
+      "sd_exact_acc": 0.014032819042803403,
+      "mean_per_token_acc": 0.48871527777777785,
+      "mean_ce": 3.094813664754232,
+      "sd_ce": 0.31261063792669735
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 7,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "length4",
+      "mean_exact_acc": 0.057291666666666664,
+      "sd_exact_acc": 0.01877891289304161,
+      "mean_per_token_acc": 0.4637586805555555,
+      "mean_ce": 3.1218597888946533,
+      "sd_ce": 0.20026667061340403
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 7,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "length5",
+      "mean_exact_acc": 0.03472222222222222,
+      "sd_exact_acc": 0.012028130608117204,
+      "mean_per_token_acc": 0.39214409722222215,
+      "mean_ce": 3.1871654192606607,
+      "sd_ce": 0.3184497516254202
+    },
+    {
+      "family": "tiny_transformer",
+      "config_index": 7,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "renamed_unseen_pairs",
+      "mean_exact_acc": 0.3344907407407407,
+      "sd_exact_acc": 0.11122408174759954,
+      "mean_per_token_acc": 0.6686921296296297,
+      "mean_ce": 1.8379205067952473,
+      "sd_ce": 0.5312098661296158
+    }
+  ],
+  "gen_grid_rows": [
+    {
+      "family": "gen_mlp",
+      "config_index": 0,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.00496031746031746,
+      "sd_validity_rate": 0.006195434522220633,
+      "mean_novelty_rate": 0.00496031746031746,
+      "mean_reference_ce": 5.243356386820476,
+      "sd_reference_ce": 0.06014193347363602
+    },
+    {
+      "family": "gen_mlp",
+      "config_index": 0,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.00496031746031746,
+      "sd_validity_rate": 0.006195434522220633,
+      "mean_novelty_rate": 0.00496031746031746,
+      "mean_reference_ce": 5.243356227874756,
+      "sd_reference_ce": 0.06014179436689654
+    },
+    {
+      "family": "gen_mlp",
+      "config_index": 1,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.00496031746031746,
+      "sd_validity_rate": 0.0034366087451763432,
+      "mean_novelty_rate": 0.00496031746031746,
+      "mean_reference_ce": 5.645718574523926,
+      "sd_reference_ce": 0.012652970006911624
+    },
+    {
+      "family": "gen_mlp",
+      "config_index": 1,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.00496031746031746,
+      "sd_validity_rate": 0.0034366087451763432,
+      "mean_novelty_rate": 0.00496031746031746,
+      "mean_reference_ce": 5.645718415578206,
+      "sd_reference_ce": 0.012652794271222399
+    },
+    {
+      "family": "gen_mlp",
+      "config_index": 2,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.00496031746031746,
+      "sd_validity_rate": 0.0045462060465831745,
+      "mean_novelty_rate": 0.00496031746031746,
+      "mean_reference_ce": 7.1561299959818525,
+      "sd_reference_ce": 0.10046503828467472
+    },
+    {
+      "family": "gen_mlp",
+      "config_index": 2,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.00496031746031746,
+      "sd_validity_rate": 0.0045462060465831745,
+      "mean_novelty_rate": 0.00496031746031746,
+      "mean_reference_ce": 7.156130313873291,
+      "sd_reference_ce": 0.10046577806332273
+    },
+    {
+      "family": "gen_mlp",
+      "config_index": 3,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.01984126984126984,
+      "sd_validity_rate": 0.0045462060465831745,
+      "mean_novelty_rate": 0.01984126984126984,
+      "mean_reference_ce": 7.086357593536377,
+      "sd_reference_ce": 0.24345355236270555
+    },
+    {
+      "family": "gen_mlp",
+      "config_index": 3,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.01984126984126984,
+      "sd_validity_rate": 0.0045462060465831745,
+      "mean_novelty_rate": 0.01984126984126984,
+      "mean_reference_ce": 7.086357434590657,
+      "sd_reference_ce": 0.2434532787529054
+    },
+    {
+      "family": "gen_mlp",
+      "config_index": 4,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.014880952380952378,
+      "sd_validity_rate": 0.010309826235529031,
+      "mean_novelty_rate": 0.014880952380952378,
+      "mean_reference_ce": 5.518551667531331,
+      "sd_reference_ce": 0.09224005765555142
+    },
+    {
+      "family": "gen_mlp",
+      "config_index": 4,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.014880952380952378,
+      "sd_validity_rate": 0.010309826235529031,
+      "mean_novelty_rate": 0.014880952380952378,
+      "mean_reference_ce": 5.518550554911296,
+      "sd_reference_ce": 0.09224064072237133
+    },
+    {
+      "family": "gen_mlp",
+      "config_index": 5,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.012896825396825398,
+      "sd_validity_rate": 0.013420386169115756,
+      "mean_novelty_rate": 0.012896825396825398,
+      "mean_reference_ce": 5.841395378112793,
+      "sd_reference_ce": 0.060988090279368266
+    },
+    {
+      "family": "gen_mlp",
+      "config_index": 5,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.012896825396825398,
+      "sd_validity_rate": 0.013420386169115756,
+      "mean_novelty_rate": 0.012896825396825398,
+      "mean_reference_ce": 5.841395854949951,
+      "sd_reference_ce": 0.06098916360681888
+    },
+    {
+      "family": "gen_mlp",
+      "config_index": 6,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.04563492063492063,
+      "sd_validity_rate": 0.028598284336110266,
+      "mean_novelty_rate": 0.04563492063492063,
+      "mean_reference_ce": 7.073180198669434,
+      "sd_reference_ce": 0.46908033980238034
+    },
+    {
+      "family": "gen_mlp",
+      "config_index": 6,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.04563492063492063,
+      "sd_validity_rate": 0.028598284336110266,
+      "mean_novelty_rate": 0.04563492063492063,
+      "mean_reference_ce": 7.0731814702351885,
+      "sd_reference_ce": 0.46908074369370495
+    },
+    {
+      "family": "gen_mlp",
+      "config_index": 7,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.07738095238095238,
+      "sd_validity_rate": 0.01810345991160184,
+      "mean_novelty_rate": 0.07738095238095238,
+      "mean_reference_ce": 6.739559332529704,
+      "sd_reference_ce": 0.039767306224531146
+    },
+    {
+      "family": "gen_mlp",
+      "config_index": 7,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.07738095238095238,
+      "sd_validity_rate": 0.01810345991160184,
+      "mean_novelty_rate": 0.07738095238095238,
+      "mean_reference_ce": 6.73955774307251,
+      "sd_reference_ce": 0.039767267541115266
+    },
+    {
+      "family": "gen_gru",
+      "config_index": 0,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 3.385189930597941,
+      "sd_reference_ce": 0.042838560223969695
+    },
+    {
+      "family": "gen_gru",
+      "config_index": 0,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 3.385189692179362,
+      "sd_reference_ce": 0.04283832985115122
+    },
+    {
+      "family": "gen_gru",
+      "config_index": 1,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 3.792133887608846,
+      "sd_reference_ce": 0.0165792217867495
+    },
+    {
+      "family": "gen_gru",
+      "config_index": 1,
+      "config": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 3.7921335697174072,
+      "sd_reference_ce": 0.01657897853079843
+    },
+    {
+      "family": "gen_gru",
+      "config_index": 2,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 3.825775464375814,
+      "sd_reference_ce": 0.07269820560143375
+    },
+    {
+      "family": "gen_gru",
+      "config_index": 2,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 3.825775067011515,
+      "sd_reference_ce": 0.07269784357955342
+    },
+    {
+      "family": "gen_gru",
+      "config_index": 3,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 4.965925216674805,
+      "sd_reference_ce": 0.38102449628002066
+    },
+    {
+      "family": "gen_gru",
+      "config_index": 3,
+      "config": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 4.965925216674805,
+      "sd_reference_ce": 0.38102435758798664
+    },
+    {
+      "family": "gen_gru",
+      "config_index": 4,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 3.754018227259318,
+      "sd_reference_ce": 0.11354171514205529
+    },
+    {
+      "family": "gen_gru",
+      "config_index": 4,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 3.754018545150757,
+      "sd_reference_ce": 0.11354160309138274
+    },
+    {
+      "family": "gen_gru",
+      "config_index": 5,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 4.051619052886963,
+      "sd_reference_ce": 0.013526243598467177
+    },
+    {
+      "family": "gen_gru",
+      "config_index": 5,
+      "config": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 4.051618576049805,
+      "sd_reference_ce": 0.013526524487587623
+    },
+    {
+      "family": "gen_gru",
+      "config_index": 6,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 5.116339524586995,
+      "sd_reference_ce": 0.4546416208643035
+    },
+    {
+      "family": "gen_gru",
+      "config_index": 6,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 5.116339365641276,
+      "sd_reference_ce": 0.4546411183529405
+    },
+    {
+      "family": "gen_gru",
+      "config_index": 7,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 6.0298465092976885,
+      "sd_reference_ce": 0.30657408695184896
+    },
+    {
+      "family": "gen_gru",
+      "config_index": 7,
+      "config": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 6.0298465092976885,
+      "sd_reference_ce": 0.30657408695184896
+    },
+    {
+      "family": "gen_transformer",
+      "config_index": 0,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 2.891026735305786,
+      "sd_reference_ce": 0.023082791995462263
+    },
+    {
+      "family": "gen_transformer",
+      "config_index": 0,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 2.891026417414347,
+      "sd_reference_ce": 0.023082351746103364
+    },
+    {
+      "family": "gen_transformer",
+      "config_index": 1,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 3.4393487771352134,
+      "sd_reference_ce": 0.2700911697619488
+    },
+    {
+      "family": "gen_transformer",
+      "config_index": 1,
+      "config": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 3.4393489360809326,
+      "sd_reference_ce": 0.27009105622423457
+    },
+    {
+      "family": "gen_transformer",
+      "config_index": 2,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 3.791621764500936,
+      "sd_reference_ce": 0.4322517219451522
+    },
+    {
+      "family": "gen_transformer",
+      "config_index": 2,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 3.7916218439737954,
+      "sd_reference_ce": 0.4322507887914382
+    },
+    {
+      "family": "gen_transformer",
+      "config_index": 3,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 4.6737979253133135,
+      "sd_reference_ce": 0.36045230653541205
+    },
+    {
+      "family": "gen_transformer",
+      "config_index": 3,
+      "config": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 4.673798243204753,
+      "sd_reference_ce": 0.36045044216984873
+    },
+    {
+      "family": "gen_transformer",
+      "config_index": 4,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 3.484963575998942,
+      "sd_reference_ce": 0.0922061850379353
+    },
+    {
+      "family": "gen_transformer",
+      "config_index": 4,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 20
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 3.484963575998942,
+      "sd_reference_ce": 0.09220610228941897
+    },
+    {
+      "family": "gen_transformer",
+      "config_index": 5,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 4.379493395487468,
+      "sd_reference_ce": 0.11476291902887446
+    },
+    {
+      "family": "gen_transformer",
+      "config_index": 5,
+      "config": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 40
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 4.379493236541748,
+      "sd_reference_ce": 0.11476298418083884
+    },
+    {
+      "family": "gen_transformer",
+      "config_index": 6,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 4.30070702234904,
+      "sd_reference_ce": 0.21160357898564397
+    },
+    {
+      "family": "gen_transformer",
+      "config_index": 6,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.0,
+      "sd_validity_rate": 0.0,
+      "mean_novelty_rate": 0.0,
+      "mean_reference_ce": 4.300707181294759,
+      "sd_reference_ce": 0.21160378508834277
+    },
+    {
+      "family": "gen_transformer",
+      "config_index": 7,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "gen_unseen",
+      "mean_validity_rate": 0.000992063492063492,
+      "sd_validity_rate": 0.0017183043725881718,
+      "mean_novelty_rate": 0.000992063492063492,
+      "mean_reference_ce": 4.939966201782227,
+      "sd_reference_ce": 0.25066306279398903
+    },
+    {
+      "family": "gen_transformer",
+      "config_index": 7,
+      "config": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "split": "gen_renamed",
+      "mean_validity_rate": 0.000992063492063492,
+      "sd_validity_rate": 0.0017183043725881718,
+      "mean_novelty_rate": 0.000992063492063492,
+      "mean_reference_ce": 4.93996540705363,
+      "sd_reference_ce": 0.25066325784221016
+    }
+  ],
+  "exec_selections": {
+    "seen_primitives": {
+      "dense_mlp": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "dense_gru": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "tiny_transformer": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 40
+      }
+    },
+    "seen_pairs": {
+      "dense_mlp": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "dense_gru": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "tiny_transformer": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 40
+      }
+    },
+    "unseen_pairs": {
+      "dense_mlp": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "dense_gru": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "tiny_transformer": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 40
+      }
+    },
+    "triples": {
+      "dense_mlp": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "dense_gru": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "tiny_transformer": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 20
+      }
+    },
+    "length4": {
+      "dense_mlp": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "dense_gru": {
+        "hidden": 64,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "tiny_transformer": {
+        "d_model": 32,
+        "lr": 0.001,
+        "epochs": 40
+      }
+    },
+    "length5": {
+      "dense_mlp": {
+        "hidden": 128,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "dense_gru": {
+        "hidden": 32,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "tiny_transformer": {
+        "d_model": 64,
+        "lr": 0.001,
+        "epochs": 20
+      }
+    },
+    "renamed_unseen_pairs": {
+      "dense_mlp": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 20
+      },
+      "dense_gru": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 40
+      },
+      "tiny_transformer": {
+        "d_model": 32,
+        "lr": 0.003,
+        "epochs": 40
+      }
+    }
+  },
+  "gen_selections": {
+    "gen_unseen": {
+      "gen_mlp": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "gen_gru": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "gen_transformer": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 40
+      }
+    },
+    "gen_renamed": {
+      "gen_mlp": {
+        "hidden": 128,
+        "lr": 0.01,
+        "epochs": 40
+      },
+      "gen_gru": {
+        "hidden": 64,
+        "lr": 0.003,
+        "epochs": 20
+      },
+      "gen_transformer": {
+        "d_model": 64,
+        "lr": 0.003,
+        "epochs": 40
+      }
+    }
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "python": "3.12.10",
+    "cpu_count": 8,
+    "psutil": "7.2.2"
+  }
+}
