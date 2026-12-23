@@ -68,6 +68,14 @@ The prototype is deliberately small. The following limitations bound every claim
 - Stage 3 FFL v0.1 (`lang/`) is an exploratory Python/NumPy-hosted prototype validated bit-identical to the RHEM-F reference on dev seed 30 only; it has no native/C backend, has been tested on one mechanism, and makes no speedup, energy, memory, or frontier claim. Because Stage 2 failed, the pre-declared condition for Stage 3 performance work (Stage 2 survival + broad resource result) is not met.
 - Windows `process_time()` has ~15.6 ms granularity, so sub-15 ms inference CPU is noisy/zero; wall time and energy caveats apply. No language/compiler performance claim is made.
 
+## Cycle 4 H13 GCPC Stage 1 limits (2026-12-23; killed at Stage 1B)
+
+- RuleWorld is a tiny constructed synthetic domain (4-token strings, 6 position/equality primitives, designed splits). GCPC v0.1 has a fixed hand-designed unit family matching those primitives (local routing votes + depth-1 equality splits); its 1.000 held-out accuracy is not evidence of general learning, natural-language reasoning, or open-ended creativity. The candidate's generation is a fit-time enumeration of 9,330 programs of length ≤5 over the learned units, compiling a 24-entry shortest-permutation table; it does not search beyond length 5 or discover concepts outside the 24 permutations.
+- The Stage 1B kill is timing-sensitive: `unseen_pairs` failed only on mean inference wall ratio 1.246 > 1.10 vs dense_mlp, driven by one seed-735 outlier (11.13 µs/sample) while four seeds were 1.13–1.16 µs/sample (dense_mlp 2.3–2.8 µs). The pre-registered mean-based rule is binding; no post-hoc threshold change or rerun was done. A future pre-registered protocol could use robust aggregation and a dedicated host with fresh seeds.
+- `training_examples` and `training_data_bytes` are 1.00 by protocol design (same raw data for all models), so the strict 80% "everything" gate cannot pass on those axes; energy is unmeasured (`null`) on the CPU-only laptop. `inference_cpu_seconds_per_sample` was often 0 in raw measurements (Windows `process_time()` granularity), making CPU-ratio diagnostics coarse.
+- Absolute peak RSS includes interpreter/runtime imports (NumPy candidate vs PyTorch baselines), so the ~0.08× RSS ratios mostly reflect runtime footprint, not model memory; model bytes and logical counters are reported separately. Logical MACs/update writes are self-reported and not physically equivalent across stacks.
+- H13 is killed at Stage 1 under the registered protocol; this does not validate alternative aggregation/statistics on the same held-out seeds and does not justify Stage 2, scaling, language/backend, or hardware work.
+
 ## Novelty and interpretation
 
 - The mechanism is a combination of known ingredients: local delta/Hebbian learning, sparse event-driven computation, predictive coding, and error-gated plasticity. It is not claimed as a new fundamental computational principle.
