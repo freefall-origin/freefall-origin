@@ -98,3 +98,11 @@ These references are context for H13 GCPC, not proof of novelty or endorsement. 
 64. *Self-motivated growing neural network for adaptive architecture via local structural plasticity.* Neurocomputing 2026. DOI 10.1016/j.neucom.2026.134581. arXiv:2512.12713.
 65. *Test-Time Training Done Right.* arXiv:2505.23884. (OpenAlex record listed 2026; arXiv v1 metadata 2025.)
 
+## Cycle 5 / H14 prior-art context (metadata verified 2026-12-23)
+
+Title-first entries; Crossref metadata rechecked before `docs/STAGE1_PROTOCOL_H14.md` registration. Not proof of novelty.
+
+66. *Causal diagrams for empirical research.* Biometrika 82(4):669–688 (1995). DOI 10.1093/biomet/82.4.669. (Judea Pearl.)
+67. *Causal inference in statistics: An overview.* Statistics Surveys 3:96–146 (2009). DOI 10.1214/09-SS057. (Judea Pearl.)
+68. *Toward Causal Representation Learning.* Proceedings of the IEEE 109(5):612–634 (2021). DOI 10.1109/JPROC.2021.3058954. (Bernhard Schölkopf et al.)
+
