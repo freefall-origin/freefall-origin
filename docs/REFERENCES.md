@@ -1,7 +1,7 @@
 ---
 type: reference
 project: FreeFall Origin
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # References — FreeFall Origin baseline
@@ -84,4 +84,17 @@ Identifiers below were returned or verified through the research MCP servers (ar
 55. Belkin, M., Hsu, D., Ma, S., & Mandal, S. (2019). *Reconciling modern machine-learning practice and the classical bias–variance trade-off.* PNAS 116(32), 15849–15854. DOI 10.1073/pnas.1903070116.
 56. Shannon, C. E. (1948). *A Mathematical Theory of Communication.* Bell System Technical Journal 27, 379–423, 623–656. DOI 10.1002/j.1538-7305.1948.tb01338.x.
 57. Smith, R. S. (2022). *A step-by-step tutorial on active inference and its application to empirical data.* Journal of Mathematical Psychology. DOI 10.1016/j.jmp.2021.102632.
+
+## Cycle 4 / H13 prior-art context (metadata verified 2026-12-23)
+
+These references are context for H13 GCPC, not proof of novelty or endorsement. They were rechecked through academic metadata lookups before registering `docs/STAGE1_PROTOCOL_H13.md`.
+
+58. *Generalization without systematicity: On the compositional skills of sequence-to-sequence recurrent networks.* arXiv:1711.00350. (SCAN; OpenAlex metadata lists 2017, first author Brenden M. Lake.)
+59. *COGS: A Compositional Generalization Challenge Based on Semantic Interpretation.* EMNLP 2020. DOI 10.18653/v1/2020.emnlp-main.731. arXiv:2010.05465.
+60. *Human-like systematic generalization through a meta-learning neural network.* Nature 2023. DOI 10.1038/s41586-023-06668-3.
+61. *DreamCoder: bootstrapping inductive program synthesis with wake-sleep library learning.* PLDI 2021. DOI 10.1145/3453483.3454080.
+62. *Convolutional Differentiable Logic Gate Networks.* arXiv:2411.04732. (arXiv comment: NeurIPS 2024 Oral.)
+63. *Effective methods and framework for energy-based local learning of deep neural networks.* Frontiers in Artificial Intelligence 2025. DOI 10.3389/frai.2025.1605706.
+64. *Self-motivated growing neural network for adaptive architecture via local structural plasticity.* Neurocomputing 2026. DOI 10.1016/j.neucom.2026.134581. arXiv:2512.12713.
+65. *Test-Time Training Done Right.* arXiv:2505.23884. (OpenAlex record listed 2026; arXiv v1 metadata 2025.)
 
