@@ -1,0 +1,21 @@
+[heldout] std/tiny_transformer/seed761: wall=9.62s seen_auc=0.848 eval={'seen': 0.938, 'near': 0.109, 'extrap': 0.031, 'renamed': 0.875} probe={'seen': 0.953, 'near': 0.641, 'extrap': 0.453, 'renamed': 0.953}
+[heldout] std/tiny_transformer/seed762: wall=9.77s seen_auc=0.839 eval={'seen': 0.922, 'near': 0.141, 'extrap': 0.094, 'renamed': 0.875} probe={'seen': 0.953, 'near': 0.5, 'extrap': 0.531, 'renamed': 0.891}
+[heldout] std/tiny_transformer/seed763: wall=10.28s seen_auc=0.808 eval={'seen': 0.859, 'near': 0.141, 'extrap': 0.016, 'renamed': 0.891} probe={'seen': 0.953, 'near': 0.578, 'extrap': 0.578, 'renamed': 0.953}
+[heldout] std/tiny_transformer/seed764: wall=11.23s seen_auc=0.847 eval={'seen': 0.938, 'near': 0.172, 'extrap': 0.031, 'renamed': 0.906} probe={'seen': 0.906, 'near': 0.594, 'extrap': 0.516, 'renamed': 0.938}
+[heldout] std/tiny_transformer/seed765: wall=10.70s seen_auc=0.812 eval={'seen': 0.922, 'near': 0.078, 'extrap': 0.109, 'renamed': 0.891} probe={'seen': 0.938, 'near': 0.547, 'extrap': 0.5, 'renamed': 0.953}
+[heldout] std/dense_mlp/seed761: wall=3.39s seen_auc=0.823 eval={'seen': 0.922, 'near': 0.078, 'extrap': 0.016, 'renamed': 0.844} probe={'seen': 0.938, 'near': 0.578, 'extrap': 0.438, 'renamed': 0.906}
+[heldout] std/dense_mlp/seed762: wall=3.60s seen_auc=0.855 eval={'seen': 0.953, 'near': 0.109, 'extrap': 0.031, 'renamed': 0.844} probe={'seen': 0.938, 'near': 0.656, 'extrap': 0.531, 'renamed': 0.875}
+[heldout] std/dense_mlp/seed763: wall=3.92s seen_auc=0.777 eval={'seen': 0.859, 'near': 0.172, 'extrap': 0.016, 'renamed': 0.875} probe={'seen': 0.906, 'near': 0.594, 'extrap': 0.547, 'renamed': 0.922}
+[heldout] std/dense_mlp/seed764: wall=4.19s seen_auc=0.795 eval={'seen': 0.859, 'near': 0.172, 'extrap': 0.031, 'renamed': 0.812} probe={'seen': 0.938, 'near': 0.5, 'extrap': 0.484, 'renamed': 0.859}
+[heldout] std/dense_mlp/seed765: wall=4.05s seen_auc=0.796 eval={'seen': 0.891, 'near': 0.047, 'extrap': 0.062, 'renamed': 0.812} probe={'seen': 0.891, 'near': 0.531, 'extrap': 0.438, 'renamed': 0.859}
+[heldout] cover/tiny_transformer/seed761: wall=17.79s seen_auc=0.746 eval={'seen': 0.859, 'near': 0.266, 'extrap': 0.078, 'renamed': 0.797} probe={'seen': 0.922, 'near': 0.656, 'extrap': 0.547, 'renamed': 0.922}
+[heldout] cover/tiny_transformer/seed762: wall=15.75s seen_auc=0.744 eval={'seen': 0.906, 'near': 0.234, 'extrap': 0.156, 'renamed': 0.812} probe={'seen': 0.953, 'near': 0.688, 'extrap': 0.562, 'renamed': 0.875}
+[heldout] cover/tiny_transformer/seed763: wall=14.89s seen_auc=0.748 eval={'seen': 0.875, 'near': 0.328, 'extrap': 0.172, 'renamed': 0.844} probe={'seen': 0.953, 'near': 0.578, 'extrap': 0.609, 'renamed': 0.891}
+[heldout] cover/tiny_transformer/seed764: wall=21.56s seen_auc=0.749 eval={'seen': 0.906, 'near': 0.266, 'extrap': 0.109, 'renamed': 0.859} probe={'seen': 0.891, 'near': 0.688, 'extrap': 0.516, 'renamed': 0.859}
+[heldout] cover/tiny_transformer/seed765: wall=20.55s seen_auc=0.691 eval={'seen': 0.75, 'near': 0.219, 'extrap': 0.141, 'renamed': 0.766} probe={'seen': 0.906, 'near': 0.547, 'extrap': 0.5, 'renamed': 0.859}
+[heldout] cover/dense_mlp/seed761: wall=4.30s seen_auc=0.757 eval={'seen': 0.859, 'near': 0.266, 'extrap': 0.125, 'renamed': 0.781} probe={'seen': 0.938, 'near': 0.656, 'extrap': 0.578, 'renamed': 0.875}
+[heldout] cover/dense_mlp/seed762: wall=4.75s seen_auc=0.804 eval={'seen': 0.922, 'near': 0.203, 'extrap': 0.156, 'renamed': 0.766} probe={'seen': 0.938, 'near': 0.609, 'extrap': 0.516, 'renamed': 0.859}
+[heldout] cover/dense_mlp/seed763: wall=4.65s seen_auc=0.772 eval={'seen': 0.859, 'near': 0.312, 'extrap': 0.094, 'renamed': 0.812} probe={'seen': 0.922, 'near': 0.641, 'extrap': 0.578, 'renamed': 0.906}
+[heldout] cover/dense_mlp/seed764: wall=4.64s seen_auc=0.766 eval={'seen': 0.859, 'near': 0.344, 'extrap': 0.156, 'renamed': 0.828} probe={'seen': 0.953, 'near': 0.656, 'extrap': 0.547, 'renamed': 0.875}
+[heldout] cover/dense_mlp/seed765: wall=7.70s seen_auc=0.718 eval={'seen': 0.766, 'near': 0.203, 'extrap': 0.094, 'renamed': 0.797} probe={'seen': 0.875, 'near': 0.578, 'extrap': 0.609, 'renamed': 0.828}
+wrote C:\OB-yove\YOVE\FreeFall Origin\freefall-origin\results\fcll_stage1_results.json in 329.3s
