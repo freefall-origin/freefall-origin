@@ -1,35 +1,39 @@
-# Cycle 6 — Conventional Training Mechanics and Controlled Testbed (draft plan)
+# Cycle 6 — Fast & Compact Learning Lab (FCLL): sample-efficient and parameter-efficient conventional training (draft plan)
 
 **Status:** draft plan only (2026-12-23). No H15 hypothesis, protocol, implementation, or run exists yet; no result or capability claim.
 
-**Starting point:** H14 LCC is killed at Stage 1B (`killed_stage1_resource_failed`, `docs/STAGE1_RESULTS_H14.md`). H05/H07/H08/H13 remain killed. User direction: fall back to the conventional approach (dense backprop-trained networks), try to modify/improve it, build a new ideal controlled environment for it, and get to the root of how models learn and are trained.
+**Starting point and user goals:** H14 LCC is killed at Stage 1B (`killed_stage1_resource_failed`, `docs/STAGE1_RESULTS_H14.md`). H05/H07/H08/H13 remain killed. User direction: return to the conventional backprop-trained approach, make it learn much faster (not thousands of training epochs), understand faster (adult-human analogy as motivation), scale from there, and solve the parameter/size and large-model training cost problem.
 
-## Why focus on training mechanics
+## Two separate problems to measure
 
-Previous cycles mostly tested alternative architectures/mechanisms against dense baselines and were killed by pre-registered resource rules. Cycle 6 studies the conventional training process itself under full observability: not another architecture, but where learning comes from and what limits it.
+1. **Learning speed / sample efficiency:** how many examples/steps (and wall time) a from-scratch conventional model needs to reach a criterion on a new task, and whether it generalizes to unseen compositions/tasks.
+2. **Parameter / size efficiency:** trainable parameters, model bytes, training memory, and update work; whether facts/memory can be separated from computation, modules trained selectively, or irrelevant capacity avoided.
 
-Root questions (to be narrowed to one pre-registered hypothesis):
-1. **Data / coverage:** is the limiting factor the training distribution and coverage of compositional structure rather than model capacity?
-2. **Optimization:** are optimizer/schedule/initialization/curvature the bottleneck (learning speed, stability, phase transitions), independent of information?
-3. **Representation / architecture:** when do hidden units form the right intermediate features, and does depth/width/attention inductive bias help or hurt learning of composition?
-4. **Interference / retention:** how does sequential or multi-task training overwrite earlier structure (forgetting/plasticity loss), and what modification reduces it?
+A method can help one and hurt the other, so every candidate reports both. "Says Hi" alone is only a sanity milestone (a tiny model can fit a greeting in one example; not evidence of understanding). The adult-human analogy is motivation only; the measurable target is few-example/few-step learning on unseen tasks from a controlled miniature language/rule distribution.
 
 ## What "ideal environment" means here
 
-"Controlled testbed", not an easy problem:
-- Synthetic data-generating process with an exact oracle/minimal mechanism and controllable difficulty (depth, input dimension, noise, data coverage).
+- Synthetic miniature-language/compositional environment with an exact oracle/known generative rules and controllable difficulty (vocabulary, grammar depth, number of demonstrations, noise, unseen task/language splits).
 - Deterministic CPU runs (seeded), fast enough for many fresh seeds and complete learning curves.
-- Full trajectory logging (per-step train/test loss and accuracy, sample efficiency, gradient/weight statistics, representation probes, ablation of learned hidden units) — not just final accuracy.
-- Conventional baselines (dense MLP and tiny Transformer trained with backprop + Adam/SGD) are the subject of study, tuned and reported fairly; no strawman baseline.
-- Fresh seed ranges reserved for Cycle 6: **dev 60–62**, **held-out 761–765** (unused in earlier cycles; 731–735 H13-only, 741–745 H14-only).
-- CPU-only host; energy remains unmeasured (`null`) unless instrumentation exists; no frontier/novelty/80% claim.
+- Full trajectory logging: per-step train/test loss/accuracy, examples-to-threshold, sample efficiency, parameter count/bytes, training wall/CPU/RSS, representation probes and ablations; energy remains `null` on this CPU-only laptop.
+- Conventional baselines (dense MLP/tiny Transformer trained with backprop + Adam/SGD) are the subject of study, tuned fairly; no strawman.
+- Fresh seed ranges reserved for Cycle 6: dev 60–62, held-out 761–765 (unused in earlier cycles; 731–735 H13-only, 741–745 H14-only).
 
-## Proposed staging
+## Proposed Stage 0 — Fast & Compact Learning Lab (FCLL) testbed
 
-- **Stage 0 — testbed + sanity (no capability claim).** Build and validate the controlled environment, oracle, baseline training loops, diagnostics, and smoke tests on dev seeds only. Candidate testbed: **Compositional Circuit Lab** — small Boolean/compositional circuit tasks (depth 2–4, exact oracle, depth/renaming splits), dense MLP/tiny Transformer with backprop, logging learning curves, sample efficiency, linear probes of hidden representations, and unit ablations (does the model learn the mechanism or a shortcut?). Alternative candidate testbeds: modular arithmetic/grokking, sequence recall/copy with length splits. Choose one before registering any Stage 1 protocol.
-- **Stage 1 — pre-registered diagnostic protocol.** After Stage 0, register one narrow question from the list above with fixed tasks, seeds, metrics, baselines, and analysis plan; run on fresh held-out seeds and publish honest curves and negative results. No threshold changes after inspection.
-- **Stage 2 — modification (only if Stage 1 identifies a specific bottleneck).** Pre-register one modification to conventional training (e.g., curriculum/data coverage, optimizer/schedule, auxiliary objective, architectural inductive bias, regularization) compared with a matched-compute, matched-data conventional baseline on fresh held-out seeds. Define success criteria and resource accounting before the run; report failures honestly. No 80%-everything requirement unless separately pre-registered.
+Controlled mini-language lab with at least three task families:
+- **Greeting sanity:** from-scratch character/token model maps simple inputs to greetings/responses ("Hi" etc.) from few examples — smoke/sanity only, never counted as evidence.
+- **Few-shot novel rule/word induction:** learn a new mapping/grammar from k demonstrations and apply it to unseen inputs; test on fresh mini-languages/tasks.
+- **Compositional commands/greetings:** held-out compositions/depths/renamings; exact oracle; measure generalization gap.
+
+Diagnostics: examples/steps to accuracy threshold, final held-out accuracy/TV, parameter count, model bytes, training wall/CPU/RSS, update writes/MACs where applicable, representation probes, unit ablations. Stage 0 runs on dev seeds only and makes no capability claim.
+
+## Staging
+
+- **Stage 1 — pre-registered diagnostic protocol.** Register one narrow question before held-out: where is the bottleneck for fast learning (data coverage/curriculum vs optimizer/initialization vs architecture/representation vs task-distribution meta-learning)? Fixed tasks, seeds, metrics, baselines, analysis plan; fresh held-out 761–765; publish honest curves and negative results; no threshold changes after inspection.
+- **Stage 2 — modification (only if Stage 1 identifies a specific bottleneck).** Pre-register one modification of conventional training at a time, compared with matched-data/matched-compute conventional baseline on fresh held-out seeds. Candidate directions (prioritized by Stage 1, not assumed to work): task-distribution meta-learning/curriculum for few-shot speed; memory/computation split (retrieval/fact table + small dense network) for parameters; conditional/sparse modular training to cut large-model update cost; optimizer/schedule/architectural inductive-bias tweaks. Define success criteria (e.g., examples/steps-to-threshold and parameter/bytes/resource gates) before running; report failures honestly. No 80%-everything requirement unless separately pre-registered.
+- **Stage 3 — scaling (only after a Stage 2 narrow win).** Separate pre-registered scaling protocol on larger tasks/models with fresh seeds, resource and energy measurement; no scaling claim from laptop-only results.
 
 ## Non-claims
 
-Continues to preserve H14/H13/H08/H05/H07 as killed; no reinterpretation. This is a narrow synthetic training-mechanics study; conventional backprop is not novel and no novelty/frontier/AGI/80% claim is made. Energy is unmeasured on the CPU-only laptop.
+Continues to preserve H14/H13/H08/H05/H07 as killed; no reinterpretation. This is a narrow synthetic learning-mechanics study; meta-learning, retrieval/memory, modular/sparse computation, parameter-efficient training, and curriculum learning are established prior art — no novelty, frontier, AGI, human-level, or 80% claim is made. Energy is unmeasured on the CPU-only laptop.
