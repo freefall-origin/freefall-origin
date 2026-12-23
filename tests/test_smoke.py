@@ -219,3 +219,87 @@ def test_drift_generator_and_binary_bit_metrics():
     m = evaluate_binary_bits(np.array([[8.0, -8.0], [8.0, -8.0]], dtype=np.float32),
                              np.array([[1.0, 0.0], [1.0, 0.0]], dtype=np.float32))
     assert np.isclose(m["bit_accuracy"], 1.0) and m["exact_pattern"] == 1.0 and m["bce"] < 0.001
+
+
+def test_ruleworld_splits_and_equivariance():
+    from freefall_origin import ruleworld as rw
+    assert len(rw.TRAIN_PROGRAMS) == 24 and len(rw.SAME_PARITY_PAIRS) == 18
+    assert len(rw.MIXED_PARITY_PAIRS) == 18
+    rng = np.random.default_rng(123)
+    x = rng.integers(0, 4, size=(16, 4))
+    rho = np.array([2, 0, 3, 1])
+    for p in [(4,), (4, 5), (1, 4, 2)]:
+        lhs = rho[rw.execute_program(p, x)]
+        rhs = rw.execute_program(p, rho[x])
+        assert np.array_equal(lhs, rhs)
+    assert len(rw.train_permutations()) == 10
+    t = rw.make_exec_train(40)
+    assert t["X"].shape == (1536, 4) and t["programs"].shape == (1536, 5)
+    assert rw.make_exec_split("unseen_pairs", 40)["X"].shape == (576, 4)
+    assert rw.make_exec_split("triples", 40)["X"].shape == (576, 4)
+    assert rw.make_exec_split("length5", 40)["X"].shape == (384, 4)
+    assert rw.make_exec_split("renamed_unseen_pairs", 40)["X"].shape == (576, 4)
+    assert len(rw.make_gen_train(40)["X"]) == 576
+    assert len(rw.make_gen_unseen(40)["X"]) == 336
+    assert len(rw.make_gen_renamed(40)["X"]) == 336
+    assert rw.raw_data_bytes(t) == rw.raw_data_bytes(rw.make_exec_train(40))
+
+
+def test_gcpc_units_composition_and_ablations():
+    from freefall_origin import gcpc, ruleworld as rw
+    t = rw.make_exec_train(40)
+    units, fit = gcpc.fit_units_from_task(t)
+    assert [u["split"] for u in units] == [None, None, None, None, (0, 3), (0, 1)]
+    assert fit["stored_entries"] == 36 and fit["singles_used"] == 384
+    for name in rw.EXEC_SPLIT_NAMES:
+        split = rw.make_exec_split(name, 40)
+        pred = gcpc.predict_exec(units, split)
+        assert gcpc.exec_accuracy(pred, split["Y"]) == 1.0
+    abl = gcpc.run_ablations(
+        units, t, rw.make_exec_split("unseen_pairs", 40), rw.make_exec_split("triples", 40)
+    )
+    assert abl["all_gates_pass"]
+    c = gcpc.exec_resource_counts(units, fit, t)
+    assert c["logical_forward_macs"] == 0.0 and c["parameters"] == 36 and c["model_bytes"] == 36
+    assert c["training_examples"] == 1536 and c["training_data_bytes"] == rw.raw_data_bytes(t)
+
+
+def test_gcpc_generation_library_and_novelty():
+    from freefall_origin import gcpc, ruleworld as rw
+    gen_train = rw.make_gen_train(40)
+    model, counts = gcpc.fit_gcpc_gen(gen_train)
+    assert counts["library_size"] == 24 and counts["programs_enumerated"] == 9330
+    shortest = gcpc.oracle_shortest_programs()
+    assert len(shortest) == 24
+    for name in ("gen_unseen", "gen_renamed"):
+        task = rw.make_gen_unseen(40) if name == "gen_unseen" else rw.make_gen_renamed(40)
+        progs = gcpc.predict_gcpc_gen(model, task["X"], task["Y"])
+        met = gcpc.eval_generation(progs, task["X"], task["Y"], shortest)
+        assert met["validity_rate"] == 1.0 and met["novelty_rate"] == 1.0
+        assert met["exact_shortest_rate"] == 1.0
+        assert met["mean_generated_length"] <= 5.0
+    rc = gcpc.gen_resource_counts(counts, gen_train)
+    assert rc["parameters"] == counts["parameters"] == 168
+    assert rc["logical_forward_macs"] == 0.0 and rc["training_examples"] == 576
+
+
+def test_h13_baseline_shapes_tiny():
+    from freefall_origin import gcpc, ruleworld as rw
+    from freefall_origin import h13_baselines as hb
+    t = rw.make_exec_train(40)
+    model, info = hb.fit_exec_baseline("dense_mlp", t, {"hidden": 32, "lr": 0.003, "epochs": 1}, 40)
+    logits = hb.predict_exec_logits("dense_mlp", model, rw.make_exec_split("seen_primitives", 40))
+    assert logits.shape == (192, 4, 4) and np.isfinite(logits).all()
+    assert info["params"] > 0 and info["steps"] == 24
+    lk = hb.ExecLookupExact().fit(t)
+    pred = lk.predict(rw.make_exec_split("unseen_pairs", 40))
+    assert pred.shape == (576, 4)
+    gen_train = rw.make_gen_train(40)
+    gm, gi = hb.fit_gen_baseline("gen_mlp", gen_train, {"hidden": 32, "lr": 0.003, "epochs": 1}, 40)
+    task = rw.make_gen_unseen(40)
+    progs = hb.predict_gen_programs("gen_mlp", gm, task)
+    assert len(progs) == 336 and all(len(p) <= 5 for p in progs)
+    shortest = gcpc.oracle_shortest_programs()
+    assert np.isfinite(hb.gen_reference_ce("gen_mlp", gm, task, shortest))
+    gl = hb.GenLookup().fit(gen_train)
+    assert len(gl.predict(task)) == 336
