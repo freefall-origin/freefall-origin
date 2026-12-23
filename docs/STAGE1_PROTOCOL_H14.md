@@ -112,9 +112,9 @@ All must hold; otherwise verdict **`killed_stage1_capability_failed`** with fail
 
 ### 6.2 Stage 1B — resource screen (only if 1A passes)
 
-Measure the full `resources.py` vector for candidate and the primary capability comparator on all **8 splits** (6 EXEC + 2 GEN) × held-out seeds 741–745 in isolated child processes: 1 unmeasured warm-up + **5 timed trials** (record all repeats), 5 ms RSS sampling, energy `null` with reason `"energy not instrumented on this CPU-only platform"`.
+Measure the full `resources.py` vector for candidate and the primary capability comparator on all **8 splits** (6 EXEC + 2 GEN) × held-out seeds 741–745 in isolated child processes: 1 unmeasured warm-up + **3 timed trials** (record all repeats), 5 ms RSS sampling, energy `null` with reason `"energy not instrumented on this CPU-only platform"`.
 
-**Robust pre-registered aggregation:** per (model, split, seed), each timing axis = **median of the 5 timed trials**; across the 5 seeds, timing axes = **median of the 5 seed values**; non-timing axes (peak RSS, parameters, model bytes, logical MACs/writes, training examples/data bytes) = mean across seeds. Raw trials, per-seed medians, means, and SDs are all reported.
+**Robust pre-registered aggregation:** per (model, split, seed), each timing axis = **median of the 3 timed trials**; across the 5 seeds, timing axes = **median of the 5 seed values**; non-timing axes (peak RSS, parameters, model bytes, logical MACs/writes, training examples/data bytes) = mean across seeds. Raw trials, per-seed medians, means, and SDs are all reported.
 
 **Resource survival rule (must hold on every one of the 8 splits):**
 
@@ -140,3 +140,7 @@ If any split fails the survival rule, verdict **`killed_stage1_resource_failed`*
 - Write `docs/STAGE1_RESULTS_H14.md` (and vault copy), update `docs/RESULTS.md`, `docs/LIMITATIONS.md`, `docs/ROADMAP.md`, vault notes, and org profile honestly including negative results and non-claims.
 - Preserve this protocol and all earlier protocols/results. Protocol amendments must be dated, list what changed and why, and use fresh held-out seeds if amended after any held-out inspection. No release tag is implied.
 - **Next implementation step (not yet done at registration):** implement `src/freefall_origin/causalworld.py`, `lcc.py`, `h14_baselines.py`, `experiments/run_h14_stage1.py`, and smoke tests; run dev seeds 50–52 only; commit/push; then run fresh held-out 741–745 once and report honestly.
+
+## 9. Amendments
+
+- **Amendment 1 (2026-12-23, before any dev or held-out run):** timed trials reduced from 5 to **3** (still 1 unmeasured warm-up + 3 timed trials) for runtime feasibility of isolated dense-baseline children on the CPU-only host. Per-seed timing remains median of trials; survival timing aggregation remains median across the 5 held-out seeds. No data, dev selection, or held-out result existed at amendment time; seeds, splits, baselines, thresholds, and gates are unchanged.
