@@ -56,5 +56,5 @@ Static manifest for this example: 2 tables, 1,792 stored float32 values, **7,168
 - Surface syntax is a restricted Python subset in v0.1, not a new standalone grammar; the compiler and type/resource layer are ours, the parser is Python's `ast`.
 - Only a NumPy backend exists; no C/native/hardware backend, no measured speedup, no energy accounting.
 - No sparse event type, training/learning primitives, or baseline library yet; RHEM-F is inference/synthesis only (zero fitted weights).
-- The manifest is static accounting from declared shapes and is not a substitute for measured resources; **no claim of resource reduction follows from FFL itself**. Stage 2 RHEM held-out checks are tracked separately in `docs/STAGE2_PROTOCOL_H08.md`.
-- See `docs/STAGE3_LANGUAGE_PLAN.md` for the evaluation criteria that further language milestones must meet.
+- The manifest is static accounting from declared shapes and is not a substitute for measured resources; **no claim of resource reduction follows from FFL itself**. Stage 2 RHEM-F ran on fresh held-out seeds 721–725 and H08 was **killed** (`killed_stage2_capability_parity_failed`: parity 7/8, erase75 failed; strict gate failed all 8); see `docs/STAGE2_RESULTS.md`. The pre-declared condition for Stage 3 performance work is therefore not met, and FFL remains an exploratory tool only — no C backend, speedup, energy, or frontier claim is justified.
+- See `docs/STAGE3_LANGUAGE_PLAN.md` for the evaluation criteria that further language milestones would need to meet and the post-Stage-2 outcome note.

@@ -2,7 +2,9 @@
 
 **Opened:** 2026-12-23, at the user's direction ("build a suitable language for this path even if it is built on top of one or more other languages").
 
-**Protocol-deviation note (preserved, not overwritten):** `docs/CYCLE3_PLAN.md` originally sequenced Stage 2 (scaling/noise/varied-task checks for a surviving candidate) before Stage 3 language/compiler/hardware co-design. Stage 2 RHEM protocol `docs/STAGE2_PROTOCOL_H08.md` is registered and its held-out run is still pending. The user directed starting the language enabler now; we record this reordering honestly. Starting the language early does **not** count as a Stage 2 pass and does **not** justify any resource, frontier, or strong-AI claim. H05/H07 remain killed; H08 remains a narrow Stage 1 survivor.
+**Protocol-deviation note (preserved, not overwritten):** `docs/CYCLE3_PLAN.md` originally sequenced Stage 2 (scaling/noise/varied-task checks for a surviving candidate) before Stage 3 language/compiler/hardware co-design. The user directed starting the language enabler early; we record this reordering honestly. Starting the language early did **not** count as a Stage 2 pass and did **not** justify any resource, frontier, or strong-AI claim.
+
+**Outcome update (2026-12-23):** Stage 2 RHEM-F held-out ran under `docs/STAGE2_PROTOCOL_H08.md` and H08 was **killed** (`killed_stage2_capability_parity_failed`; see `docs/STAGE2_RESULTS.md`): parity passed 7/8 conditions but failed `noise_erase75_S0`, and the strict 80% gate failed in all 8. The pre-declared condition for Stage 3 performance work — Stage 2 survival plus a broad matched-capability resource result — is therefore **not met**. FFL v0.1 remains a retained exploratory tool/artifact; no C/native backend, speedup claim, or frontier work is justified on this evidence. H05/H07/H08 are all killed at their respective screens.
 
 ## Motivation
 
