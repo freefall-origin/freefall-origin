@@ -17,7 +17,8 @@ from typing import Any
 import numpy as np
 
 SEEDS_DEV = [60, 61, 62]
-SEEDS_HELD_RESERVED = [761, 762, 763, 764, 765]
+SEEDS_HELD_RESERVED = [761, 762, 763, 764, 765]  # Stage 1 held-out (used once)
+SEEDS_HELD_RESERVED_STAGE2 = [771, 772, 773, 774, 775]  # Stage 2 fresh held-out (unused before registration)
 
 BASE_GREETING = 10_100_000
 BASE_RULE = 10_200_000

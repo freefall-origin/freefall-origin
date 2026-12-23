@@ -503,3 +503,22 @@ def test_fcll_command_extrap_depth_data():
     assert d["tgt"].shape[1] >= 2 and np.all((d["tgt"] == fcll.EOS).any(axis=1))
     again = fcll.make_command_data(60, "extrap_depth", n_examples=16, depths=(5,))
     assert np.array_equal(d["src"], again["src"]) and np.array_equal(d["tgt"], again["tgt"])
+
+
+def test_fcll_stage2_scaling_runner_logic():
+    import importlib.util
+    from freefall_origin import fcll
+    assert fcll.SEEDS_HELD_RESERVED_STAGE2 == [771, 772, 773, 774, 775]
+    spec = importlib.util.spec_from_file_location(
+        "run_fcll_stage2", ROOT / "experiments" / "run_fcll_stage2.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.SEEDS_HELD == fcll.SEEDS_HELD_RESERVED_STAGE2
+    assert {a: mod.arm_steps(a) for a in mod.ARMS} == {
+        "base": 450, "data30_1ep": 450, "steps4": 1800, "data4": 1800, "data15": 1800}
+    assert mod.ARMS["data30_1ep"]["n_examples"] == 14400
+    assert mod.MILESTONES == [450, 1800]
+    assert mod.outcome_for(0.85, 0.25, 0.55) == "supported"
+    assert mod.outcome_for(0.50, 0.25, 0.30) == "partial"
+    assert mod.outcome_for(0.90, 0.10, 0.60) == "not_supported"
+    assert mod.outcome_for(0.85, 0.20, 0.50) == "supported"
