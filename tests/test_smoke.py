@@ -392,3 +392,75 @@ def test_h14_baselines_fit_and_predict_smoke():
             assert lcc.dist_metrics(pred, te["targets"])["dist_acc"] == 1.0
         counts = hb.logical_counts(kind, info, tr, te)
         assert counts["logical_forward_macs"] == 0
+
+
+def test_fcll_tasks_and_oracle():
+    from freefall_origin import fcll
+    assert fcll.SEEDS_DEV == [60, 61, 62]
+    assert fcll.SEEDS_HELD_RESERVED == [761, 762, 763, 764, 765]
+    word = ["a", "b", "c"]
+    expected = {0: "cba", 1: "bca", 2: "cab", 3: "bac", 4: "acb"}
+    outs = {"".join(fcll.apply_rule(r, word)) for r in expected}
+    assert len(outs) == 5
+    for rid, target in expected.items():
+        assert "".join(fcll.apply_rule(rid, word)) == target
+
+    g_tr = fcll.make_greeting_data(60, "train")
+    g_ev = fcll.make_greeting_data(60, "eval")
+    assert g_tr["src"].shape == (12, 2) and g_tr["tgt"].shape == (12, 2)
+    assert g_ev["n_examples"] == 4 and g_tr["sanity_only"] is True
+    assert all(t == ["hi"] for t in g_tr["tgt_tokens"] + g_ev["tgt_tokens"])
+
+    r_tr = fcll.make_rule_induction_data(60, "train", n_episodes=16, k_demos=3)
+    r_ev = fcll.make_rule_induction_data(60, "eval", n_episodes=16, k_demos=3)
+    r_held = fcll.make_rule_induction_data(60, fcll.HELD_RULE_SPLIT, n_episodes=16, k_demos=3)
+    assert r_tr["src"].shape == (16, 28) and r_tr["tgt"].shape == (16, 4)
+    assert set(r_tr["rule_ids"].tolist()) <= set(fcll.TRAIN_RULE_IDS)
+    assert set(r_ev["rule_ids"].tolist()) <= set(fcll.TRAIN_RULE_IDS)
+    assert set(r_held["rule_ids"].tolist()) == {fcll.HELD_RULE_ID}
+    assert r_tr["k_demos"] == 3 and r_tr["n_rules"] == 5
+    again = fcll.make_rule_induction_data(60, "train", n_episodes=16, k_demos=3)
+    assert np.array_equal(r_tr["src"], again["src"]) and np.array_equal(r_tr["tgt"], again["tgt"])
+    assert not np.array_equal(r_tr["src"], r_ev["src"])
+
+    expr = ("then", ("reverse", ("repeat", "2", "hi")), ("then", "yo", "bye"))
+    assert fcll.eval_command_expr(expr) == ["hi", "hi", "yo", "bye"]
+    assert fcll.serialize_command_expr(expr) == [
+        "then", "reverse", "repeat", "2", "hi", "then", "yo", "bye"]
+
+    c_tr = fcll.make_command_data(60, "train", n_examples=32, depths=(0, 1, 2))
+    c_un = fcll.make_command_data(60, "unseen_depth", n_examples=16, depths=(3, 4))
+    c_ren = fcll.make_command_data(
+        60, "renamed_words", n_examples=16, depths=(0, 1, 2), renamed=True)
+    assert set(c_un["depths"]) <= {3, 4} and c_ren["renamed"] is True
+    assert c_tr["src"].shape[0] == 32 and c_un["src"].shape[0] == 16
+    summ = fcll.data_summary(c_tr)
+    assert summ["task"] == "compositional_commands" and "depth_counts" in summ
+    assert summ["vocab_size"] == len(fcll.SPECIAL_TOKENS) + len(fcll.COMMAND_TOKENS)
+
+
+def test_fcll_baselines_smoke():
+    from freefall_origin import fcll, fcll_baselines as fb
+    tr = fcll.make_rule_induction_data(60, "train", n_episodes=8, k_demos=2)
+    ev = {
+        "eval": fcll.make_rule_induction_data(60, "eval", n_episodes=4, k_demos=2),
+        fcll.HELD_RULE_SPLIT: fcll.make_rule_induction_data(
+            60, fcll.HELD_RULE_SPLIT, n_episodes=4, k_demos=2),
+    }
+    cfg = {
+        "epochs": 1, "batch_size": 8, "lr": 0.003, "d_model": 16, "nhead": 2,
+        "ff": 32, "layers": 1, "hidden": 32, "max_len": 64, "threads": 1,
+    }
+    for kind in fb.MODEL_KINDS:
+        _, info = fb.train_fcll_model(kind, tr, ev, cfg, 60)
+        assert info["params"] > 0 and info["model_bytes"] == 4 * info["params"]
+        assert info["steps"] == 1 and len(info["history"]) == 2
+        assert info["examples_seen"] == info["steps"] * info["batch_size"]
+        assert info["logical_update_writes"] == info["steps"] * info["params"] * 3
+        assert np.isfinite(info["final_train_loss"])
+        for split in ev:
+            met = info["final_eval"][split]
+            assert 0.0 <= met["exact_acc"] <= 1.0 and 0.0 <= met["token_acc"] <= 1.0
+            assert np.isfinite(met["loss"])
+        assert fb.steps_to_threshold(info["history"], "eval", 0.0) == 0
+        assert fb.steps_to_threshold(info["history"], "eval", 2.0) is None
