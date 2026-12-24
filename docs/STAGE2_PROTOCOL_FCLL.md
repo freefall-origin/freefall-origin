@@ -2,7 +2,7 @@
 
 **Protocol version:** `fcll-stage2-scaling-v1`
 **Registered:** 2026-12-23 — this document, runner, and code are committed **before** any held-out seed 771–775 is generated or run.
-**Status:** pre-registered; held-out pending.
+**Status:** pre-registered; held-out pending at registration. **Completed 2026-12-24:** held-out seeds 771–775 run once (50 isolated children, 836.8 s, energy `null`); all arms `not_supported` for both models — see [`STAGE2_RESULTS_FCLL.md`](STAGE2_RESULTS_FCLL.md).
 **Links:** [Cycle 6 plan](CYCLE6_PLAN.md) · [Stage 1 results](STAGE1_RESULTS_FCLL.md) · [runner](../experiments/run_fcll_stage2.py) · [raw dev](../results/fcll_stage2_dev.json)
 
 ---
